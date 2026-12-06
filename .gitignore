@@ -20,3 +20,6 @@ theme/brightwell/assets/css/*.map
 exports/*.sql
 exports/*.tar.gz
 exports/*.zip
+
+# Written by scripts/20-mail.sh — the port Mailpit landed on.
+.mailpit-port

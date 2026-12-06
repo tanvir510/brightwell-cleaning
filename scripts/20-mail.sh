@@ -75,6 +75,9 @@ else
 	warn "WordPress cannot reach mailpit:1025 — check the network connect above"
 fi
 
+# setup.sh reads this back so it can print the real port rather than a guess.
+printf '%s' "$UI_PORT" > "$PROJECT_ROOT/.mailpit-port"
+
 printf '\n'
 log "Mailpit UI: http://localhost:$UI_PORT   (this project)"
 log "Note: the native Mailpit on http://localhost:8025 is yours and untouched."

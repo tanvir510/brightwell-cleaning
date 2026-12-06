@@ -47,7 +47,10 @@ log "Starting the local mail catcher"
 #   60-posts.sh     blog posts                   (Phase 8)
 #   70-seo.sh       Rank Math and schema         (Phase 9)
 
+WP_PORT="$(node -e "process.stdout.write(String(require('$PROJECT_ROOT/.wp-env.json').port ?? 8888))")"
+MAIL_PORT="$(cat "$PROJECT_ROOT/.mailpit-port" 2>/dev/null || echo 8026)"
+
 printf '\n'
-ok "Site ready:  http://localhost:8888"
-ok "Admin:       http://localhost:8888/wp-admin  (admin / password)"
-ok "Mail:        http://localhost:8025"
+ok "Site ready:  http://localhost:$WP_PORT"
+ok "Admin:       http://localhost:$WP_PORT/wp-admin  (admin / password)"
+ok "Mail:        http://localhost:$MAIL_PORT"
