@@ -17,7 +17,7 @@ $bw_cards = array(
 		'popular' => false,
 		'blurb'   => 'The usual choice for family homes. The house never gets far enough behind to need a deep clean.',
 		'points'  => array( 'Minimum visit 2 hours', 'The same cleaner each week', 'Your own checklist', 'Cancel any time' ),
-		'service' => 'regular-cleaning',
+		'service' => 'Regular cleaning',
 		'cta'     => 'Ask for a weekly quote',
 	),
 	array(
@@ -27,7 +27,7 @@ $bw_cards = array(
 		'popular' => true,
 		'blurb'   => 'Enough to stay on top of a flat or a couple\'s home without paying for a visit you do not need.',
 		'points'  => array( 'Minimum visit 2 hours', 'The same cleaner each visit', 'Your own checklist', 'Cancel any time' ),
-		'service' => 'regular-cleaning',
+		'service' => 'Regular cleaning',
 		'cta'     => 'Ask for a fortnightly quote',
 	),
 	array(
@@ -37,18 +37,18 @@ $bw_cards = array(
 		'popular' => false,
 		'blurb'   => 'A single visit, for before a party, after guests, or to see how you get on with us.',
 		'points'  => array( 'Minimum visit 3 hours', 'No commitment at all', 'Deep-clean tasks available', 'Same price any weekday' ),
-		'service' => 'deep-cleaning',
+		'service' => 'Deep and one-off cleaning',
 		'cta'     => 'Ask for a one-off quote',
 	),
 );
 
 $bw_table = array(
-	array( 'End of tenancy', 'Studio £160 · 1 bed £200 · 2 bed £260 · 3 bed £330 · 4 bed £410', 'end-of-tenancy-cleaning' ),
-	array( 'Carpets',        'Bedroom £35 · Living room £45 · Stairs £45 · Rug from £30 (minimum £70)', 'carpet-upholstery-cleaning' ),
-	array( 'Upholstery',     '2-seater £55 · 3-seater £70 · Corner £95 · Armchair £35 · Dining chair £12 (minimum £60)', 'carpet-upholstery-cleaning' ),
-	array( 'Ironing',        '£22 an hour, on its own or added to a regular visit', 'ironing' ),
-	array( 'Gardening',      '£28 an hour', 'gardening' ),
-	array( 'Eco cleaning kit', 'Add £5 a visit for plant-based products and reusable cloths', 'regular-cleaning' ),
+	array( 'End of tenancy', 'Studio £160 · 1 bed £200 · 2 bed £260 · 3 bed £330 · 4 bed £410', 'End of tenancy cleaning' ),
+	array( 'Carpets',        'Bedroom £35 · Living room £45 · Stairs £45 · Rug from £30 (minimum £70)', 'Carpet and upholstery cleaning' ),
+	array( 'Upholstery',     '2-seater £55 · 3-seater £70 · Corner £95 · Armchair £35 · Dining chair £12 (minimum £60)', 'Carpet and upholstery cleaning' ),
+	array( 'Ironing',        '£22 an hour, on its own or added to a regular visit', 'Ironing' ),
+	array( 'Gardening',      '£28 an hour', 'Gardening' ),
+	array( 'Eco cleaning kit', 'Add £5 a visit for plant-based products and reusable cloths', 'Regular cleaning' ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxxl","bottom":"var:preset|spacing|xxxl"}}},"layout":{"type":"constrained"}} -->
@@ -89,7 +89,7 @@ $bw_table = array(
 							<li><?php echo brightwell_icon( 'check' ); // phpcs:ignore ?><span><?php echo esc_html( $bw_point ); ?></span></li>
 						<?php endforeach; ?>
 					</ul>
-					<a class="wp-element-button bw-pricecard__cta" href="/contact/?service=<?php echo esc_attr( $bw_card['service'] ); ?>"><?php echo esc_html( $bw_card['cta'] ); ?></a>
+					<a class="wp-element-button bw-pricecard__cta" href="/contact/?service=<?php echo rawurlencode( $bw_card['service'] ); ?>"><?php echo esc_html( $bw_card['cta'] ); ?></a>
 				</div>
 			</li>
 		<?php endforeach; ?>
@@ -107,7 +107,7 @@ $bw_table = array(
 						<th scope="row"><?php echo esc_html( $bw_row[0] ); ?></th>
 						<td><?php echo esc_html( $bw_row[1] ); ?></td>
 						<td class="bw-pricetable__action">
-							<a href="/contact/?service=<?php echo esc_attr( $bw_row[2] ); ?>">Ask for a <?php echo esc_html( strtolower( $bw_row[0] ) ); ?> quote</a>
+							<a href="/contact/?service=<?php echo rawurlencode( $bw_row[2] ); ?>">Ask for a <?php echo esc_html( strtolower( $bw_row[0] ) ); ?> quote</a>
 						</td>
 					</tr>
 				<?php endforeach; ?>

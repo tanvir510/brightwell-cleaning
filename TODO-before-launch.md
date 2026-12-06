@@ -42,10 +42,25 @@ lands.
       the vans and actual work — especially the team photo on /about/ and the
       before/after images.
 
+## Enquiries
+
+- [ ] **Clear the test entries.** Submitting the forms during Phase 5 left
+      sample enquiries under Fluent Forms → Entries, addressed to
+      `@example.test`. Delete them before handover so the client's first real
+      enquiry is the first thing in the list.
+- [ ] **Check the office address.** Every form emails
+      `hello@brightwellcleaning.co.uk`, set by `BRIGHTWELL_ENQUIRY_EMAIL`.
+      Confirm that is the inbox somebody actually reads.
+
 ## Keys and services
 
-- [ ] **Cloudflare Turnstile.** Site key and secret key are empty. Forms are
-      protected only by a honeypot until these are filled in.
+- [ ] **Cloudflare Turnstile.** Site key and secret key are empty, so the only
+      spam protection running is the honeypot and the field validation. Set
+      `BRIGHTWELL_TURNSTILE_SITE_KEY` and `BRIGHTWELL_TURNSTILE_SECRET_KEY` in
+      `wp-config.php` and the widget appears on all four forms by itself —
+      there is nothing to rebuild. While the keys are missing the check is
+      skipped rather than failed, so no enquiry is ever lost to it; an admin
+      notice on the Fluent Forms screens says the keys are needed.
 - [ ] **SMTP.** WP Mail SMTP is set up with placeholders for Brevo or Postmark.
       Add the real API key, then publish the SPF, DKIM and DMARC DNS records.
 - [ ] **Google reviews.** The reviews block is editable cards for now. Wiring it
@@ -84,9 +99,9 @@ lands.
 - [ ] **Replace the 13 placeholder images.** They are flat SVGs in
       `theme/brightwell/assets/img/placeholder-*.svg`, captioned so nobody
       mistakes one for a finished image. Phase 7 swaps in real files.
-- [ ] The hero, quote and newsletter forms are **not yet wired to Fluent
-      Forms** — Phase 5 does that. Until then they hand over to `/contact/`.
-      Search the patterns for `data-bw-form-slot` to find them.
+- [x] ~~The hero, quote and newsletter forms are not yet wired to Fluent
+      Forms.~~ Done in Phase 5. All four forms are live and send both emails;
+      `node scripts/test-forms.mjs` proves it against real sent mail.
 
 ## Service and area pages
 

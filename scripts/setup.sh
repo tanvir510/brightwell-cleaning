@@ -52,8 +52,13 @@ log "Building the service and area pages"
 log "Building the blog posts"
 "$SCRIPT_DIR/34-posts.sh"
 
+log "Building the pages that carry a form"
+"$SCRIPT_DIR/36-form-pages.sh"
+
+log "Building the enquiry forms"
+"$SCRIPT_DIR/40-forms.sh"
+
 # Later phases append their scripts here:
-#   40-forms.sh     Fluent Forms import          (Phase 5)
 #   50-media.sh     image import and alt text    (Phase 7)
 #   70-seo.sh       Rank Math and schema         (Phase 9)
 

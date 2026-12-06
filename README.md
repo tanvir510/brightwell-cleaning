@@ -66,13 +66,14 @@ npm run clean        # reset the database
 
 ### Checking the work
 
-Four tools, all of which exit non-zero on failure so they can gate a commit:
+Five tools, all of which exit non-zero on failure so they can gate a commit:
 
 ```bash
 node scripts/shot.mjs /services/ironing --out ironing --viewport desktop --full
 node scripts/audit.mjs /services/ironing --viewport mobile
 node scripts/check-blocks.mjs
 node scripts/test-blocks.mjs
+node scripts/test-forms.mjs
 ```
 
 **`shot.mjs`** takes screenshots. Viewports are `desktop` (1440px), `tablet`
@@ -94,6 +95,9 @@ catches that.
 
 **`test-blocks.mjs`** drives the three custom blocks the way a visitor would,
 keyboard included.
+
+**`test-forms.mjs`** submits all four enquiry forms and reads the emails they
+actually sent out of Mailpit. See *Forms and email* below.
 
 ### Rebuilding from scratch
 
@@ -257,13 +261,76 @@ _Filled in at Phase 10._
 
 _Filled in at Phase 10: text, prices, FAQs, reviews, enquiry statuses._
 
-## Email and SMTP
+## Forms and email
 
-Forms are built with Fluent Forms. Every submission sends **two** emails — one
-to the office and one automatic copy to the customer — and is also stored in
-the WordPress admin under Fluent Forms → Entries.
+Four forms, all built with Fluent Forms by `./scripts/40-forms.sh`:
 
-Locally, no email leaves the machine: Mailpit catches everything at
+| Key | Form | Where it appears |
+|---|---|---|
+| `quote-short` | Quote request (short) | The home hero and every service page |
+| `quote-full` | Quote request (full) | `/contact/` and the home page's quote section |
+| `newsletter` | Newsletter sign-up | The home page |
+| `jobs` | Cleaning jobs application | `/cleaning-jobs/` |
+
+Every submission sends **two** emails — one to the office and one automatic
+copy to the sender — and is also stored under Fluent Forms → Entries. The
+office email's Reply-To is the customer, so replying goes straight to them.
+
+Pages reference a form by **key, not id**: `[brightwell_form key="quote-full"]`.
+Rebuilding the forms therefore cannot leave a blank space on a page, and if a
+key ever goes missing the visitor still sees an email address and a phone
+number rather than nothing.
+
+### Preselecting the service
+
+The service dropdown fills itself in from two Fluent Forms smartcodes:
+
+- the short form uses `{embed_post.post_title}`, so a service page preselects
+  its own service;
+- the full form uses `{get.service}`, so every "ask for a price" link carries
+  `?service=<the option's exact label>`.
+
+Both match on the option's label, so **the option labels and the service page
+titles have to stay identical**. A value that matches nothing just leaves the
+placeholder showing, so a mismatch is silent — `node scripts/test-forms.mjs`
+is what catches it.
+
+### Entry statuses
+
+`New → Read → Quoted → Accepted → Booked → Done → Closed`, set in
+`mu-plugins/brightwell-enquiries.php`. The office works down the list in the
+admin; nothing on the public site shows a status.
+
+### Spam protection
+
+Cloudflare Turnstile, chosen over reCAPTCHA because it sets no cookies and
+profiles nobody, which keeps the site inside UK GDPR and PECR without a
+consent banner for it.
+
+**It is off until keys exist, deliberately, and it fails open.** Fluent Forms
+validates a Turnstile field whenever a form has one, and with no secret key
+that check can only fail — with an error attached to a field name no visitor
+can see. The form would take the enquiry, answer 422 and show nothing at all.
+Two filters prevent that: the widget is taken out of the form while there are
+no keys, and the check is skipped rather than failed. Add
+`BRIGHTWELL_TURNSTILE_SITE_KEY` and `BRIGHTWELL_TURNSTILE_SECRET_KEY` and
+Turnstile starts working everywhere — no rebuild, no redeploy. Until then an
+admin notice on the Fluent Forms screens says so.
+
+### Testing it
+
+```bash
+node scripts/test-forms.mjs
+```
+
+34 checks: it fills each form in a real browser, submits it, then reads the
+**actual emails** out of Mailpit's API — both recipients, the Reply-To, the
+subject, the privacy link, and that no email anywhere offers online booking or
+payment. It also checks that conditional fields appear and disappear, that
+hidden fields are left out of the office email, that an empty form is refused
+without sending anything, and that every enquiry is stored.
+
+Locally no email leaves the machine: Mailpit catches everything at
 http://localhost:8026.
 
 SPF, DKIM and DMARC records are documented at Phase 10. Credentials are never

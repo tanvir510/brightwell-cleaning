@@ -1446,3 +1446,296 @@ a.bw-quote-card__submit {
 	font-size: var(--wp--preset--font-size--body-small);
 	margin: var(--wp--preset--spacing--xxs) 0 0;
 }
+
+/* -------------------------------------------------------------------------
+ * 8. Fluent Forms
+ *
+ * Fluent Forms renders its own markup and ships its own look. Rather than
+ * fight it per form, the plugin's classes are mapped onto the design tokens
+ * here, once. Everything below is the plugin's class names, not ours, which
+ * is why they do not follow the bw- convention.
+ * ---------------------------------------------------------------------- */
+
+.frm-fluent-form .ff-el-group {
+	margin-bottom: var(--wp--preset--spacing--md);
+}
+
+.frm-fluent-form .ff-el-input--label label,
+.frm-fluent-form .ff-el-input--label > label {
+	color: var(--wp--preset--color--ink);
+	display: block;
+	font-size: var(--wp--preset--font-size--label);
+	font-weight: 600;
+	margin-bottom: var(--wp--preset--spacing--xxs);
+}
+
+/* The asterisk on a required field is decoration beside a visible label; it
+   is hidden from screen readers so the label is not read as "Postcode star". */
+.frm-fluent-form .ff-el-is-required.asterisk-right label:after {
+	color: var(--wp--preset--color--accent);
+	content: " *";
+}
+
+.frm-fluent-form .ff-el-form-control {
+	background-color: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--field-border);
+	border-radius: var(--wp--custom--radius--sm);
+	color: var(--wp--preset--color--ink);
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--body);
+	line-height: 1.5;
+	padding: 0.7rem 0.9rem;
+	width: 100%;
+}
+
+.frm-fluent-form .ff-el-form-control::placeholder {
+	color: var(--wp--preset--color--muted);
+	opacity: 1;
+}
+
+.frm-fluent-form .ff-el-form-control:focus {
+	border-color: var(--wp--preset--color--accent);
+	box-shadow: var(--wp--preset--shadow--focus);
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+
+.frm-fluent-form select.ff-el-form-control {
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A5852' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-position: right 0.75rem center;
+	background-repeat: no-repeat;
+	background-size: 1.15rem;
+	padding-right: 2.5rem;
+}
+
+.frm-fluent-form textarea.ff-el-form-control {
+	min-height: 7rem;
+	resize: vertical;
+}
+
+/* Two fields side by side. The form is a two-column grid and everything spans
+   both columns unless it asks not to, so any number of half-width fields pair
+   up by themselves. The class is set on the field in the form definition, so
+   the layout belongs to the form rather than being guessed at here. */
+.frm-fluent-form > fieldset {
+	border: 0;
+	column-gap: var(--wp--preset--spacing--sm);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+.frm-fluent-form > fieldset > * {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.frm-fluent-form > fieldset > .ff-el-group.bw-ff-half {
+	grid-column: span 1;
+}
+
+/* Checkboxes and radios. */
+.frm-fluent-form .ff-el-form-check {
+	margin-bottom: var(--wp--preset--spacing--xxs);
+}
+
+.frm-fluent-form .ff-el-form-check-label {
+	align-items: flex-start;
+	cursor: pointer;
+	display: flex;
+	font-size: var(--wp--preset--font-size--body);
+	gap: 0.6rem;
+	line-height: 1.5;
+}
+
+.frm-fluent-form .ff-el-form-check input[type="checkbox"],
+.frm-fluent-form .ff-el-form-check input[type="radio"] {
+	accent-color: var(--wp--preset--color--accent);
+	flex: 0 0 auto;
+	height: 1.15rem;
+	margin-top: 0.15rem;
+	width: 1.15rem;
+}
+
+.frm-fluent-form .ff-el-form-check.ff-el-form-check-inline {
+	display: inline-block;
+	margin-right: var(--wp--preset--spacing--md);
+}
+
+/* The consent tick is the one field nobody should be able to skim past. */
+.frm-fluent-form .bw-ff-consent {
+	background: var(--wp--preset--color--ground);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--sm);
+	padding: var(--wp--preset--spacing--sm);
+}
+
+/* Section headings in a long form.
+ *
+ * A rule above the heading separates one section from the last, so the first
+ * heading must not have one. It cannot be found by position: Fluent Forms
+ * puts a screen-reader title and the hidden fields before it, so the first
+ * section break is the fifth child, not the first. Instead the rule is given
+ * only to a section that actually follows a field — which the first one, by
+ * definition, does not. */
+.frm-fluent-form .ff-el-section-break {
+	border-top: 0;
+	margin-top: var(--wp--preset--spacing--md);
+}
+
+/* Fluent Forms also puts a literal <hr> inside each section break, which
+   underlines the heading. With the rule above the heading already separating
+   one section from the last, that is a second divider a few lines from the
+   first. The <hr> is decoration here, not a thematic break, so it goes. */
+.frm-fluent-form .ff-el-section-break > hr {
+	display: none;
+}
+
+.frm-fluent-form .ff-el-group:not(.ff-el-section-break) ~ .ff-el-section-break {
+	border-top: 1px solid var(--wp--preset--color--border);
+	margin-top: var(--wp--preset--spacing--lg);
+	padding-top: var(--wp--preset--spacing--lg);
+}
+
+.frm-fluent-form .ff-el-section-title {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--card);
+	font-weight: 700;
+	margin: 0;
+}
+
+.frm-fluent-form .ff-section_break_desk {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--body-small);
+	margin: var(--wp--preset--spacing--xxs) 0 0;
+}
+
+.frm-fluent-form .ff-el-help-message {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--body-small);
+	margin: var(--wp--preset--spacing--xxs) 0 0;
+}
+
+/* Errors. Colour alone never carries the message — the text does. */
+.frm-fluent-form .ff-el-is-error .ff-el-form-control {
+	border-color: var(--wp--preset--color--warning-text);
+}
+
+.frm-fluent-form .error-text,
+.frm-fluent-form .text-danger {
+	color: var(--wp--preset--color--warning-text);
+	font-size: var(--wp--preset--font-size--body-small);
+	margin-top: var(--wp--preset--spacing--xxs);
+}
+
+/* Submit button. */
+.frm-fluent-form .ff-btn-submit {
+	border: 0;
+	border-radius: var(--wp--custom--radius--pill);
+	cursor: pointer;
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 600;
+	padding: 0.85rem 1.6rem;
+	width: 100%;
+}
+
+.frm-fluent-form .ff-btn-submit:focus-visible {
+	box-shadow: var(--wp--preset--shadow--focus);
+	outline: 2px solid transparent;
+}
+
+/* What somebody sees when a form has gone through without a redirect. */
+.ff-message-success {
+	background: var(--wp--preset--color--accent-tint);
+	border: 1px solid var(--wp--preset--color--accent);
+	border-radius: var(--wp--custom--radius--md);
+	color: var(--wp--preset--color--ink);
+	padding: var(--wp--preset--spacing--md);
+}
+
+.bw-ff-small,
+.frm-fluent-form .bw-ff-small {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--body-small);
+	margin: var(--wp--preset--spacing--sm) 0 0;
+}
+
+/* Shown only when a form cannot be found — never in normal use. */
+.bw-form-missing {
+	background: var(--wp--preset--color--warning-bg);
+	border-radius: var(--wp--custom--radius--sm);
+	color: var(--wp--preset--color--warning-text);
+	padding: var(--wp--preset--spacing--md);
+}
+
+/* The numbered "what happens next" list on /contact/ and /thank-you/. */
+.bw-steps {
+	counter-reset: bw-step;
+	list-style: none;
+	margin: var(--wp--preset--spacing--sm) 0 0;
+	padding: 0;
+}
+
+.bw-steps li {
+	counter-increment: bw-step;
+	font-size: var(--wp--preset--font-size--body-small);
+	padding-left: 2.25rem;
+	position: relative;
+}
+
+.bw-steps li + li {
+	margin-top: var(--wp--preset--spacing--sm);
+}
+
+.bw-steps li::before {
+	align-items: center;
+	background: var(--wp--preset--color--accent-tint);
+	border-radius: 50%;
+	color: var(--wp--preset--color--accent);
+	content: counter(bw-step);
+	display: flex;
+	font-size: var(--wp--preset--font-size--body-small);
+	font-weight: 700;
+	height: 1.6rem;
+	justify-content: center;
+	left: 0;
+	position: absolute;
+	top: -0.1rem;
+	width: 1.6rem;
+}
+
+.bw-steps--wide li {
+	font-size: var(--wp--preset--font-size--body);
+	max-width: 70ch;
+}
+
+/* The thank-you page. */
+.bw-thanks__mark {
+	align-items: center;
+	background: var(--wp--preset--color--accent-tint);
+	border-radius: 50%;
+	color: var(--wp--preset--color--accent);
+	display: flex;
+	font-size: 2rem;
+	height: 4.5rem;
+	justify-content: center;
+	margin: 0 auto var(--wp--preset--spacing--md);
+	width: 4.5rem;
+}
+
+.bw-thanks__lead {
+	margin-inline: auto;
+	max-width: 56ch;
+}
+
+@media (max-width: 781px) {
+	.frm-fluent-form .ff-el-group.bw-ff-half,
+	.frm-fluent-form .ff-el-group.bw-ff-half + .ff-el-group.bw-ff-half {
+		margin-left: 0;
+		width: 100%;
+	}
+}

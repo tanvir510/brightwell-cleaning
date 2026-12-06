@@ -61,28 +61,14 @@ $bw_next = array(
 			<!-- wp:html -->
 			<?php
 			/*
-			 * PHASE 5 replaces the contents of this container with Fluent Forms
-			 * form #2 — the full quote form, with conditional fields per service.
-			 * Until then the panel explains what the form will ask and sends
-			 * people to /contact/, so there is no dead control on the page.
+			 * The full quote form, referenced by key rather than id so that
+			 * rebuilding the forms cannot leave a blank space on the home page.
 			 */
 			?>
-			<div class="bw-quote-card bw-quote-card--wide" data-bw-form-slot="fluentform-2">
+			<div class="bw-quote-card bw-quote-card--wide">
 				<h3 class="bw-quote-card__title">The quote form</h3>
-				<p class="bw-quote-card__note">We will ask for:</p>
-
-				<ul class="bw-ticklist bw-ticklist--two">
-					<li><?php echo brightwell_icon( 'check' ); // phpcs:ignore ?><span>Which service you need</span></li>
-					<li><?php echo brightwell_icon( 'check' ); // phpcs:ignore ?><span>Bedrooms and bathrooms</span></li>
-					<li><?php echo brightwell_icon( 'check' ); // phpcs:ignore ?><span>How often you want us</span></li>
-					<li><?php echo brightwell_icon( 'check' ); // phpcs:ignore ?><span>Your postcode and address</span></li>
-					<li><?php echo brightwell_icon( 'check' ); // phpcs:ignore ?><span>A day that would suit</span></li>
-					<li><?php echo brightwell_icon( 'check' ); // phpcs:ignore ?><span>Parking, pets and access</span></li>
-				</ul>
-
-				<a class="wp-element-button bw-quote-card__submit" href="/contact/">Open the quote form</a>
-
-				<p class="bw-quote-card__small">No payment, no card details and no account. We only use your details to answer your enquiry — see our <a href="/privacy-policy/">privacy policy</a>.</p>
+				<p class="bw-quote-card__note">It takes a couple of minutes, and nothing is agreed until you say so.</p>
+				<?php echo do_shortcode( '[brightwell_form key="quote-full"]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 			<!-- /wp:html -->
 		</div>

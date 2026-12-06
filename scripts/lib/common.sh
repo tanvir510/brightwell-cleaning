@@ -15,8 +15,12 @@ else
 	C_OK=''; C_INFO=''; C_WARN=''; C_ERR=''; C_OFF=''
 fi
 
-log()  { printf '%s==>%s %s\n' "$C_INFO" "$C_OFF" "$*"; }
-ok()   { printf '%s  ok%s %s\n' "$C_OK" "$C_OFF" "$*"; }
+# Progress messages go to stderr, never stdout. A helper that both reports
+# progress and returns a value is otherwise impossible to call: $(...) would
+# capture the progress line along with the value, and the caller would quietly
+# use "  ok /thank-you/ (#86)86" as an id.
+log()  { printf '%s==>%s %s\n' "$C_INFO" "$C_OFF" "$*" >&2; }
+ok()   { printf '%s  ok%s %s\n' "$C_OK" "$C_OFF" "$*" >&2; }
 warn() { printf '%swarn%s %s\n' "$C_WARN" "$C_OFF" "$*" >&2; }
 die()  { printf '%sfail%s %s\n' "$C_ERR" "$C_OFF" "$*" >&2; exit 1; }
 

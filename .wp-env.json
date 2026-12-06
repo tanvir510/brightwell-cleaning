@@ -1,38 +1,50 @@
 {
-  "core": null,
-  "phpVersion": "8.2",
-  "plugins": [
-    "./plugin/brightwell-blocks",
-    "https://downloads.wordpress.org/plugin/fluentform.zip",
-    "https://downloads.wordpress.org/plugin/wp-mail-smtp.zip",
-    "https://downloads.wordpress.org/plugin/seo-by-rank-math.zip",
-    "https://downloads.wordpress.org/plugin/complianz-gdpr.zip",
-    "https://downloads.wordpress.org/plugin/safe-svg.zip",
-    "https://downloads.wordpress.org/plugin/webp-converter-for-media.zip",
-    "https://downloads.wordpress.org/plugin/updraftplus.zip",
-    "https://downloads.wordpress.org/plugin/wordfence.zip"
-  ],
-  "themes": [
-    "./theme/brightwell"
-  ],
-  "port": 8888,
-  "testsPort": 8889,
-  "config": {
-    "WP_DEBUG": true,
-    "WP_DEBUG_LOG": true,
-    "WP_DEBUG_DISPLAY": false,
-    "SCRIPT_DEBUG": true,
-    "WP_DEVELOPMENT_MODE": "theme",
-    "WP_ENVIRONMENT_TYPE": "local",
-    "DISALLOW_FILE_EDIT": true,
-    "WP_DISABLE_FATAL_ERROR_HANDLER": true,
-    "BRIGHTWELL_ENQUIRY_EMAIL": "hello@brightwellcleaning.co.uk",
-    "BRIGHTWELL_SMTP_HOST": "mailpit",
-    "BRIGHTWELL_SMTP_PORT": 1025,
-    "BRIGHTWELL_TURNSTILE_SITE_KEY": "",
-    "BRIGHTWELL_TURNSTILE_SECRET_KEY": ""
-  },
-  "mappings": {
-    "wp-content/mu-plugins": "./mu-plugins"
-  }
+	"core": null,
+	"phpVersion": "8.2",
+	"plugins": [
+		"./plugin/brightwell-blocks",
+		"https://downloads.wordpress.org/plugin/fluentform.zip",
+		"https://downloads.wordpress.org/plugin/wp-mail-smtp.zip",
+		"https://downloads.wordpress.org/plugin/seo-by-rank-math.zip",
+		"https://downloads.wordpress.org/plugin/complianz-gdpr.zip",
+		"https://downloads.wordpress.org/plugin/safe-svg.zip",
+		"https://downloads.wordpress.org/plugin/webp-converter-for-media.zip",
+		"https://downloads.wordpress.org/plugin/updraftplus.zip",
+		"https://downloads.wordpress.org/plugin/wordfence.zip"
+	],
+	"themes": [
+		"./theme/brightwell"
+	],
+	"port": 8888,
+	"testsPort": 8889,
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": false,
+		"SCRIPT_DEBUG": true,
+		"WP_DEVELOPMENT_MODE": "theme",
+		"WP_ENVIRONMENT_TYPE": "local",
+		"DISALLOW_FILE_EDIT": true,
+		"WP_DISABLE_FATAL_ERROR_HANDLER": true,
+		"BRIGHTWELL_ENQUIRY_EMAIL": "hello@brightwellcleaning.co.uk",
+		"BRIGHTWELL_SMTP_HOST": "mailpit",
+		"BRIGHTWELL_SMTP_PORT": 1025,
+		"BRIGHTWELL_TURNSTILE_SITE_KEY": "",
+		"BRIGHTWELL_TURNSTILE_SECRET_KEY": "",
+		"WPMS_ON": true,
+		"WPMS_MAILER": "smtp",
+		"WPMS_SMTP_HOST": "mailpit",
+		"WPMS_SMTP_PORT": 1025,
+		"WPMS_SSL": "",
+		"WPMS_SMTP_AUTH": false,
+		"WPMS_SMTP_AUTOTLS": false,
+		"WPMS_MAIL_FROM": "hello@brightwellcleaning.co.uk",
+		"WPMS_MAIL_FROM_NAME": "Brightwell Home Cleaning",
+		"WPMS_MAIL_FROM_FORCE": true,
+		"WPMS_MAIL_FROM_NAME_FORCE": true
+	},
+	"mappings": {
+		"wp-content/mu-plugins": "./mu-plugins",
+		"wp-content/brightwell-cli": "./scripts/php"
+	}
 }
