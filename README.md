@@ -91,6 +91,55 @@ window — so `wp-env start` fails with `ETIMEDOUT` while `curl` works fine.
 `.npmrc` widens that window, which fixes it. It is harmless on a machine with
 working IPv6, so it is committed rather than kept local.
 
+## The design system
+
+All tokens live in `theme/brightwell/theme.json`. Nothing is hard-coded: if a
+colour, size or spacing value needs to change, it changes there and the whole
+site follows. `style.css` holds only what `theme.json` cannot express — focus
+states, form controls, responsive rules and a few component classes.
+
+See the **style guide at `/style-guide/`** for every token and component
+rendered together, with a computed contrast table. It is generated from the
+`brightwell/style-guide` pattern, so it cannot drift from the theme. Delete the
+page before launch.
+
+### Fonts
+
+Space Grotesk (500, 700) for headings and prices, Inter (400, 500, 600) for
+body text, both **self-hosted** in `theme/brightwell/assets/fonts`. The site
+makes no request to Google at render time, which is what UK GDPR requires —
+a webfont request would hand Google every visitor's IP address without consent.
+`node scripts/fetch-fonts.mjs` re-downloads them; both are OFL licensed and the
+licences sit beside the files.
+
+### Two deviations from the supplied design
+
+**1. `field-border`, a fourteenth colour.** The palette's two border tokens do
+not meet WCAG 2.2 AA for form fields: `#DCE3DF` gives 1.30:1 against white and
+`#B9C6C0` gives 1.76:1, where SC 1.4.11 asks for 3:1 — a field's outline is a
+user interface component, not decoration. Rather than change the client's
+palette, a `field-border` token `#748E82` was added for form controls only. It
+keeps the same hue (152°) and clears 3:1 on white, `ground` and `accent-tint`
+alike. `border` and `border-strong` are untouched and still used for cards and
+dividers, where no minimum applies.
+
+**2. The type scale and spacing scale are assumed.** Section 4 of the brief
+gave every colour, font, radius and width, but said to read the type sizes and
+space tokens from Figma — and the Figma MCP server was not authorised. The
+scale in `theme.json` is a reasonable one (60 / 48 / 36 / 32 / 24 / 20 / 18 /
+16 / 14 / 14 / 13) and the spacing ladder is a 4px base. Both are flagged on
+the style guide and both are a single edit to `theme.json` once Figma is
+readable.
+
+### A WordPress trap worth knowing
+
+WordPress kebab-cases preset slugs, so a slug of `2xl` becomes the CSS variable
+`--wp--preset--spacing--2-xl`, and `h1` becomes `--wp--preset--font-size--h-1`.
+Any reference to the slug you wrote then resolves to nothing and the value
+silently falls back to inherited text. The slugs here avoid letter-digit
+boundaries for that reason: spacing runs `xxxs … xxxxl`, and the heading sizes
+are `heading-md`, `heading-lg`, `heading-xl`.
+
 ## Deploying
 
 _Filled in at Phase 10._

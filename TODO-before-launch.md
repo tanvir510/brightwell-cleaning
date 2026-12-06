@@ -61,6 +61,19 @@ lands.
 - [ ] Confirm the ICO registration (data protection fee) is in place.
 - [ ] Confirm insurance details before they are mentioned anywhere.
 
+## Design system
+
+- [ ] **Reconcile the type scale and spacing scale with Figma.** Both were
+      assumed, because the Figma MCP server was not authorised during the
+      build. See "Two deviations" in the README. One edit to `theme.json`.
+- [ ] **Decide on `field-border` `#748E82`.** It was added so form fields meet
+      WCAG 2.2 SC 1.4.11; the design's own border tokens reach only 1.30:1 and
+      1.76:1 against white. If the client prefers their original colour, the
+      site cannot claim WCAG 2.2 AA.
+- [ ] **Delete the `/style-guide/` page.** It is a build tool, not a page for
+      visitors.
+- [ ] Dismiss the Wordfence "get a licence" prompt in the admin.
+
 ## Checks
 
 - [ ] Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best practices

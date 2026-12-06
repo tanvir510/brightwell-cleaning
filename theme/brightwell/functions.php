@@ -34,6 +34,9 @@ function brightwell_setup(): void {
 		'flex-width'  => true,
 	) );
 	load_theme_textdomain( 'brightwell', BRIGHTWELL_DIR . '/languages' );
+
+	// The same stylesheet in the editor, so what the client sees is what ships.
+	add_editor_style( 'style.css' );
 }
 add_action( 'after_setup_theme', 'brightwell_setup' );
 
@@ -77,3 +80,40 @@ function brightwell_trim_head(): void {
 	remove_action( 'wp_head', 'wp_generator' );
 }
 add_action( 'init', 'brightwell_trim_head' );
+
+/**
+ * The sticky mobile bar is fixed to the bottom of the viewport, so the page
+ * needs matching bottom padding or the bar covers the end of the footer.
+ * The class is added here rather than hard-coded so the padding only applies
+ * when the bar is actually on the page.
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function brightwell_body_class( array $classes ): array {
+	if ( ! is_admin() ) {
+		$classes[] = 'bw-has-sticky-bar';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'brightwell_body_class' );
+
+/**
+ * Preload the two font files that are always used above the fold, so the
+ * first paint is not held up by a font request. Only the latin subsets are
+ * preloaded; latin-ext loads on demand.
+ */
+function brightwell_preload_fonts(): void {
+	$fonts = array(
+		'/assets/fonts/space-grotesk-700-latin.woff2',
+		'/assets/fonts/inter-400-latin.woff2',
+	);
+
+	foreach ( $fonts as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_theme_file_uri( $font ) )
+		);
+	}
+}
+add_action( 'wp_head', 'brightwell_preload_fonts', 1 );

@@ -1,3 +1,53 @@
-<!-- wp:group {"layout":{"type":"constrained"}} -->
-<div class="wp-block-group"><!-- wp:site-title /--></div>
+<!-- wp:template-part {"slug":"top-bar"} /-->
+
+<!-- wp:group {"className":"bw-header","style":{"spacing":{"padding":{"top":"var:preset|spacing|sm","bottom":"var:preset|spacing|sm"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group bw-header" style="padding-top:var(--wp--preset--spacing--sm);padding-bottom:var(--wp--preset--spacing--sm)">
+
+	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|md"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group">
+
+		<!-- wp:group {"layout":{"type":"flex","verticalAlignment":"center"}} -->
+		<div class="wp-block-group">
+			<!-- wp:site-logo {"width":44} /-->
+			<!-- wp:site-title {"level":0} /-->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|md"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+		<div class="wp-block-group">
+
+			<!-- wp:navigation {"overlayMenu":"mobile","icon":"menu","style":{"spacing":{"blockGap":"var:preset|spacing|md"}},"layout":{"type":"flex","justifyContent":"right"}} -->
+				<!-- wp:navigation-submenu {"label":"Services","url":"/services/","kind":"custom-link"} -->
+					<!-- wp:navigation-link {"label":"Regular cleaning","url":"/services/regular-cleaning/","kind":"custom-link"} /-->
+					<!-- wp:navigation-link {"label":"Deep and one-off cleaning","url":"/services/deep-cleaning/","kind":"custom-link"} /-->
+					<!-- wp:navigation-link {"label":"End of tenancy cleaning","url":"/services/end-of-tenancy-cleaning/","kind":"custom-link"} /-->
+					<!-- wp:navigation-link {"label":"Carpet and upholstery cleaning","url":"/services/carpet-upholstery-cleaning/","kind":"custom-link"} /-->
+					<!-- wp:navigation-link {"label":"After builders cleaning","url":"/services/after-builders-cleaning/","kind":"custom-link"} /-->
+					<!-- wp:navigation-link {"label":"Ironing","url":"/services/ironing/","kind":"custom-link"} /-->
+					<!-- wp:navigation-link {"label":"Window cleaning","url":"/services/window-cleaning/","kind":"custom-link"} /-->
+					<!-- wp:navigation-link {"label":"Gardening","url":"/services/gardening/","kind":"custom-link"} /-->
+				<!-- /wp:navigation-submenu -->
+				<!-- wp:navigation-link {"label":"Prices","url":"/prices/","kind":"custom-link"} /-->
+				<!-- wp:navigation-link {"label":"Areas","url":"/areas/","kind":"custom-link"} /-->
+				<!-- wp:navigation-link {"label":"Reviews","url":"/reviews/","kind":"custom-link"} /-->
+				<!-- wp:navigation-link {"label":"About","url":"/about/","kind":"custom-link"} /-->
+				<!-- wp:navigation-link {"label":"Blog","url":"/blog/","kind":"custom-link"} /-->
+				<!-- wp:navigation-link {"label":"Contact","url":"/contact/","kind":"custom-link"} /-->
+			<!-- /wp:navigation -->
+
+			<!-- wp:buttons {"className":"bw-hide-mobile","layout":{"type":"flex"}} -->
+			<div class="wp-block-buttons bw-hide-mobile">
+				<!-- wp:button -->
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Get a free quote</a></div>
+				<!-- /wp:button -->
+			</div>
+			<!-- /wp:buttons -->
+
+		</div>
+		<!-- /wp:group -->
+
+	</div>
+	<!-- /wp:group -->
+
+</div>
 <!-- /wp:group -->

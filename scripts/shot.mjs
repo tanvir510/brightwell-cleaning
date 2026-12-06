@@ -19,10 +19,20 @@ import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
+/**
+ * Playwright context options. The width and height must sit inside `viewport`
+ * — passing them at the top level is silently ignored and every shot comes out
+ * at Playwright's 1280x720 default.
+ */
 const VIEWPORTS = {
-	desktop: { width: 1440, height: 1024, deviceScaleFactor: 1 },
-	tablet: { width: 1024, height: 900, deviceScaleFactor: 1 },
-	mobile: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+	desktop: { viewport: { width: 1440, height: 1024 }, deviceScaleFactor: 1 },
+	tablet: { viewport: { width: 1024, height: 900 }, deviceScaleFactor: 1 },
+	mobile: {
+		viewport: { width: 390, height: 844 },
+		deviceScaleFactor: 2,
+		isMobile: true,
+		hasTouch: true,
+	},
 };
 
 const BASE = process.env.BRIGHTWELL_URL ?? 'http://localhost:8888';
@@ -97,7 +107,8 @@ await page.waitForTimeout(opts.wait);
 await page.screenshot({ path: file, fullPage: opts.full });
 
 console.log(`${response?.status() ?? '???'}  ${url}`);
-console.log(`saved ${file}  (${opts.viewport}${opts.full ? ', full page' : ''})`);
+const { width, height } = VIEWPORTS[opts.viewport].viewport;
+console.log(`saved ${file}  (${opts.viewport} ${width}x${height}${opts.full ? ', full page' : ''})`);
 if (problems.length) {
 	console.log('\nproblems on the page:');
 	for (const p of [...new Set(problems)].slice(0, 20)) console.log(`  - ${p}`);

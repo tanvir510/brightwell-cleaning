@@ -13,4 +13,529 @@ Text Domain: brightwell
 Tags: full-site-editing, block-patterns, custom-colors, custom-logo, accessibility-ready
 */
 
-/* Design tokens live in theme.json. This file carries only what theme.json cannot express. */
+/* ==========================================================================
+   Design tokens live in theme.json. This file holds only what theme.json
+   cannot express: focus states, form controls, responsive behaviour and the
+   few component classes the patterns rely on.
+
+   Contents
+     1. Base
+     2. Accessibility — skip link, focus, reduced motion
+     3. Forms
+     4. Components
+     5. Responsive
+   ========================================================================== */
+
+
+/* 1. Base
+   ========================================================================== */
+
+:root {
+	--bw-radius-sm: var(--wp--custom--radius--sm, 10px);
+	--bw-radius-md: var(--wp--custom--radius--md, 16px);
+	--bw-radius-lg: var(--wp--custom--radius--lg, 24px);
+	--bw-radius-pill: var(--wp--custom--radius--pill, 999px);
+	--bw-transition: var(--wp--custom--transition--base, 160ms cubic-bezier(0.2, 0, 0.2, 1));
+}
+
+/* Border-box everywhere. Without it a field at width:100% with padding and a
+   border is wider than its column, which pushed the page sideways on mobile. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scroll-behavior: smooth;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-wrap: pretty;
+}
+
+/* Headings read better with balanced wrapping — no widowed single words. */
+h1, h2, h3, .wp-block-post-title {
+	text-wrap: balance;
+}
+
+/* Images never overflow their column. */
+img, svg, video {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Inline SVG icons inherit the surrounding text colour, per the Figma icon
+   style: 2px stroke, rounded caps. */
+.bw-icon {
+	width: 1.5rem;
+	height: 1.5rem;
+	flex: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	fill: none;
+}
+
+
+/* 2. Accessibility
+   ========================================================================== */
+
+/* Skip link. WordPress 7.0+ inserts this itself, server-side, just before
+   .wp-site-blocks, and gives <main> the matching id — so the theme only has to
+   style it. It carries .screen-reader-text too, hence the extra specificity
+   here to override the visually-hidden rules further down. */
+#wp-skip-link:focus,
+#wp-skip-link:focus-visible {
+	position: fixed !important;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 9999;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0.75rem 1.25rem;
+	overflow: visible;
+	clip-path: none;
+	white-space: nowrap;
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--surface);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--body);
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: var(--bw-radius-sm);
+	box-shadow: var(--wp--preset--shadow--lift);
+}
+
+/* The skip target should not draw a focus ring when jumped to. */
+main:focus {
+	outline: none;
+}
+
+/* One visible focus ring everywhere, strong enough for WCAG 2.2 AA.
+   :focus-visible keeps it off mouse clicks but on for keyboard users. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: var(--wp--custom--focus--width, 3px) solid var(--wp--preset--color--accent);
+	outline-offset: var(--wp--custom--focus--offset, 2px);
+	border-radius: var(--bw-radius-sm);
+}
+
+/* On the accent background a dark ring would disappear, so flip it. */
+.has-accent-background-color :where(a, button, input, select, textarea, summary):focus-visible,
+.bw-on-dark :where(a, button, input, select, textarea, summary):focus-visible {
+	outline-color: var(--wp--preset--color--highlight);
+}
+
+/* Anything that moves, stops moving when the visitor asks for that. */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Visually hidden, but still read out. */
+.screen-reader-text,
+.bw-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.screen-reader-text:focus,
+.bw-visually-hidden:focus {
+	position: static !important;
+	width: auto;
+	height: auto;
+	margin: 0;
+	clip-path: none;
+	white-space: normal;
+}
+
+
+/* 3. Forms
+   ========================================================================== */
+
+/* Styled from the tokens so Fluent Forms, core blocks and our own blocks all
+   look like one form. Fluent Forms is scoped under .frm-fluent-form. */
+.bw-field,
+.frm-fluent-form input[type="text"],
+.frm-fluent-form input[type="email"],
+.frm-fluent-form input[type="tel"],
+.frm-fluent-form input[type="number"],
+.frm-fluent-form input[type="date"],
+.frm-fluent-form select,
+.frm-fluent-form textarea {
+	width: 100%;
+	padding: 0.75rem 1rem;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--body);
+	line-height: 1.5;
+	color: var(--wp--preset--color--ink);
+	background-color: var(--wp--preset--color--surface);
+	/* field-border, not border: a form field's boundary is a user interface
+	   component, so WCAG 2.2 SC 1.4.11 wants 3:1 against the background. The
+	   design's #DCE3DF manages 1.30:1 and #B9C6C0 only 1.76:1. See the README. */
+	border: 1px solid var(--wp--preset--color--field-border);
+	border-radius: var(--bw-radius-sm);
+	transition: border-color var(--bw-transition), box-shadow var(--bw-transition);
+	/* 16px minimum stops iOS zooming the page on focus. */
+	min-height: 48px;
+}
+
+.bw-field:hover,
+.frm-fluent-form input:hover,
+.frm-fluent-form select:hover,
+.frm-fluent-form textarea:hover {
+	border-color: var(--wp--preset--color--muted);
+}
+
+.bw-field:focus,
+.frm-fluent-form input:focus,
+.frm-fluent-form select:focus,
+.frm-fluent-form textarea:focus {
+	border-color: var(--wp--preset--color--accent);
+	box-shadow: var(--wp--preset--shadow--focus);
+	outline: none;
+}
+
+.frm-fluent-form textarea {
+	min-height: 8rem;
+	resize: vertical;
+}
+
+/* Every field is labelled — the label is never a placeholder. */
+.bw-label,
+.frm-fluent-form label {
+	display: inline-block;
+	margin-bottom: 0.375rem;
+	font-size: var(--wp--preset--font-size--label);
+	font-weight: 500;
+	color: var(--wp--preset--color--ink);
+}
+
+.bw-hint,
+.frm-fluent-form .ff-el-help-message {
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+/* Errors use the warning tokens, and never colour alone. */
+.frm-fluent-form .ff-el-is-error input,
+.frm-fluent-form .ff-el-is-error select,
+.frm-fluent-form .ff-el-is-error textarea,
+.bw-field[aria-invalid="true"] {
+	border-color: var(--wp--preset--color--warning-text);
+	background-color: var(--wp--preset--color--warning-bg);
+}
+
+.frm-fluent-form .error,
+.bw-field-error {
+	display: block;
+	margin-top: 0.375rem;
+	font-size: var(--wp--preset--font-size--body-small);
+	font-weight: 500;
+	color: var(--wp--preset--color--warning-text);
+}
+
+/* Checkboxes and radios: a 20px control with a 44px hit area. */
+.bw-check {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	min-height: 44px;
+	padding: 0.5rem 0;
+	cursor: pointer;
+}
+
+.bw-check input[type="checkbox"],
+.bw-check input[type="radio"] {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin: 2px 0 0;
+	accent-color: var(--wp--preset--color--accent);
+	cursor: pointer;
+}
+
+/* A select needs its own arrow once the native one is styled away. */
+.bw-field--select,
+.frm-fluent-form select {
+	appearance: none;
+	padding-right: 2.75rem;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A5852' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 1rem center;
+	background-size: 1.125rem;
+}
+
+
+/* 4. Components
+   ========================================================================== */
+
+/* Card — the shared shell behind service, price, review and blog cards. */
+.bw-card {
+	display: flex;
+	flex-direction: column;
+	background-color: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--bw-radius-lg);
+	overflow: hidden;
+	transition: border-color var(--bw-transition), box-shadow var(--bw-transition),
+		transform var(--bw-transition);
+}
+
+.bw-card--hover:hover {
+	border-color: var(--wp--preset--color--border-strong);
+	box-shadow: var(--wp--preset--shadow--lift);
+	transform: translateY(-2px);
+}
+
+.bw-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--xxs);
+	padding: var(--wp--preset--spacing--md);
+}
+
+/* Eyebrow — the small uppercase kicker above a heading. */
+.bw-eyebrow {
+	display: block;
+	margin: 0 0 0.5rem;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--eyebrow);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--accent);
+}
+
+/* Chips and badges. */
+.bw-chip {
+	display: inline-flex;
+	gap: 0.5rem;
+	align-items: center;
+	padding: 0.375rem 0.875rem;
+	font-size: var(--wp--preset--font-size--body-small);
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--wp--preset--color--ink);
+	background-color: var(--wp--preset--color--accent-tint);
+	border-radius: var(--bw-radius-pill);
+	text-decoration: none;
+}
+
+a.bw-chip:hover {
+	background-color: var(--wp--preset--color--on-accent-muted);
+}
+
+.bw-badge {
+	display: inline-block;
+	padding: 0.25rem 0.75rem;
+	font-size: var(--wp--preset--font-size--eyebrow);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--ink);
+	background-color: var(--wp--preset--color--highlight);
+	border-radius: var(--bw-radius-pill);
+}
+
+/* Secondary button — core's outline style, in our tokens. */
+.wp-block-button.is-style-outline > .wp-block-button__link,
+.bw-button--secondary {
+	color: var(--wp--preset--color--accent);
+	background-color: transparent;
+	border: 2px solid var(--wp--preset--color--accent);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover,
+.bw-button--secondary:hover {
+	color: var(--wp--preset--color--surface);
+	background-color: var(--wp--preset--color--accent);
+}
+
+/* Top bar — phone, email and hours; hidden on mobile, where the sticky bar
+   does the same job. */
+.bw-topbar {
+	font-size: var(--wp--preset--font-size--body-small);
+	background-color: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--dark-muted);
+}
+
+.bw-topbar a {
+	color: var(--wp--preset--color--dark-muted);
+	text-decoration: none;
+}
+
+.bw-topbar a:hover {
+	color: var(--wp--preset--color--surface);
+	text-decoration: underline;
+}
+
+/* Header sits above the page and stays put while scrolling. */
+.bw-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background-color: var(--wp--preset--color--surface);
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+/* Sticky mobile bar — Call and Get a quote. Shown only at 768px and below. */
+.bw-sticky-bar {
+	display: none;
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 200;
+	gap: 0.75rem;
+	padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+	background-color: var(--wp--preset--color--surface);
+	border-top: 1px solid var(--wp--preset--color--border);
+	box-shadow: 0 -4px 16px rgba(19, 32, 28, 0.08);
+}
+
+.bw-sticky-bar > * {
+	flex: 1 1 0;
+}
+
+/* FAQ accordion, built on core <details> so it works without JavaScript. */
+.wp-block-details summary {
+	cursor: pointer;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+	list-style: none;
+}
+
+.wp-block-details summary::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-details summary::after {
+	content: "";
+	float: right;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-left: 1rem;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--bw-transition);
+}
+
+.wp-block-details[open] summary::after {
+	transform: rotate(180deg);
+}
+
+/* A page section. Patterns use this for consistent vertical rhythm. */
+.bw-section {
+	padding-block: var(--wp--preset--spacing--xxxl);
+}
+
+.bw-section--tight {
+	padding-block: var(--wp--preset--spacing--xxl);
+}
+
+
+/* Footer — on the dark ink background the accent green fails contrast, so
+   links take the light tokens instead. */
+.bw-footer a {
+	color: var(--wp--preset--color--dark-muted);
+	text-decoration: none;
+}
+
+.bw-footer a:hover,
+.bw-footer a:focus-visible {
+	color: var(--wp--preset--color--surface);
+	text-decoration: underline;
+}
+
+.bw-footer .bw-footer-list {
+	padding-left: 0;
+	list-style: none;
+}
+
+.bw-footer .bw-footer-list li + li {
+	margin-top: 0.5rem;
+}
+
+/* The footer's quote button keeps the accent background, which passes
+   contrast against white text regardless of the dark surround. */
+.bw-footer .wp-block-button__link {
+	color: var(--wp--preset--color--surface);
+	text-decoration: none;
+}
+
+/* Navigation submenu — the Services dropdown. */
+.wp-block-navigation .wp-block-navigation__submenu-container {
+	min-width: 16rem;
+	padding: 0.5rem;
+	background-color: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--bw-radius-md);
+	box-shadow: var(--wp--preset--shadow--card);
+}
+
+.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.5rem 0.75rem;
+	border-radius: var(--bw-radius-sm);
+}
+
+.wp-block-navigation
+	.wp-block-navigation__submenu-container
+	.wp-block-navigation-item__content:hover {
+	background-color: var(--wp--preset--color--accent-tint);
+}
+
+
+/* 5. Responsive
+   ========================================================================== */
+
+/* Breakpoints are 1024 and 768, matching the Figma frames. */
+@media (max-width: 1024px) {
+	.bw-hide-tablet {
+		display: none !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.bw-topbar,
+	.bw-hide-mobile {
+		display: none !important;
+	}
+
+	.bw-sticky-bar {
+		display: flex;
+	}
+
+	/* Leave room for the sticky bar so it never covers the footer. */
+	body.bw-has-sticky-bar {
+		padding-bottom: 5.5rem;
+	}
+}
+
+@media (min-width: 769px) {
+	.bw-show-mobile {
+		display: none !important;
+	}
+}
