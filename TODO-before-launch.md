@@ -1,0 +1,70 @@
+# Before this site goes live
+
+Everything below is a placeholder put in to build against. The site must not be
+launched until each line is done. Items are added to this list as each phase
+lands.
+
+## Brand and identity
+
+- [ ] **Brand name and logo.** "Brightwell Home Cleaning" is a sample brand.
+      Replace the name, the logo and the favicon.
+- [ ] **Company number.** The footer reads "Registered in England and Wales ·
+      Company no. TODO". UK law requires the real number on the site.
+- [ ] **Registered address.** Needed in the footer and the legal pages.
+
+## Contact details
+
+- [ ] **Phone number.** `020 7946 0321` is an **Ofcom drama number**, reserved
+      for fiction. It must be replaced before launch. It appears in the top bar,
+      the sticky mobile bar, the footer and the schema markup.
+- [ ] **Enquiry email.** Currently `hello@brightwellcleaning.co.uk`. Confirm the
+      real inbox, and that someone watches it every working day.
+- [ ] **Opening hours.** Currently Mon–Fri 8am–6pm. Confirm.
+
+## Prices and coverage
+
+- [ ] **Prices.** Every figure on the site is a guide price from the design, and
+      every one is shown as "from" and VAT included. Confirm the real numbers.
+- [ ] **Postcodes.** The checker covers KT1–KT6, SW19, SW20, TW1, TW2, TW9–TW12.
+      Confirm the real coverage area.
+- [ ] **Minimum visit** lengths and the eco kit surcharge.
+
+## Content that cannot ship as-is
+
+- [ ] **Reviews.** The sample reviews are placeholders, marked in the markup with
+      `<!-- SAMPLE REVIEWS – replace with Google reviews before launch -->`.
+      Replace them with real Google reviews. **Under the UK DMCC Act 2024, fake
+      reviews are illegal** — do not launch with invented ones.
+- [ ] **Stats.** 68%, 350+, 4.9★ and "312 reviews" are samples from the design.
+      Replace with real figures or remove them.
+- [ ] **Photos.** Every photo is an AI-generated stand-in, named `standin-*.webp`
+      so they are easy to find. Replace with real photographs of the team,
+      the vans and actual work — especially the team photo on /about/ and the
+      before/after images.
+
+## Keys and services
+
+- [ ] **Cloudflare Turnstile.** Site key and secret key are empty. Forms are
+      protected only by a honeypot until these are filled in.
+- [ ] **SMTP.** WP Mail SMTP is set up with placeholders for Brevo or Postmark.
+      Add the real API key, then publish the SPF, DKIM and DMARC DNS records.
+- [ ] **Google reviews.** The reviews block is editable cards for now. Wiring it
+      to the Google Places API needs an API key — none is committed.
+- [ ] **Google Search Console and Analytics.** Not set up.
+
+## Legal
+
+- [ ] **A solicitor must review the legal pages.** The privacy policy, cookie
+      policy, terms and conditions and complaints pages are drafts written to
+      cover the form data and the ICO complaint route. They are a starting
+      point, not legal advice.
+- [ ] Confirm the ICO registration (data protection fee) is in place.
+- [ ] Confirm insurance details before they are mentioned anywhere.
+
+## Checks
+
+- [ ] Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best practices
+      ≥ 95, SEO ≥ 95 on Home, Contact and a blog post.
+- [ ] Submit every form on staging and confirm both emails arrive and the entry
+      is stored.
+- [ ] Remove the local-only settings: Mailpit SMTP host, `WP_DEBUG`.

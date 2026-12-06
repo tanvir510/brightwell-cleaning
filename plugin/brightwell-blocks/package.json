@@ -1,0 +1,16 @@
+{
+  "name": "brightwell-blocks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Custom blocks for the Brightwell Home Cleaning WordPress site.",
+  "scripts": {
+    "build": "wp-scripts build --experimental-modules",
+    "start": "wp-scripts start --experimental-modules",
+    "lint:js": "wp-scripts lint-js",
+    "lint:css": "wp-scripts lint-style",
+    "format": "wp-scripts format"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0"
+  }
+}

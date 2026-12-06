@@ -1,0 +1,20 @@
+{
+  "name": "brightwell-cleaning",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Brightwell Home Cleaning \u2014 custom WordPress block theme and blocks plugin.",
+  "scripts": {
+    "start": "wp-env start",
+    "stop": "wp-env stop",
+    "destroy": "wp-env destroy",
+    "clean": "wp-env clean all",
+    "wp": "wp-env run cli wp",
+    "logs": "wp-env logs all",
+    "shot": "node scripts/shot.mjs",
+    "setup": "./scripts/setup.sh"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^10.17.0",
+    "playwright": "^1.65.2"
+  }
+}

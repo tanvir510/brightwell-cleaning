@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Brightwell Home Cleaning — rebuild the whole local site from nothing.
+#
+#   ./scripts/setup.sh            full rebuild (keeps the existing database)
+#   ./scripts/setup.sh --fresh    destroy the database first, then rebuild
+#
+# Each numbered script is idempotent and can also be run on its own.
+
+source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
+
+FRESH=0
+for arg in "$@"; do
+	case "$arg" in
+		--fresh) FRESH=1 ;;
+		-h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+		*) die "Unknown option: $arg" ;;
+	esac
+done
+
+require_cmd docker
+require_cmd npx
+cd "$PROJECT_ROOT"
+
+if [ ! -d node_modules ]; then
+	log "Installing node dependencies"
+	npm install
+fi
+
+if [ "$FRESH" = "1" ]; then
+	warn "--fresh: destroying the local database and uploads"
+	npx wp-env destroy || true
+fi
+
+log "Starting WordPress (wp-env)"
+npx wp-env start
+
+log "Applying WordPress settings"
+"$SCRIPT_DIR/10-settings.sh"
+
+log "Starting the local mail catcher"
+"$SCRIPT_DIR/20-mail.sh"
+
+# Later phases append their scripts here:
+#   30-pages.sh     page tree and menus          (Phase 6)
+#   40-forms.sh     Fluent Forms import          (Phase 5)
+#   50-media.sh     image import and alt text    (Phase 7)
+#   60-posts.sh     blog posts                   (Phase 8)
+#   70-seo.sh       Rank Math and schema         (Phase 9)
+
+printf '\n'
+ok "Site ready:  http://localhost:8888"
+ok "Admin:       http://localhost:8888/wp-admin  (admin / password)"
+ok "Mail:        http://localhost:8025"

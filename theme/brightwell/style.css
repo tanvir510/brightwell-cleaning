@@ -1,0 +1,16 @@
+/*
+Theme Name: Brightwell
+Theme URI: https://brightwellcleaning.co.uk
+Author: Brightwell Home Cleaning
+Description: Custom block theme for Brightwell Home Cleaning — a UK home-cleaning company in Kingston upon Thames. Full Site Editing, enquiry-only (no booking, no payment).
+Requires at least: 6.5
+Tested up to: 6.8
+Requires PHP: 8.2
+Version: 0.1.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: brightwell
+Tags: full-site-editing, block-patterns, custom-colors, custom-logo, accessibility-ready
+*/
+
+/* Design tokens live in theme.json. This file carries only what theme.json cannot express. */

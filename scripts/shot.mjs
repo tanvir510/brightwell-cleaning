@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/**
+ * Screenshot helper, used from Phase 1 onwards to check our own work against
+ * the Figma frames.
+ *
+ *   node scripts/shot.mjs <url-or-path> [--out name] [--viewport desktop|mobile|tablet]
+ *                                       [--full] [--wait ms] [--admin]
+ *
+ *   node scripts/shot.mjs /                 --out home-desktop --viewport desktop --full
+ *   node scripts/shot.mjs /services/ironing --out ironing     --viewport mobile  --full
+ *
+ * Desktop is 1440px wide and mobile 390px, matching the Figma frames
+ * (1440 desktop frame, 768 and 1024 breakpoints).
+ *
+ * Images land in docs/screenshots/.
+ */
+
+import { chromium } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+
+const VIEWPORTS = {
+	desktop: { width: 1440, height: 1024, deviceScaleFactor: 1 },
+	tablet: { width: 1024, height: 900, deviceScaleFactor: 1 },
+	mobile: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+};
+
+const BASE = process.env.BRIGHTWELL_URL ?? 'http://localhost:8888';
+const OUT_DIR = path.resolve(import.meta.dirname, '..', 'docs', 'screenshots');
+
+function parseArgs(argv) {
+	const opts = { viewport: 'desktop', full: false, wait: 400, admin: false };
+	const rest = [];
+	for (let i = 0; i < argv.length; i += 1) {
+		const a = argv[i];
+		if (a === '--full') opts.full = true;
+		else if (a === '--admin') opts.admin = true;
+		else if (a === '--out') opts.out = argv[++i];
+		else if (a === '--viewport') opts.viewport = argv[++i];
+		else if (a === '--wait') opts.wait = Number(argv[++i]);
+		else rest.push(a);
+	}
+	opts.target = rest[0] ?? '/';
+	return opts;
+}
+
+const opts = parseArgs(process.argv.slice(2));
+
+if (!VIEWPORTS[opts.viewport]) {
+	console.error(`Unknown viewport '${opts.viewport}'. Use: ${Object.keys(VIEWPORTS).join(', ')}`);
+	process.exit(1);
+}
+
+const url = /^https?:\/\//.test(opts.target) ? opts.target : BASE + opts.target;
+const name = opts.out ?? (opts.target.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home');
+const file = path.join(OUT_DIR, `${name}-${opts.viewport}.png`);
+
+await mkdir(OUT_DIR, { recursive: true });
+
+const browser = await chromium.launch();
+const context = await browser.newContext({
+	...VIEWPORTS[opts.viewport],
+	// The copy is UK English, so render with a UK locale and timezone.
+	locale: 'en-GB',
+	timezoneId: 'Europe/London',
+	// Honour the design's reduced-motion support rather than catching
+	// mid-animation frames.
+	reducedMotion: 'reduce',
+});
+
+const page = await context.newPage();
+
+// Surface page problems instead of silently shooting a broken page.
+const problems = [];
+page.on('console', (m) => {
+	if (m.type() === 'error') problems.push(`console: ${m.text()}`);
+});
+page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+page.on('response', (r) => {
+	if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`);
+});
+
+if (opts.admin) {
+	await page.goto(`${BASE}/wp-login.php`, { waitUntil: 'domcontentloaded' });
+	await page.fill('#user_login', process.env.WP_USER ?? 'admin');
+	await page.fill('#user_pass', process.env.WP_PASS ?? 'password');
+	await page.click('#wp-submit');
+	await page.waitForLoadState('domcontentloaded');
+}
+
+const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 60_000 });
+
+// Fonts are hosted locally; wait for them so text is never measured unstyled.
+await page.evaluate(() => document.fonts.ready);
+await page.waitForTimeout(opts.wait);
+
+await page.screenshot({ path: file, fullPage: opts.full });
+
+console.log(`${response?.status() ?? '???'}  ${url}`);
+console.log(`saved ${file}  (${opts.viewport}${opts.full ? ', full page' : ''})`);
+if (problems.length) {
+	console.log('\nproblems on the page:');
+	for (const p of [...new Set(problems)].slice(0, 20)) console.log(`  - ${p}`);
+}
+
+await browser.close();

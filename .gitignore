@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+plugin/brightwell-blocks/build/
+theme/brightwell/assets/css/*.map
+
+# Local env
+.wp-env.override.json
+*.log
+.DS_Store
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Site exports (large)
+exports/*.sql
+exports/*.tar.gz
+exports/*.zip
