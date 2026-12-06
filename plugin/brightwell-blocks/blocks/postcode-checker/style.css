@@ -1,0 +1,40 @@
+/* Postcode checker. */
+.bw-postcode__form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: flex-end;
+	max-width: 32rem;
+}
+
+.bw-postcode__field { flex: 1 1 14rem; }
+
+.bw-postcode__button {
+	min-height: 48px;
+	white-space: nowrap;
+}
+
+.bw-postcode__result {
+	margin: 0.875rem 0 0;
+	font-weight: 500;
+	min-height: 1.5rem;
+}
+
+.bw-postcode__result[data-state="yes"]   { color: var(--wp--preset--color--accent, #0b6b5a); }
+.bw-postcode__result[data-state="no"],
+.bw-postcode__result[data-state="error"] { color: var(--wp--preset--color--warning-text, #9a3b12); }
+
+.bw-postcode__towns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1.25rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bw-postcode__note {
+	margin: 1rem 0 0;
+	font-size: var(--wp--preset--font-size--body-small, 0.875rem);
+	color: var(--wp--preset--color--muted, #4a5852);
+}

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "brightwell/sticky-bar",
+	"version": "0.1.0",
+	"title": "Sticky mobile bar",
+	"category": "brightwell",
+	"icon": "smartphone",
+	"description": "A bar fixed to the bottom of the screen on phones, with Call and Get a quote. Hidden above 768px, where the header already carries both.",
+	"keywords": [ "sticky", "mobile", "call", "quote" ],
+	"textdomain": "brightwell-blocks",
+	"supports": { "html": false, "align": false, "inserter": true },
+	"attributes": {
+		"phoneDisplay": { "type": "string", "default": "020 7946 0321" },
+		"phoneHref":    { "type": "string", "default": "+442079460321" },
+		"callLabel":    { "type": "string", "default": "Call" },
+		"quoteLabel":   { "type": "string", "default": "Get a quote" },
+		"quoteUrl":     { "type": "string", "default": "/contact/" }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

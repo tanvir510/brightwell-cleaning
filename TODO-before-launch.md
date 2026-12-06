@@ -74,6 +74,20 @@ lands.
       visitors.
 - [ ] Dismiss the Wordfence "get a licence" prompt in the admin.
 
+## Home page
+
+- [ ] **The order of the 15 sections is an assumption.** Figma frame 11:275 was
+      never readable, so the running order was inferred from the widget list in
+      Section 7 of the brief. Check it against the design and reorder in the
+      page editor — each section is a separate pattern, so reordering is drag
+      and drop.
+- [ ] **Replace the 13 placeholder images.** They are flat SVGs in
+      `theme/brightwell/assets/img/placeholder-*.svg`, captioned so nobody
+      mistakes one for a finished image. Phase 7 swaps in real files.
+- [ ] The hero, quote and newsletter forms are **not yet wired to Fluent
+      Forms** — Phase 5 does that. Until then they hand over to `/contact/`.
+      Search the patterns for `data-bw-form-slot` to find them.
+
 ## Checks
 
 - [ ] Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best practices

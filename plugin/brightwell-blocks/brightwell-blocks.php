@@ -25,28 +25,37 @@ define( 'BRIGHTWELL_BLOCKS_FILE', __FILE__ );
 define( 'BRIGHTWELL_BLOCKS_DIR', __DIR__ );
 
 /**
- * Register every built block.
+ * Register every block.
  *
- * Blocks are built with @wordpress/scripts into /build. Each block directory
- * holds its own block.json, so registration is a single directory walk and
- * new blocks need no change here.
+ * Each block lives in its own folder under /blocks with a block.json, so
+ * adding one needs no change here. These are dynamic blocks rendered by PHP
+ * with plain-JavaScript editor scripts, so there is no build step to run
+ * before the plugin works — the dependencies each editor script needs are
+ * declared in its own index.asset.php.
  */
 function brightwell_blocks_register(): void {
-	$build = BRIGHTWELL_BLOCKS_DIR . '/build';
-
-	if ( ! is_dir( $build ) ) {
-		return;
-	}
-
-	// WordPress 6.8+ can register a whole folder of blocks in one call.
-	if ( function_exists( 'wp_register_block_types_from_metadata_collection' )
-		&& file_exists( $build . '/blocks-manifest.php' ) ) {
-		wp_register_block_types_from_metadata_collection( $build, $build . '/blocks-manifest.php' );
-		return;
-	}
-
-	foreach ( (array) glob( $build . '/*/block.json' ) as $metadata ) {
+	foreach ( (array) glob( BRIGHTWELL_BLOCKS_DIR . '/blocks/*/block.json' ) as $metadata ) {
 		register_block_type( dirname( (string) $metadata ) );
 	}
 }
 add_action( 'init', 'brightwell_blocks_register' );
+
+/**
+ * A category of our own, so the client finds these blocks together instead of
+ * hunting through everything core offers.
+ *
+ * @param array<int, array<string, mixed>> $categories Block categories.
+ * @return array<int, array<string, mixed>>
+ */
+function brightwell_blocks_category( array $categories ): array {
+	array_unshift(
+		$categories,
+		array(
+			'slug'  => 'brightwell',
+			'title' => __( 'Brightwell', 'brightwell-blocks' ),
+			'icon'  => null,
+		)
+	);
+	return $categories;
+}
+add_filter( 'block_categories_all', 'brightwell_blocks_category' );

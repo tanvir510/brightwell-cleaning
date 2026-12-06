@@ -140,6 +140,37 @@ silently falls back to inherited text. The slugs here avoid letter-digit
 boundaries for that reason: spacing runs `xxxs … xxxxl`, and the heading sizes
 are `heading-md`, `heading-lg`, `heading-xl`.
 
+## The home page
+
+Fifteen sections. Fourteen are block patterns in `theme/brightwell/patterns`,
+and the fifteenth — the sticky mobile bar — is a block in the template, since
+it is fixed to the viewport rather than part of the flow.
+
+The sections live in the **Home page's own content**, not in the template, so
+the client reorders, removes or edits them in the ordinary page editor. The
+page content is nothing but a list of pattern references, so the markup itself
+stays in the theme and in Git until somebody deliberately detaches a section.
+
+Rebuild the page with `./scripts/30-pages.sh`.
+
+### Custom blocks
+
+Three things core blocks cannot do, in `plugin/brightwell-blocks/blocks`:
+
+| Block | What it does |
+|---|---|
+| `brightwell/before-after` | Wipe between two photographs. The control is a native range input, so keyboard, touch and screen-reader support come from the browser. |
+| `brightwell/postcode-checker` | Checks a postcode against an editable prefix list, in the browser. Nobody is turned away — an uncovered postcode is invited to enquire anyway. |
+| `brightwell/sticky-bar` | Call and Get a quote, fixed to the bottom of the screen at 768px and below. |
+
+They are **dynamic blocks with no build step**: `block.json` plus `render.php`,
+a plain-JavaScript editor script and a hand-written `index.asset.php` listing
+its dependencies. There is nothing to compile before the plugin works, which
+keeps the repository honest — what is in Git is what runs.
+
+`node scripts/test-blocks.mjs` drives all three the way a visitor would,
+including with the keyboard.
+
 ## Deploying
 
 _Filled in at Phase 10._

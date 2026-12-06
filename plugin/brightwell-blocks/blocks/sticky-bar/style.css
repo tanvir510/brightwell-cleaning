@@ -1,0 +1,25 @@
+/* Sticky mobile bar. The base .bw-sticky-bar rules live in the theme, because
+   the theme also owns the page padding that stops the bar covering content. */
+/* Two classes, so this outranks .wp-element-button from theme.json — the two
+   buttons must not look identical. */
+.bw-sticky-bar .bw-sticky-bar__call {
+	color: var(--wp--preset--color--accent, #0b6b5a);
+	background: var(--wp--preset--color--surface, #fff);
+	border: 2px solid var(--wp--preset--color--accent, #0b6b5a);
+}
+
+.bw-sticky-bar__call,
+.bw-sticky-bar__quote {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	text-align: center;
+	text-decoration: none;
+}
+
+.bw-sticky-bar .bw-sticky-bar__call:hover,
+.bw-sticky-bar .bw-sticky-bar__call:focus-visible {
+	color: var(--wp--preset--color--surface, #fff);
+	background: var(--wp--preset--color--accent, #0b6b5a);
+}

@@ -539,3 +539,600 @@ a.bw-chip:hover {
 		display: none !important;
 	}
 }
+
+
+/* 6. Home page components
+   ==========================================================================
+   Used by the section patterns in /patterns. Everything here is driven by the
+   tokens in theme.json, so a change there carries through.
+   ========================================================================== */
+
+/* --- shared ------------------------------------------------------------- */
+
+.bw-on-dark,
+.bw-on-dark p {
+	color: var(--wp--preset--color--dark-muted);
+}
+
+.bw-on-dark .bw-eyebrow,
+.bw-eyebrow--onDark {
+	color: var(--wp--preset--color--highlight);
+}
+
+/* These must outrank the is-style-outline rule above, which carries three
+   classes — on a dark background its accent-green text is unreadable. */
+.wp-block-button.bw-button--onDark > .wp-block-button__link,
+.wp-block-button.bw-button--onAccent > .wp-block-button__link {
+	color: var(--wp--preset--color--surface);
+	border-color: var(--wp--preset--color--surface);
+	background-color: transparent;
+}
+
+.wp-block-button.bw-button--onDark > .wp-block-button__link:hover,
+.wp-block-button.bw-button--onDark > .wp-block-button__link:focus-visible,
+.wp-block-button.bw-button--onAccent > .wp-block-button__link:hover,
+.wp-block-button.bw-button--onAccent > .wp-block-button__link:focus-visible {
+	color: var(--wp--preset--color--ink);
+	background-color: var(--wp--preset--color--surface);
+}
+
+/* Star rating. The figure is read out once by the hidden text in the markup,
+   so the stars themselves are hidden from screen readers. */
+.bw-stars {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	color: var(--wp--preset--color--highlight);
+}
+
+.bw-stars__star .bw-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+.bw-stars__star.is-filled .bw-icon {
+	fill: currentColor;
+}
+
+/* A tick list, used in price cards and the quote panel. */
+.bw-ticklist {
+	display: grid;
+	gap: 0.625rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bw-ticklist--two {
+	grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+}
+
+.bw-ticklist li {
+	display: flex;
+	gap: 0.625rem;
+	align-items: flex-start;
+	font-size: var(--wp--preset--font-size--body-small);
+}
+
+.bw-ticklist .bw-icon {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: 0.125rem;
+	color: var(--wp--preset--color--accent);
+}
+
+/* Card grids. */
+.bw-cardgrid {
+	display: grid;
+	gap: var(--wp--preset--spacing--md);
+	margin: var(--wp--preset--spacing--lg) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bw-cardgrid--3 { grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+.bw-cardgrid--4 { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+
+.bw-card__media {
+	display: block;
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	background: var(--wp--preset--color--accent-tint);
+}
+
+.bw-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bw-card__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--card);
+	line-height: 1.3;
+}
+
+.bw-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card is clickable, but only the title is a link — so the link
+   text a screen reader announces is still the service name. */
+.bw-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.bw-cardgrid .bw-card { position: relative; }
+
+.bw-card__title a:hover { text-decoration: underline; }
+
+.bw-card__text {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+.bw-card__price {
+	margin: auto 0 0;
+	padding-top: 0.5rem;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--body-large);
+	font-weight: 700;
+	color: var(--wp--preset--color--accent);
+}
+
+/* --- hero --------------------------------------------------------------- */
+
+.bw-hero .wp-block-cover__inner-container {
+	width: 100%;
+	max-width: var(--wp--style--global--content-size);
+	margin-inline: auto;
+}
+
+.bw-chip--onDark {
+	background: rgba(255, 255, 255, 0.14);
+	color: var(--wp--preset--color--surface);
+	backdrop-filter: blur(2px);
+}
+
+.bw-hero__points {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.5rem;
+	margin: var(--wp--preset--spacing--md) 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--dark-muted);
+}
+
+.bw-hero__points li {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.bw-hero__points .bw-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+	color: var(--wp--preset--color--highlight);
+}
+
+/* --- quote card --------------------------------------------------------- */
+
+.bw-quote-card {
+	padding: var(--wp--preset--spacing--md);
+	background: var(--wp--preset--color--surface);
+	border-radius: var(--bw-radius-lg);
+	box-shadow: var(--wp--preset--shadow--lift);
+	color: var(--wp--preset--color--ink);
+}
+
+.bw-quote-card__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--heading-md);
+	line-height: 1.25;
+}
+
+.bw-quote-card__note {
+	margin: 0.375rem 0 var(--wp--preset--spacing--sm);
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+.bw-quote-card__form {
+	display: grid;
+	gap: var(--wp--preset--spacing--xs);
+}
+
+.bw-quote-card__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+	gap: var(--wp--preset--spacing--xs);
+}
+
+.bw-quote-card__submit {
+	width: 100%;
+	min-height: 48px;
+	margin-top: 0.25rem;
+	text-align: center;
+	text-decoration: none;
+}
+
+a.bw-quote-card__submit {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.bw-quote-card__small {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+/* --- promise strip ------------------------------------------------------ */
+
+.bw-promise {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	gap: var(--wp--preset--spacing--md);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bw-promise__item {
+	display: flex;
+	gap: 0.875rem;
+	align-items: flex-start;
+}
+
+.bw-promise__icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--surface);
+	border-radius: var(--bw-radius-md);
+}
+
+.bw-promise__text { display: grid; gap: 0.25rem; }
+.bw-promise__text strong { font-size: var(--wp--preset--font-size--body); }
+.bw-promise__text span {
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+/* --- stats -------------------------------------------------------------- */
+
+.bw-stats {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: var(--wp--preset--spacing--md);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bw-stats__item {
+	padding: var(--wp--preset--spacing--md);
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: var(--bw-radius-lg);
+}
+
+.bw-stats__figure {
+	display: block;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--heading-lg);
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--wp--preset--color--surface);
+}
+
+.bw-stats__label {
+	display: block;
+	margin-top: 0.375rem;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--dark-muted);
+}
+
+/* --- how it works ------------------------------------------------------- */
+
+.bw-steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	gap: var(--wp--preset--spacing--md);
+	margin: var(--wp--preset--spacing--lg) 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: bw-step;
+}
+
+.bw-steps__item {
+	position: relative;
+	padding: var(--wp--preset--spacing--md);
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--bw-radius-lg);
+}
+
+.bw-steps__number {
+	position: absolute;
+	top: var(--wp--preset--spacing--md);
+	right: var(--wp--preset--spacing--md);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--heading-lg);
+	font-weight: 700;
+	line-height: 1;
+	color: var(--wp--preset--color--accent-tint);
+}
+
+.bw-steps__icon {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 0.75rem;
+	color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--accent-tint);
+	border-radius: var(--bw-radius-md);
+}
+
+.bw-steps__title {
+	margin: 0 0 0.375rem;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--card);
+	line-height: 1.3;
+}
+
+.bw-steps__text {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+/* --- prices ------------------------------------------------------------- */
+
+.bw-pricegrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+	gap: var(--wp--preset--spacing--md);
+	margin: var(--wp--preset--spacing--lg) 0 0;
+	padding: 0;
+	list-style: none;
+	align-items: start;
+}
+
+.bw-pricecard.is-popular {
+	border-color: var(--wp--preset--color--accent);
+	box-shadow: var(--wp--preset--shadow--card);
+}
+
+.bw-pricecard .bw-card__body { gap: 0.625rem; }
+.bw-pricecard .bw-badge { align-self: flex-start; }
+
+.bw-pricecard__name {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--card);
+}
+
+.bw-pricecard__price {
+	display: flex;
+	gap: 0.375rem;
+	align-items: baseline;
+	margin: 0;
+}
+
+.bw-pricecard__from {
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+.bw-pricecard__figure {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--price);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.bw-pricecard__unit {
+	font-size: var(--wp--preset--font-size--body);
+	color: var(--wp--preset--color--muted);
+}
+
+.bw-pricecard__blurb {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+.bw-pricecard__cta {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	margin-top: 0.5rem;
+	text-align: center;
+	text-decoration: none;
+}
+
+.bw-pricetable-wrap {
+	margin-top: var(--wp--preset--spacing--lg);
+	overflow-x: auto;
+}
+
+.bw-pricetable {
+	width: 100%;
+	min-width: 34rem;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.bw-pricetable caption {
+	margin-bottom: 0.75rem;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+	text-align: left;
+}
+
+.bw-pricetable th,
+.bw-pricetable td {
+	padding: 0.875rem 1rem;
+	border-bottom: 1px solid var(--wp--preset--color--border);
+	vertical-align: top;
+}
+
+.bw-pricetable thead th {
+	font-size: var(--wp--preset--font-size--label);
+	border-bottom-width: 2px;
+}
+
+.bw-pricetable tbody th { white-space: nowrap; }
+.bw-pricetable td { font-size: var(--wp--preset--font-size--body-small); }
+.bw-pricetable__action { white-space: nowrap; }
+
+/* --- reviews ------------------------------------------------------------ */
+
+.bw-review__quote {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.bw-review__quote p { margin: 0; }
+
+.bw-review__who {
+	margin: auto 0 0;
+	padding-top: 0.75rem;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+.bw-review__notice {
+	margin: var(--wp--preset--spacing--md) 0 0;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+/* --- areas -------------------------------------------------------------- */
+
+.bw-map img {
+	width: 100%;
+	height: auto;
+	border-radius: var(--bw-radius-lg);
+}
+
+/* --- quote section ------------------------------------------------------ */
+
+.bw-nextsteps {
+	display: grid;
+	gap: var(--wp--preset--spacing--sm);
+	margin: var(--wp--preset--spacing--md) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bw-nextsteps li {
+	display: flex;
+	gap: 0.875rem;
+	align-items: flex-start;
+}
+
+.bw-nextsteps li > span:last-child { display: grid; gap: 0.25rem; }
+
+.bw-nextsteps li span span {
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+.bw-nextsteps__icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	color: var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--surface);
+	border-radius: var(--bw-radius-md);
+}
+
+.bw-nextsteps__phone {
+	display: flex;
+	gap: 0.625rem;
+	align-items: center;
+	margin-top: var(--wp--preset--spacing--md);
+	font-size: var(--wp--preset--font-size--body-small);
+}
+
+.bw-nextsteps__phone .bw-icon {
+	width: 1.25rem;
+	height: 1.25rem;
+	color: var(--wp--preset--color--accent);
+}
+
+.bw-quote-card--wide { padding: var(--wp--preset--spacing--lg); }
+
+/* --- newsletter --------------------------------------------------------- */
+
+.bw-newsletter {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+	gap: var(--wp--preset--spacing--lg);
+	align-items: center;
+}
+
+.bw-newsletter__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--heading-md);
+	line-height: 1.25;
+}
+
+.bw-newsletter__text {
+	margin: 0.5rem 0 0;
+	color: var(--wp--preset--color--muted);
+}
+
+.bw-newsletter__form { display: grid; gap: var(--wp--preset--spacing--xs); }
+
+.bw-newsletter__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+	gap: var(--wp--preset--spacing--xs);
+}
+
+.bw-newsletter__form button { min-height: 48px; }
+
+.bw-newsletter__small {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
+/* --- FAQ and blog ------------------------------------------------------- */
+
+.bw-faq .wp-block-details { background: var(--wp--preset--color--surface); }
+
+.bw-bloggrid .wp-block-post-title { margin-block: 0.25rem; }
+
+/* --- responsive --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+	.bw-stats { grid-template-columns: 1fr 1fr; }
+
+	.bw-hero .wp-block-columns { gap: var(--wp--preset--spacing--lg); }
+
+	.bw-quote-card { padding: var(--wp--preset--spacing--sm); }
+
+	.bw-steps__number { font-size: var(--wp--preset--font-size--heading-md); }
+}

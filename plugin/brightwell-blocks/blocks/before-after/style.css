@@ -1,0 +1,85 @@
+/* Before and after slider. */
+.bw-ba {
+	--bw-ba-pos: 50%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.bw-ba__frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius--lg, 24px);
+	aspect-ratio: 3 / 2;
+	background: var(--wp--preset--color--accent-tint, #e3f1ec);
+}
+
+.bw-ba__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* The before image sits on top at full size and is clipped to the slider
+   position. Clipping rather than resizing the box means the photograph never
+   squashes as the slider moves — an earlier attempt sized the wrapper and the
+   image shrank with it. */
+.bw-ba__clip {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 calc(100% - var(--bw-ba-pos)) 0 0);
+}
+
+.bw-ba__handle {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--bw-ba-pos);
+	width: 3px;
+	margin-left: -1.5px;
+	background: var(--wp--preset--color--surface, #fff);
+	box-shadow: 0 0 0 1px rgba(19, 32, 28, 0.2);
+	pointer-events: none;
+}
+
+.bw-ba__handle::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 44px;
+	height: 44px;
+	transform: translate(-50%, -50%);
+	background: var(--wp--preset--color--surface, #fff);
+	border-radius: 999px;
+	box-shadow: 0 2px 10px rgba(19, 32, 28, 0.25);
+}
+
+.bw-ba__tag {
+	position: absolute;
+	bottom: 0.75rem;
+	padding: 0.25rem 0.75rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--ink, #13201c);
+	background: rgba(255, 255, 255, 0.92);
+	border-radius: 999px;
+}
+
+.bw-ba__tag--before { left: 0.75rem; }
+.bw-ba__tag--after  { right: 0.75rem; }
+
+.bw-ba__range {
+	width: 100%;
+	min-height: 44px;
+	accent-color: var(--wp--preset--color--accent, #0b6b5a);
+	cursor: ew-resize;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bw-ba__clip,
+	.bw-ba__handle {
+		transition: none;
+	}
+}

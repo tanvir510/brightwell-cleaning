@@ -8,6 +8,7 @@
  *
  *   node scripts/shot.mjs /                 --out home-desktop --viewport desktop --full
  *   node scripts/shot.mjs /services/ironing --out ironing     --viewport mobile  --full
+ *   node scripts/shot.mjs / --out prices --viewport mobile --at '.bw-pricegrid'
  *
  * Desktop is 1440px wide and mobile 390px, matching the Figma frames
  * (1440 desktop frame, 768 and 1024 breakpoints).
@@ -48,6 +49,7 @@ function parseArgs(argv) {
 		else if (a === '--out') opts.out = argv[++i];
 		else if (a === '--viewport') opts.viewport = argv[++i];
 		else if (a === '--wait') opts.wait = Number(argv[++i]);
+		else if (a === '--at') opts.at = argv[++i];
 		else rest.push(a);
 	}
 	opts.target = rest[0] ?? '/';
@@ -102,6 +104,43 @@ const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 60_00
 
 // Fonts are hosted locally; wait for them so text is never measured unstyled.
 await page.evaluate(() => document.fonts.ready);
+
+// Images below the fold are lazy-loaded, so a full-page screenshot taken
+// without scrolling captures empty boxes. Walk down the page, then back to the
+// top, and wait for every image to finish.
+if (opts.full) {
+	await page.evaluate(async () => {
+		const step = window.innerHeight;
+		for (let y = 0; y < document.body.scrollHeight; y += step) {
+			window.scrollTo(0, y);
+			await new Promise((r) => setTimeout(r, 60));
+		}
+		window.scrollTo(0, 0);
+	});
+	await page.waitForFunction(
+		() => [...document.images].every((i) => i.complete),
+		null,
+		{ timeout: 15_000 }
+	).catch(() => console.warn('note: some images did not finish loading'));
+}
+
+// --at scrolls a section into view and shoots the viewport, which is how a
+// tall page is reviewed on a phone without a 38,000px image.
+if (opts.at) {
+	const found = await page.evaluate((sel) => {
+		const el = document.querySelector(sel);
+		if (!el) return false;
+		el.scrollIntoView({ block: 'start', behavior: 'instant' });
+		return true;
+	}, opts.at);
+	if (!found) {
+		console.error(`nothing matches '${opts.at}' on this page`);
+		await browser.close();
+		process.exit(1);
+	}
+	await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 10_000 }).catch(() => {});
+}
+
 await page.waitForTimeout(opts.wait);
 
 await page.screenshot({ path: file, fullPage: opts.full });
