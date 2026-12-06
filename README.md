@@ -64,18 +64,36 @@ npm run logs         # tail the container logs
 npm run clean        # reset the database
 ```
 
-### Screenshots
+### Checking the work
 
-Every phase is checked against the Figma frames with Playwright, not by eye:
+Four tools, all of which exit non-zero on failure so they can gate a commit:
 
 ```bash
 node scripts/shot.mjs /services/ironing --out ironing --viewport desktop --full
+node scripts/audit.mjs /services/ironing --viewport mobile
+node scripts/check-blocks.mjs
+node scripts/test-blocks.mjs
 ```
 
-Viewports are `desktop` (1440px, the Figma desktop frame), `tablet` (1024px) and
-`mobile` (390px). Images land in `docs/screenshots/`. The script also reports
-console errors and any request that returned 400 or worse, so a broken page
-cannot pass as a clean screenshot.
+**`shot.mjs`** takes screenshots. Viewports are `desktop` (1440px), `tablet`
+(1024px) and `mobile` (390px); images land in `docs/screenshots/`. `--full`
+scrolls the page first, so lazy-loaded images are actually in the picture
+rather than photographed as empty boxes. `--at '<selector>'` shoots one section
+instead of a 38,000px page. `--expect 404` says what status the page should
+answer with, so the 404 page can be photographed without being reported broken.
+
+**`audit.mjs`** checks one page: third-party requests, heading order, missing
+alt text, vague links, unlabelled form controls, sideways scroll, console
+errors and any response of 400 or worse. Same `--expect` flag.
+
+**`check-blocks.mjs`** compares every block's JSON attributes against the HTML
+it wraps. WordPress stores styling twice — once in the comment, once as an
+inline style — so editing one and not the other gives you markup that looks
+right in the file and renders with the old value, with no error anywhere. This
+catches that.
+
+**`test-blocks.mjs`** drives the three custom blocks the way a visitor would,
+keyboard included.
 
 ### Rebuilding from scratch
 
@@ -170,6 +188,66 @@ keeps the repository honest — what is in Git is what runs.
 
 `node scripts/test-blocks.mjs` drives all three the way a visitor would,
 including with the keyboard.
+
+## Templates
+
+| Template | Used for |
+|---|---|
+| `front-page.html` | The home page. |
+| `page.html` | Ordinary pages. Adds a title header and a closing call to action. |
+| `page-no-title.html` | A page that brings its own opening section, so the template adds nothing but header and footer. |
+| `service.html` | The eight service pages. |
+| `area.html` | The eight area pages. |
+| `single.html` | A blog post. |
+| `home.html` | The posts page at `/blog/`. |
+| `archive.html` | Category, tag and date archives. |
+| `search.html` | Search results. |
+| `404.html` | Not found: search box, two calls to action and every service linked. |
+| `index.html` | The fallback. Mirrors `archive.html`. |
+
+`service.html` and `area.html` are **custom templates** — they appear in the
+page editor's Template panel, so moving a page onto one is a dropdown rather
+than a developer job.
+
+### How a service page is put together
+
+The template supplies the furniture that is the same on all eight: the hero
+(built from the page's own featured image, title and excerpt), the short quote
+card, how it works, the areas strip, reviews and the closing call to action.
+
+Everything specific to one service — what is included, its guide price, its
+FAQs — is in **that page's own content**, so the client edits it in the normal
+block editor. The checklists are ordinary list blocks with a `bw-checklist`
+class, and the FAQs are core details blocks; neither needs anybody to touch
+HTML to add a line.
+
+Area pages work the same way, with the local copy and the postcodes in the page
+and everything else in the template.
+
+### Where the page copy lives
+
+`scripts/content/services/*.html` and `scripts/content/areas/*.html` hold the
+body of each page as block markup. `./scripts/32-services-areas.sh` creates all
+eighteen pages from those files, sets each page's parent, template, excerpt and
+featured image, and is safe to run again.
+
+That makes the repository the source of truth until the client starts editing
+in the admin — **after which re-running the script would overwrite their work**,
+so stop running it once the site is handed over.
+
+## The blog
+
+`single.html` renders a post; `home.html` is the listing at `/blog/`;
+`archive.html` covers categories, tags and dates.
+
+Related posts at the foot of an article are a **pattern, not a query loop**,
+because a core query loop cannot exclude the post you are currently reading —
+it would offer the reader a link back to the page they are on. The pattern also
+prefers posts in the same category, and renders nothing at all when there is
+nothing else to show, rather than leaving a heading above an empty row.
+
+Post bodies live in `scripts/content/posts/`. `./scripts/34-posts.sh` creates
+them.
 
 ## Deploying
 

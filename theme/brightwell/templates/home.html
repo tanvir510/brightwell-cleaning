@@ -1,0 +1,57 @@
+<!-- The posts page at /blog/. -->
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group">
+
+	<!-- wp:group {"align":"full","className":"bw-pagehead","backgroundColor":"ground","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignfull bw-pagehead has-ground-background-color has-background" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
+		<!-- wp:paragraph {"fontSize":"eyebrow","textColor":"accent","className":"bw-eyebrow"} -->
+		<p class="bw-eyebrow has-accent-color has-text-color has-eyebrow-font-size">CLEANING TIPS</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:heading {"level":1,"className":"bw-pagehead__title","fontSize":"heading-xl"} -->
+		<h1 class="wp-block-heading bw-pagehead__title has-heading-xl-font-size">Cleaning tips from people who do it every day</h1>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph {"className":"bw-pagehead__intro","textColor":"muted","fontSize":"body-large"} -->
+		<p class="bw-pagehead__intro has-muted-color has-text-color has-body-large-font-size">What we have learned from cleaning a few thousand homes around Kingston. No sales pitch — if a job is easy enough to do yourself, we say so.</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xxl"}}},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xxl)">
+
+		<!-- wp:query {"queryId":2,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
+		<div class="wp-block-query">
+			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","style":{"border":{"radius":"16px"}}} /-->
+				<!-- wp:post-date {"format":"j F Y","textColor":"muted","fontSize":"body-small"} /-->
+				<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"card"} /-->
+				<!-- wp:post-excerpt {"excerptLength":24,"textColor":"muted","fontSize":"body-small"} /-->
+			<!-- /wp:post-template -->
+
+			<!-- wp:query-pagination {"style":{"spacing":{"margin":{"top":"var:preset|spacing|xl"}}},"layout":{"type":"flex","justifyContent":"space-between"}} -->
+				<!-- wp:query-pagination-previous {"label":"Newer tips"} /-->
+				<!-- wp:query-pagination-numbers /-->
+				<!-- wp:query-pagination-next {"label":"Older tips"} /-->
+			<!-- /wp:query-pagination -->
+
+			<!-- wp:query-no-results -->
+				<!-- wp:paragraph -->
+				<p>The first posts are being written. In the meantime, <a href="/contact/">ask us anything</a> — we answer every email ourselves.</p>
+				<!-- /wp:paragraph -->
+			<!-- /wp:query-no-results -->
+		</div>
+		<!-- /wp:query -->
+
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:pattern {"slug":"brightwell/section-cta"} /-->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
+
+<!-- wp:brightwell/sticky-bar /-->

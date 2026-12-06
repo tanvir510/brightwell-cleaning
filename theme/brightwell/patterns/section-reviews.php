@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Home — reviews
- * Slug: brightwell/home-reviews
+ * Title: Section — reviews
+ * Slug: brightwell/section-reviews
  * Categories: brightwell-page
  * Description: A grid of customer reviews. The reviews shipped here are SAMPLES from the design and must be replaced with real Google reviews before launch.
  * Inserter: true

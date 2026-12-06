@@ -63,72 +63,7 @@ $bw_hero = get_theme_file_uri( '/assets/img/placeholder-hero.svg' );
 			<!-- wp:column {"verticalAlignment":"center","width":"44%"} -->
 			<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:44%">
 
-				<!-- wp:html -->
-				<?php
-				/*
-				 * PHASE 5 replaces the inner markup of this card with Fluent Forms
-				 * form #1 (the short quote). Until then it is a real GET form that
-				 * carries the answers over to the full quote form on /contact/, so
-				 * nothing on the page is a dead control.
-				 */
-				?>
-				<div class="bw-quote-card">
-					<h2 class="bw-quote-card__title">Get a free quote</h2>
-					<p class="bw-quote-card__note">Six questions. A fixed price by email within 1 working day.</p>
-
-					<form class="bw-quote-card__form" action="/contact/" method="get">
-						<div class="bw-quote-card__row">
-							<div>
-								<label class="bw-label" for="bw-hero-postcode">Postcode</label>
-								<input class="bw-field" id="bw-hero-postcode" name="postcode" type="text" autocomplete="postal-code" placeholder="KT1 2AB" required>
-							</div>
-							<div>
-								<label class="bw-label" for="bw-hero-service">Service</label>
-								<select class="bw-field bw-field--select" id="bw-hero-service" name="service">
-									<option value="regular-cleaning">Regular cleaning</option>
-									<option value="deep-cleaning">Deep or one-off cleaning</option>
-									<option value="end-of-tenancy-cleaning">End of tenancy cleaning</option>
-									<option value="carpet-upholstery-cleaning">Carpet and upholstery</option>
-									<option value="after-builders-cleaning">After builders cleaning</option>
-									<option value="ironing">Ironing</option>
-									<option value="window-cleaning">Window cleaning</option>
-									<option value="gardening">Gardening</option>
-								</select>
-							</div>
-						</div>
-
-						<div class="bw-quote-card__row">
-							<div>
-								<label class="bw-label" for="bw-hero-bedrooms">Bedrooms</label>
-								<select class="bw-field bw-field--select" id="bw-hero-bedrooms" name="bedrooms">
-									<option>Studio</option><option>1</option><option>2</option>
-									<option>3</option><option>4</option><option>5 or more</option>
-								</select>
-							</div>
-							<div>
-								<label class="bw-label" for="bw-hero-bathrooms">Bathrooms</label>
-								<select class="bw-field bw-field--select" id="bw-hero-bathrooms" name="bathrooms">
-									<option>1</option><option>2</option><option>3</option><option>4 or more</option>
-								</select>
-							</div>
-						</div>
-
-						<div>
-							<label class="bw-label" for="bw-hero-email">Email address</label>
-							<input class="bw-field" id="bw-hero-email" name="email" type="email" autocomplete="email" placeholder="you@example.co.uk" required>
-						</div>
-
-						<div>
-							<label class="bw-label" for="bw-hero-phone">Phone number</label>
-							<input class="bw-field" id="bw-hero-phone" name="phone" type="tel" autocomplete="tel" placeholder="07700 900123">
-						</div>
-
-						<button class="wp-element-button bw-quote-card__submit" type="submit">Get my quote</button>
-
-						<p class="bw-quote-card__small">We only use your details to answer your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
-					</form>
-				</div>
-				<!-- /wp:html -->
+				<!-- wp:pattern {"slug":"brightwell/quote-card-short"} /-->
 
 			</div>
 			<!-- /wp:column -->

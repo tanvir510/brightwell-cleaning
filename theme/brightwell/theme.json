@@ -443,5 +443,21 @@
 		{ "name": "footer",  "title": "Footer",   "area": "footer" }
 	],
 
-	"customTemplates": []
+	"customTemplates": [
+		{
+			"name": "service",
+			"title": "Service page",
+			"postTypes": [ "page" ]
+		},
+		{
+			"name": "area",
+			"title": "Area page",
+			"postTypes": [ "page" ]
+		},
+		{
+			"name": "page-no-title",
+			"title": "Page without a title",
+			"postTypes": [ "page" ]
+		}
+	]
 }

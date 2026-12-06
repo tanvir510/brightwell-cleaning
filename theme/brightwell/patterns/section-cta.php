@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Home — closing call to action
- * Slug: brightwell/home-cta
+ * Title: Section — closing call to action
+ * Slug: brightwell/section-cta
  * Categories: brightwell-page
  * Description: The last thing on the page: one line, the phone number and the quote button.
  * Inserter: true

@@ -17,12 +17,15 @@ if [ -n "$existing" ]; then
 	log "replaced the existing style guide page"
 fi
 
-wp post create \
+id="$(wp post create \
 	--post_type=page \
 	--post_status=publish \
 	--post_title="Style guide" \
 	--post_name="$SLUG" \
 	--post_content='<!-- wp:pattern {"slug":"brightwell/style-guide"} /-->' \
-	>/dev/null
+	--porcelain | tr -d '\r')"
 
-ok "style guide at /$SLUG/"
+# The pattern supplies its own H1, so the template must not add a second one.
+wp post meta update "$id" _wp_page_template page-no-title >/dev/null
+
+ok "style guide at /$SLUG/ (#$id)"

@@ -88,6 +88,21 @@ lands.
       Forms** — Phase 5 does that. Until then they hand over to `/contact/`.
       Search the patterns for `data-bw-form-slot` to find them.
 
+## Service and area pages
+
+- [ ] **The eight service photographs are placeholders.** Each page's featured
+      image is a captioned SVG. Phase 7 replaces them; until then every service
+      hero is a flat colour with a caption on it.
+- [ ] **Check the guide prices on each service page against the real ones.**
+      They match the home page's table, but every figure on this site is a
+      sample until somebody confirms it.
+- [ ] **Postcodes.** The checker covers KT1&ndash;KT8, KT10, SW19, SW20, TW1,
+      TW2, TW9&ndash;TW12. Confirm that is really the area, and that the eight
+      town pages match it.
+- [ ] Area pages are 260&ndash;290 words each. The brief asks for 250&ndash;400,
+      so they are in range, but they are worth a read by somebody who knows the
+      area before launch.
+
 ## Checks
 
 - [ ] Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best practices

@@ -1136,3 +1136,313 @@ a.bw-quote-card__submit {
 
 	.bw-steps__number { font-size: var(--wp--preset--font-size--heading-md); }
 }
+
+/* -------------------------------------------------------------------------
+ * 7. Service, area and blog templates
+ * ---------------------------------------------------------------------- */
+
+/* A list of links that reads as a list, not a grid of cards — used where the
+   links are the point and a picture would only slow the page down. */
+.bw-linklist {
+	display: grid;
+	gap: var(--wp--preset--spacing--sm);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.bw-linklist__link {
+	align-items: flex-start;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--md);
+	display: flex;
+	gap: var(--wp--preset--spacing--sm);
+	height: 100%;
+	padding: var(--wp--preset--spacing--md);
+	text-decoration: none;
+}
+
+.bw-linklist__link:hover {
+	border-color: var(--wp--preset--color--accent);
+	box-shadow: var(--wp--preset--shadow--card);
+}
+
+.bw-linklist__icon {
+	align-items: center;
+	background: var(--wp--preset--color--accent-tint);
+	border-radius: var(--wp--custom--radius--sm);
+	color: var(--wp--preset--color--accent);
+	display: flex;
+	flex: 0 0 auto;
+	height: 40px;
+	justify-content: center;
+	width: 40px;
+}
+
+.bw-linklist__title {
+	color: var(--wp--preset--color--ink);
+	display: block;
+	font-weight: 600;
+}
+
+.bw-linklist__note {
+	color: var(--wp--preset--color--muted);
+	display: block;
+	font-size: var(--wp--preset--font-size--body-small);
+	margin-top: 2px;
+}
+
+/* The page header above ordinary pages, service pages and area pages. */
+.bw-pagehead {
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.bw-pagehead__title {
+	margin: 0;
+}
+
+/* The measure goes on the paragraph, not on its wrapper. A constrained layout
+   centres any child narrower than the content width, and WordPress prints that
+   rule after this stylesheet, so capping the wrapper floats the intro into the
+   middle of the page. Leaving the wrapper full width and capping the text
+   inside it keeps the intro under the title where it belongs. */
+.bw-pagehead__intro {
+	margin-top: var(--wp--preset--spacing--sm);
+}
+
+.bw-pagehead__intro p {
+	max-width: 62ch;
+}
+
+/* The service hero carries a photograph, so its text needs a scrim. */
+.bw-servicehero {
+	min-height: 440px;
+}
+
+.bw-servicehero .wp-block-cover__inner-container {
+	max-width: var(--wp--style--global--content-size);
+	margin-inline: auto;
+	width: 100%;
+}
+
+/* Breadcrumbs. Rank Math replaces these at Phase 9; the markup is the same. */
+.bw-crumbs {
+	color: var(--wp--preset--color--dark-muted);
+	font-size: var(--wp--preset--font-size--body-small);
+	margin-bottom: var(--wp--preset--spacing--sm);
+}
+
+.bw-crumbs a {
+	color: inherit;
+}
+
+.bw-crumbs span[aria-hidden="true"] {
+	opacity: 0.6;
+	padding: 0 0.4em;
+}
+
+/* Blog post body. A measure of around 68 characters, because a line any longer
+   is measurably harder to read. */
+.bw-prose {
+	max-width: 68ch;
+}
+
+.bw-prose > * + * {
+	margin-top: var(--wp--preset--spacing--md);
+}
+
+.bw-prose h2 {
+	font-size: var(--wp--preset--font-size--heading-md);
+	margin-top: var(--wp--preset--spacing--xl);
+}
+
+.bw-prose h3 {
+	font-size: var(--wp--preset--font-size--card);
+	margin-top: var(--wp--preset--spacing--lg);
+}
+
+.bw-prose ul,
+.bw-prose ol {
+	padding-left: 1.25em;
+}
+
+.bw-prose li + li {
+	margin-top: var(--wp--preset--spacing--xxs);
+}
+
+.bw-postmeta {
+	align-items: center;
+	color: var(--wp--preset--color--muted);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: var(--wp--preset--font-size--body-small);
+	gap: var(--wp--preset--spacing--xs);
+}
+
+/* 404 and search results. */
+.bw-notfound {
+	padding-block: var(--wp--preset--spacing--xxl);
+	text-align: center;
+}
+
+/* The core search block's own width attribute does not reach the rendered
+   form, so the width lives here, where it is visible next to the centring. */
+.bw-notfound__search {
+	margin-inline: auto;
+	max-width: 480px;
+}
+
+.bw-notfound .bw-linklist {
+	text-align: left;
+}
+
+@media (max-width: 781px) {
+	.bw-linklist {
+		grid-template-columns: 1fr;
+	}
+
+	.bw-servicehero {
+		min-height: 0;
+	}
+}
+
+/* A tick list the client can edit as an ordinary WordPress list block. The
+   tick is drawn in CSS rather than inlined as an SVG per item, so adding a
+   point in the editor means typing a line, not pasting markup. */
+.bw-checklist {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.bw-checklist li {
+	padding-left: 1.9rem;
+	position: relative;
+}
+
+.bw-checklist li + li {
+	margin-top: 0.5rem;
+}
+
+.bw-checklist li::before {
+	background-color: currentcolor;
+	color: var(--wp--preset--color--accent);
+	content: "";
+	display: block;
+	height: 1.15rem;
+	left: 0;
+	mask: var(--bw-tick) center / contain no-repeat;
+	position: absolute;
+	top: 0.15rem;
+	-webkit-mask: var(--bw-tick) center / contain no-repeat;
+	width: 1.15rem;
+}
+
+:root {
+	--bw-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+/* The price card that sits beside a service's "what is included" list. */
+.bw-sidecard {
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--lg);
+	box-shadow: var(--wp--preset--shadow--card);
+	padding: var(--wp--preset--spacing--lg);
+	position: sticky;
+	top: var(--wp--preset--spacing--lg);
+}
+
+.bw-sidecard__eyebrow {
+	color: var(--wp--preset--color--accent);
+	font-size: var(--wp--preset--font-size--eyebrow);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	margin: 0;
+}
+
+.bw-sidecard__price {
+	align-items: baseline;
+	display: flex;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--price);
+	font-weight: 700;
+	gap: 0.35rem;
+	margin: 0.25rem 0 0;
+}
+
+.bw-sidecard__price span {
+	color: var(--wp--preset--color--muted);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--body-small);
+	font-weight: 400;
+}
+
+.bw-sidecard__note {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--body-small);
+	margin: var(--wp--preset--spacing--sm) 0;
+}
+
+.bw-sidecard__button {
+	display: block;
+	margin-top: var(--wp--preset--spacing--md);
+	text-align: center;
+	width: 100%;
+}
+
+@media (max-width: 781px) {
+	.bw-sidecard {
+		position: static;
+	}
+}
+
+/* A row of chips. Until Phase 4 the only chips on the site were rendered by
+   the postcode-checker block and styled in its own stylesheet; theme patterns
+   now use them too, so the list wrapper belongs here. */
+.bw-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--xxs);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Related posts at the foot of an article. */
+.bw-relatedcard__link {
+	display: block;
+	text-decoration: none;
+}
+
+.bw-relatedcard__image {
+	aspect-ratio: 3 / 2;
+	border-radius: var(--wp--custom--radius--md);
+	height: auto;
+	object-fit: cover;
+	width: 100%;
+}
+
+.bw-relatedcard__date {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--body-small);
+	margin: var(--wp--preset--spacing--xs) 0 0;
+}
+
+.bw-relatedcard__title {
+	color: var(--wp--preset--color--ink);
+	font-size: var(--wp--preset--font-size--card);
+	margin: var(--wp--preset--spacing--xxs) 0 0;
+}
+
+.bw-relatedcard__link:hover .bw-relatedcard__title {
+	color: var(--wp--preset--color--accent);
+}
+
+.bw-relatedcard__excerpt {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--body-small);
+	margin: var(--wp--preset--spacing--xxs) 0 0;
+}

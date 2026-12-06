@@ -40,11 +40,21 @@ log "Applying WordPress settings"
 log "Starting the local mail catcher"
 "$SCRIPT_DIR/20-mail.sh"
 
+log "Building the style guide"
+"$SCRIPT_DIR/15-style-guide.sh"
+
+log "Building the pages"
+"$SCRIPT_DIR/30-pages.sh"
+
+log "Building the service and area pages"
+"$SCRIPT_DIR/32-services-areas.sh"
+
+log "Building the blog posts"
+"$SCRIPT_DIR/34-posts.sh"
+
 # Later phases append their scripts here:
-#   30-pages.sh     page tree and menus          (Phase 6)
 #   40-forms.sh     Fluent Forms import          (Phase 5)
 #   50-media.sh     image import and alt text    (Phase 7)
-#   60-posts.sh     blog posts                   (Phase 8)
 #   70-seo.sh       Rank Math and schema         (Phase 9)
 
 WP_PORT="$(node -e "process.stdout.write(String(require('$PROJECT_ROOT/.wp-env.json').port ?? 8888))")"

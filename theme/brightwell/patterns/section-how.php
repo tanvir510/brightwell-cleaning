@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Home — how it works
- * Slug: brightwell/home-how
+ * Title: Section — how it works
+ * Slug: brightwell/section-how
  * Categories: brightwell-page
  * Description: The four steps from enquiry to a cleaned home. Enquiry-only: there is no online booking or payment anywhere in this journey.
  * Inserter: true

@@ -30,16 +30,16 @@ HOME_CONTENT='<!-- wp:pattern {"slug":"brightwell/home-hero"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-promise"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-services"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-trust"} /-->
-<!-- wp:pattern {"slug":"brightwell/home-how"} /-->
+<!-- wp:pattern {"slug":"brightwell/section-how"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-prices"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-before-after"} /-->
-<!-- wp:pattern {"slug":"brightwell/home-reviews"} /-->
+<!-- wp:pattern {"slug":"brightwell/section-reviews"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-areas"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-quote"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-faq"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-blog"} /-->
 <!-- wp:pattern {"slug":"brightwell/home-newsletter"} /-->
-<!-- wp:pattern {"slug":"brightwell/home-cta"} /-->'
+<!-- wp:pattern {"slug":"brightwell/section-cta"} /-->'
 
 bw_page home "Home" "$HOME_CONTENT"
 

@@ -50,6 +50,7 @@ function parseArgs(argv) {
 		else if (a === '--viewport') opts.viewport = argv[++i];
 		else if (a === '--wait') opts.wait = Number(argv[++i]);
 		else if (a === '--at') opts.at = argv[++i];
+		else if (a === '--expect') opts.expect = Number(argv[++i]);
 		else rest.push(a);
 	}
 	opts.target = rest[0] ?? '/';
@@ -84,12 +85,18 @@ const page = await context.newPage();
 
 // Surface page problems instead of silently shooting a broken page.
 const problems = [];
+// A 404 page is meant to answer 404, and the browser logs that as an error.
+const expectStatus = opts.expect ?? 200;
 page.on('console', (m) => {
-	if (m.type() === 'error') problems.push(`console: ${m.text()}`);
+	if (m.type() !== 'error') return;
+	if (expectStatus !== 200 && /Failed to load resource/.test(m.text())) return;
+	problems.push(`console: ${m.text()}`);
 });
 page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
 page.on('response', (r) => {
-	if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`);
+	if (r.status() < 400) return;
+	if (r.url() === url && r.status() === expectStatus) return;
+	problems.push(`${r.status()} ${r.url()}`);
 });
 
 if (opts.admin) {

@@ -40,6 +40,12 @@ const argv = process.argv.slice(2);
 const target = argv.find((a) => !a.startsWith('--')) ?? '/';
 const viewport = VIEWPORTS[argv[argv.indexOf('--viewport') + 1]] ?? VIEWPORTS.desktop;
 const wantType = argv.includes('--type');
+/*
+ * A 404 page is supposed to answer 404, and a browser logs that as a console
+ * error. Without this the only correct not-found page on the site is the one
+ * that fails the audit.
+ */
+const expectStatus = argv.includes('--expect') ? Number(argv[argv.indexOf('--expect') + 1]) : 200;
 
 const BASE = process.env.BRIGHTWELL_URL ?? 'http://localhost:8888';
 const url = /^https?:\/\//.test(target) ? target : BASE + target;
@@ -50,9 +56,19 @@ const page = await context.newPage();
 
 const consoleErrors = [];
 const badResponses = [];
-page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
+page.on('console', (m) => {
+	if (m.type() !== 'error') return;
+	// Chromium logs the main document's own non-200 as a console error too.
+	if (expectStatus !== 200 && /Failed to load resource.*\b405|404|410\b/.test(m.text())) return;
+	consoleErrors.push(m.text());
+});
 page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
-page.on('response', (r) => r.status() >= 400 && badResponses.push(`${r.status()} ${r.url()}`));
+page.on('response', (r) => {
+	if (r.status() < 400) return;
+	// The page we asked for is allowed to answer with the status we expected.
+	if (r.url() === url && r.status() === expectStatus) return;
+	badResponses.push(`${r.status()} ${r.url()}`);
+});
 
 const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 60_000 });
 await page.evaluate(() => document.fonts.ready);

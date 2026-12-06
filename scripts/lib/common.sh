@@ -26,9 +26,13 @@ die()  { printf '%sfail%s %s\n' "$C_ERR" "$C_OFF" "$*" >&2; exit 1; }
 # around every call. WP-CLI's real output goes to stdout, so stdout is safe to
 # capture; we only strip wp-env's two chrome lines from stderr so genuine
 # WP-CLI warnings still surface.
+# `wp-env run` passes our stdin straight through to the container, so a WP-CLI
+# call inside a `while read` loop eats the rest of the list and the loop stops
+# after one item. Nothing here ever pipes data into WP-CLI, so stdin is closed.
 wp() {
 	( cd "$PROJECT_ROOT" \
 		&& npx --no-install wp-env run cli wp "$@" \
+			< /dev/null \
 			2> >(grep -vE '^(ℹ|✔) ' >&2) )
 }
 

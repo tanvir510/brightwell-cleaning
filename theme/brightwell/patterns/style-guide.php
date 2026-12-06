@@ -177,7 +177,7 @@ $bw_spacing = array(
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph {"textColor":"warning-text","backgroundColor":"warning-bg","fontSize":"body-small","style":{"spacing":{"padding":{"top":"var:preset|spacing|xs","bottom":"var:preset|spacing|xs","left":"var:preset|spacing|sm","right":"var:preset|spacing|sm"}},"border":{"radius":"10px"}}} -->
-	<p class="has-warning-text-color has-warning-bg-background-color has-text-color has-background has-body-small-font-size">The last two rows are expected to fail and are left failing on purpose. <code>border</code> and <code>border-strong</code> are used only to separate decorative surfaces such as cards, where WCAG asks for no minimum. They are <strong>not</strong> used on form fields: a field's outline is a user interface component, so SC 1.4.11 wants 3:1, which is why <code>field-border</code> exists.</p>
+	<p class="has-warning-text-color has-warning-bg-background-color has-text-color has-background has-body-small-font-size" style="border-radius:10px;padding-top:var(--wp--preset--spacing--xs);padding-right:var(--wp--preset--spacing--sm);padding-bottom:var(--wp--preset--spacing--xs);padding-left:var(--wp--preset--spacing--sm)">The last two rows are expected to fail and are left failing on purpose. <code>border</code> and <code>border-strong</code> are used only to separate decorative surfaces such as cards, where WCAG asks for no minimum. They are <strong>not</strong> used on form fields: a field's outline is a user interface component, so SC 1.4.11 wants 3:1, which is why <code>field-border</code> exists.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:html -->

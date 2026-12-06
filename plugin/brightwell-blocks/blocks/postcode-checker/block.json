@@ -11,7 +11,7 @@
 	"textdomain": "brightwell-blocks",
 	"supports": { "html": false, "align": [ "wide" ], "spacing": { "margin": true, "padding": true } },
 	"attributes": {
-		"prefixes":   { "type": "string", "default": "KT1, KT2, KT3, KT4, KT5, KT6, SW19, SW20, TW1, TW2, TW9, TW10, TW11, TW12" },
+		"prefixes":   { "type": "string", "default": "KT1, KT2, KT3, KT4, KT5, KT6, KT7, KT8, KT10, SW19, SW20, TW1, TW2, TW9, TW10, TW11, TW12" },
 		"towns":      { "type": "string", "default": "Kingston upon Thames|kingston-upon-thames\nSurbiton|surbiton\nNew Malden|new-malden\nWimbledon|wimbledon\nRichmond|richmond\nTwickenham|twickenham\nTeddington|teddington\nEsher|esher" },
 		"fieldLabel": { "type": "string", "default": "Your postcode" },
 		"buttonText": { "type": "string", "default": "Check my postcode" }

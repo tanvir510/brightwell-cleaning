@@ -24,6 +24,12 @@ const MUTED = '#4A5852';
 const ACCENT = '#0B6B5A';
 
 /** slug, label, width, height */
+// Slots that are also used full-bleed behind a page heading.
+const HERO_VARIANTS = new Set([
+	'regular', 'deep', 'end-of-tenancy', 'carpet',
+	'after-builders', 'ironing', 'windows', 'garden',
+]);
+
 const SLOTS = [
 	['hero',            'Hero — a cleaner in a bright living room', 1600, 1200],
 	['regular',         'Regular cleaning — kitchen',                1200,  800],
@@ -45,7 +51,9 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 /**
  * The hero placeholder sits behind the headline and the quote card, so its
  * caption is tucked into a corner instead of across the middle where it would
- * collide with real text.
+ * collide with real text. It is kept clear of the very edge because a cover
+ * block crops the image to fit, and anything flush to the edge is the first
+ * thing cropped away.
  */
 function heroSvg(label, w, h) {
 	const size = Math.round(h * 0.028);
@@ -63,7 +71,7 @@ function heroSvg(label, w, h) {
   </defs>
   <rect width="${w}" height="${h}" fill="url(#g)"/>
   <rect width="${w}" height="${h}" fill="url(#hh)"/>
-  <text x="${Math.round(w - h * 0.04)}" y="${Math.round(h - h * 0.045)}" text-anchor="end"
+  <text x="${Math.round(w - h * 0.05)}" y="${Math.round(h * 0.86)}" text-anchor="end"
         font-family="Inter, system-ui, sans-serif" font-size="${size}" fill="#FFFFFF" fill-opacity="0.55">${esc(label)} — placeholder</text>
 </svg>
 `;
@@ -127,6 +135,15 @@ await mkdir(OUT, { recursive: true });
 for (const [slug, label, w, h] of SLOTS) {
 	const file = path.join(OUT, `placeholder-${slug}.svg`);
 	await writeFile(file, slug === 'hero' ? heroSvg(label, w, h) : svg(slug, label, w, h));
+
+	// Service images are also used full-bleed behind a page heading. Scaled up
+	// to that size, a centred caption is as big as the headline and lands on
+	// top of it, so those slots get a second, subdued file.
+	if (HERO_VARIANTS.has(slug)) {
+		const heroFile = path.join(OUT, `placeholder-${slug}-hero.svg`);
+		await writeFile(heroFile, heroSvg(label, 1600, 900));
+		console.log(`  placeholder-${slug}-hero.svg  1600x900  ${label}`);
+	}
 	console.log(`  placeholder-${slug}.svg  ${w}x${h}  ${label}`);
 }
 console.log(`\n${SLOTS.length} placeholders written to ${OUT}`);
