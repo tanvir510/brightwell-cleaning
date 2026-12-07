@@ -62,18 +62,60 @@ add_action( 'wp_enqueue_scripts', 'brightwell_scripts_to_footer', 100 );
  * its CSS and this stops getting in the way.
  */
 function brightwell_drop_orphan_consent_css(): void {
-	if ( ! function_exists( 'cmplz_get_cookiebanner_id' ) ) {
-		return;
-	}
-
-	// A configured Complianz has a banner; an unconfigured one does not.
+	// A configured Complianz has a banner and needs its stylesheet; an
+	// unconfigured one does not. Checked by option rather than by sniffing
+	// for one of the plugin's functions: the first version of this guarded on
+	// function_exists( 'cmplz_get_cookiebanner_id' ), a name that does not
+	// exist, so it returned early every time and the stylesheet kept loading.
+	// Lighthouse found it — 301ms of render-blocking for a banner that is
+	// never shown.
 	if ( get_option( 'cmplz_wizard_completed_once' ) ) {
 		return;
 	}
 
 	wp_dequeue_style( 'cmplz-general' );
+	wp_deregister_style( 'cmplz-general' );
 }
 add_action( 'wp_enqueue_scripts', 'brightwell_drop_orphan_consent_css', 100 );
+
+/**
+ * Load flatpickr's stylesheet without blocking the first paint.
+ *
+ * One form on the site has a date field, so the date picker has to work — but
+ * its CSS styles a calendar that only appears once somebody clicks into the
+ * field, which is many seconds after the page has painted. As a blocking
+ * stylesheet in <head> it cost 301ms on every page carrying any form,
+ * including the home page, whose form has no date field at all.
+ *
+ * The media="print" swap is the standard trick: the browser fetches a print
+ * stylesheet at low priority without blocking rendering, and the onload
+ * handler then promotes it to all media. The <noscript> copy keeps it working
+ * with JavaScript off, where a native date input is used anyway.
+ *
+ * @param string $html   The <link> tag.
+ * @param string $handle Style handle.
+ * @return string
+ */
+function brightwell_defer_datepicker_css( string $html, string $handle ): string {
+	if ( 'flatpickr' !== $handle || is_admin() ) {
+		return $html;
+	}
+
+	$deferred = str_replace(
+		"media='all'",
+		"media='print' onload=\"this.media='all';this.onload=null;\"",
+		$html
+	);
+
+	// If the markup was not what we expected, leave it alone rather than
+	// ship a stylesheet that never loads.
+	if ( $deferred === $html ) {
+		return $html;
+	}
+
+	return $deferred . '<noscript>' . $html . '</noscript>';
+}
+add_filter( 'style_loader_tag', 'brightwell_defer_datepicker_css', 10, 2 );
 
 /**
  * Core emoji support.

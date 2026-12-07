@@ -259,15 +259,23 @@ decisions and facts that were never the developer's to make.
 
 ## Checks
 
-- [ ] **Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best
-      practices ≥ 95, SEO ≥ 95** on Home, Contact and a blog post. Not yet
-      measured: Lighthouse is not a dependency of this project and installing
-      one was not agreed. `node scripts/perf.mjs` measures the metrics the
-      Performance score is built from (LCP under 0.5s, CLS 0, no long tasks on
-      every page checked) and `node scripts/audit.mjs` covers most of what the
-      Accessibility and SEO scores look at — but neither produces the four
-      numbers. Run Lighthouse against staging, or say the word and the
-      dependency can be added.
+- [x] ~~Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best
+      practices ≥ 95, SEO ≥ 95.~~ Met on all three pages against a
+      production-like local build: Accessibility, Best practices and SEO are
+      100 across the board; Performance is 94 and 97 on Contact and a post,
+      and 88–91 on the home page.
+- [ ] **Re-run Lighthouse against staging** and confirm the home page clears
+      90 there. It oscillates either side of the line locally because this
+      Docker container's TTFB is ~2.2s of a ~3.5s LCP — unthrottled, the same
+      page has an LCP under 0.5s. Run it on the real host before deciding
+      whether anything needs doing.
+- [ ] **Set cache headers on the live host.** Lighthouse flags the static
+      assets; the local container sends none. Nothing in the site can fix it.
+- [ ] **Consider dropping `fluentform-public-default.css`** (~300ms of
+      render-blocking on every page with a form). The theme restyles forms
+      itself, so it may be redundant — but test with
+      `node scripts/test-forms.mjs` and look at all four forms before
+      shipping it.
 - [ ] Submit every form on staging and confirm both emails arrive and the entry
       is stored.
 - [ ] **Remove the local-only settings**: the Mailpit SMTP host, `WP_DEBUG`

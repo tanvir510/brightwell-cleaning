@@ -22,6 +22,7 @@ Run them all against a running local site; every one also takes
 | `node scripts/test-forms.mjs` | all four forms send both emails and store the entry, read back from the real mailbox |
 | `node scripts/audit.mjs <path>` | no third-party request, heading order, alt text, labels, overflow, image sizing |
 | `node scripts/perf.mjs <path>` | LCP, CLS, long tasks, weight, render-blocking resources |
+| `node scripts/lighthouse.mjs [path ...]` | the four Lighthouse scores, against the brief's thresholds |
 
 
 A custom WordPress block theme and blocks plugin for a UK home-cleaning company
@@ -530,6 +531,62 @@ altogether. Largest Contentful Paint on the home page went from 2.9s to under
 0.5s. Deregistering `jquery-migrate` means the `jquery` handle has to be
 re-registered, or every script depending on it silently stops loading — which
 looks like a speed win right up until someone tries to send an enquiry.
+
+## Lighthouse
+
+`node scripts/lighthouse.mjs [path ...] [--desktop]` runs Lighthouse against
+the brief's four thresholds and writes the full HTML reports to
+`docs/lighthouse/`. Mobile by default, because that is what the brief asks for
+and because the desktop run on localhost flatters everything.
+
+Measured on a production-like local build — `SCRIPT_DEBUG` and `WP_DEBUG` off,
+which is what `.wp-env.override.json` is for:
+
+| Page | Perf | A11y | Best practices | SEO |
+|---|---|---|---|---|
+| `/` | 88–91 | 100 | 100 | 100 |
+| `/contact/` | 94 | 100 | 100 | 100 |
+| `/oven-cleaning-what-works/` | 97 | 100 | 100 | 100 |
+
+**Measure with the debug flags off.** The development container runs with
+`SCRIPT_DEBUG` on, which makes WordPress serve unminified core scripts and
+styles, and Lighthouse scores it accordingly — about 3 points of Performance
+and a handful of misleading "minify this" audits that describe the container
+rather than the site.
+
+**The home page sits on the line, 88–91 run to run.** The cause is visible in
+the LCP breakdown rather than guessable: TTFB on this Docker container is
+~2.2s of a ~3.5s LCP, and the hero image's *load delay* — the time it waits
+before it may start downloading — is most of the rest. Both are artefacts of
+a local container with no opcache tuning, no compression and no cache headers.
+The same page measures an LCP under 0.5s unthrottled (`perf.mjs`). Re-run
+against staging before drawing any conclusion.
+
+Two real faults were found by running it, neither of which any other check
+would have caught:
+
+- **The breadcrumb trail was 1.39:1 against its background**, where 4.5:1 is
+  required. `dark-muted` was the default colour for the trail and the page
+  header is light; every template used to carry an inline override, so the
+  broken default was invisible until Phase 9 replaced that markup with one
+  block. Accessibility went 96 → 100.
+- **Complianz's stylesheet was still loading** on every page — 301ms of
+  render-blocking for a banner that is never shown. The dequeue added in
+  Phase 9 guarded on `function_exists( 'cmplz_get_cookiebanner_id' )`, a
+  function that does not exist, so it returned early every time.
+
+flatpickr's stylesheet is now deferred with the `media="print"` swap and a
+`<noscript>` fallback: it styles a calendar that appears only after somebody
+clicks a date field, and it was blocking the first paint of every page
+carrying any form.
+
+### Still on the table
+
+`fluentform-public-default.css` costs ~300ms of render-blocking on every page
+with a form. The theme restyles forms heavily in section 8 of `style.css`, so
+it may be removable — but it was not worth risking the enquiry forms, which
+are the commercial point of the site, for a point or two on a dev container.
+Test it on staging with `node scripts/test-forms.mjs` as the safety net.
 
 ## Cookies and consent
 

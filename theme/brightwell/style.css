@@ -1228,18 +1228,37 @@ a.bw-quote-card__submit {
 }
 
 /* Breadcrumbs. Rank Math replaces these at Phase 9; the markup is the same. */
+/*
+ * The trail sits on a light page header nearly everywhere, and on the dark
+ * service hero in one place. The default is therefore the light-background
+ * colour, with the dark one scoped to the hero.
+ *
+ * It was the other way round: dark-muted (#C9D6D1) was the default, which is
+ * 1.39:1 on the #F6F7F4 page header and needs 4.5:1. That went unnoticed
+ * because every template used to carry an inline colour override on the trail,
+ * so the broken default never showed. Replacing the hand-written markup with
+ * one block in Phase 9 removed the overrides and revealed it.
+ */
 .bw-crumbs {
-	color: var(--wp--preset--color--dark-muted);
+	color: var(--wp--preset--color--muted);
 	font-size: var(--wp--preset--font-size--body-small);
 	margin-bottom: var(--wp--preset--spacing--sm);
+}
+
+.bw-servicehero .bw-crumbs {
+	color: var(--wp--preset--color--dark-muted);
 }
 
 .bw-crumbs a {
 	color: inherit;
 }
 
+/*
+ * No opacity on the separator. It is decorative and aria-hidden, but dimming
+ * it to 0.6 took it to roughly 3.3:1, and a separator that fades out is not
+ * worth a contrast failure.
+ */
 .bw-crumbs span[aria-hidden="true"] {
-	opacity: 0.6;
 	padding: 0 0.4em;
 }
 
