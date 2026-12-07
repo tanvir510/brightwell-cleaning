@@ -492,6 +492,47 @@ altogether. Largest Contentful Paint on the home page went from 2.9s to under
 re-registered, or every script depending on it silently stops loading — which
 looks like a speed win right up until someone tries to send an enquiry.
 
+## Cookies and consent
+
+**This site shows no cookie banner, and that is deliberate.**
+
+It sets no cookies and loads nothing from a third party. Both are verified
+rather than assumed: a real browser session across several pages produces an
+empty cookie jar and empty local and session storage, and `scripts/audit.mjs`
+fails the build if any asset is ever requested from another origin. Fonts are
+self-hosted for the same reason — a request to Google Fonts would send the
+visitor's IP address to Google without consent.
+
+Under UK GDPR and PECR, consent is needed for non-essential cookies. There are
+none. A banner asking permission for something that is not happening trains
+people to dismiss consent notices without reading them, so it makes the web
+slightly worse and this site no more lawful.
+
+Complianz is installed, active and **not configured**, which is the agreed
+state. Two consequences:
+
+- The theme suppresses its `cmplz-general` stylesheet
+  (`inc/performance.php`). An unconfigured Complianz ships a render-blocking
+  stylesheet on every page to style a banner it never shows. The check is a
+  live one — the moment the wizard is completed, the suppression stops and the
+  banner gets its CSS.
+- The wizard must be completed **by a person**, not a script. It asks 211
+  questions about what the site does with personal data, and a wrong answer
+  produces a confidently incorrect legal position.
+
+### When this changes
+
+Adding any of the following means the banner becomes necessary, and Complianz
+must be configured before that change goes live:
+
+- analytics of any kind, including Google Analytics or a self-hosted tracker
+- an embedded Google Map, YouTube or Vimeo video
+- a chat widget, a social feed, or a tracking pixel
+- any font, script or image served from another domain
+
+`audit.mjs` will fail the moment the last of those appears, which is the
+tripwire for the rest.
+
 ## Deploying
 
 _Filled in at Phase 10._

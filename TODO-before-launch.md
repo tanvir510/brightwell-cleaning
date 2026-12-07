@@ -42,6 +42,21 @@ lands.
       the vans and actual work — especially the team photo on /about/ and the
       before/after images.
 
+## Cookies and consent
+
+- [ ] **Decided: no cookie banner.** The site sets no cookies and loads no
+      third-party assets, so none is required. Complianz is installed, active
+      and deliberately unconfigured. See the "Cookies and consent" section of
+      the README.
+- [ ] **Configure Complianz before adding anything that tracks.** Analytics, an
+      embedded map or video, a chat widget, a social feed, a tracking pixel, or
+      any asset served from another domain. The wizard must be completed by
+      someone who can answer its legal questions — do not script it.
+- [ ] **Check the cookie policy still tells the truth** on the day of launch.
+      `/cookie-policy/` states that the site sets no tracking or advertising
+      cookies and loads nothing from a third party. If that stops being true
+      and the page is not updated, the page becomes a false statement.
+
 ## The blog
 
 - [ ] **Read the ten posts before launch.** They are written from general
