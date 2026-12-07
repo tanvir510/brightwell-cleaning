@@ -1,5 +1,29 @@
 # Brightwell Home Cleaning — website
 
+**Status: built, not launched.** All ten phases are complete and every check
+passes. The site has never been deployed, no DNS has been touched, and it
+still carries placeholder imagery, sample reviews and an Ofcom drama phone
+number. Read **[TODO-before-launch.md](TODO-before-launch.md)** before doing
+anything with it — its first section lists the nine items where launching
+anyway would be unlawful or commercially broken.
+
+### The checks
+
+Run them all against a running local site; every one also takes
+`BRIGHTWELL_URL` to run against staging.
+
+| Command | What it proves |
+|---|---|
+| `node scripts/check-links.mjs` | every internal link and `#anchor` resolves |
+| `node scripts/check-schema.mjs` | valid JSON-LD, one graph per page, the trail matches the visible one, no review markup |
+| `node scripts/check-coverage.mjs` | the postcode checker, the structured data and the area pages claim the same area |
+| `node scripts/check-blocks.mjs` | no block attribute disagrees with its own HTML |
+| `node scripts/test-blocks.mjs` | the three custom blocks behave in a browser |
+| `node scripts/test-forms.mjs` | all four forms send both emails and store the entry, read back from the real mailbox |
+| `node scripts/audit.mjs <path>` | no third-party request, heading order, alt text, labels, overflow, image sizing |
+| `node scripts/perf.mjs <path>` | LCP, CLS, long tasks, weight, render-blocking resources |
+
+
 A custom WordPress block theme and blocks plugin for a UK home-cleaning company
 in Kingston upon Thames.
 
@@ -320,6 +344,21 @@ Uploads are converted to WebP (`image_editor_output_format`), and core's
 three extra files per upload and, worse, three extra candidates in every
 srcset — which is exactly how a 1536px file ended up painting a 384px card.
 
+## Why the scripts update rather than recreate
+
+`bw_upsert_page` in `scripts/lib/common.sh` creates a page or updates the one
+already there. It never deletes and recreates, and that is load-bearing.
+
+Recreating a page gives it a new id, and ids are referenced from places that
+do not announce themselves: the quote forms redirect to `/thank-you/` by id,
+featured images attach by id, menu items point at ids. Re-running one page
+script on its own used to leave both quote forms redirecting to a page that no
+longer existed. The forms still accepted the enquiry and still sent both
+emails, so nothing looked broken — until somebody submitted one and landed on
+the home page wondering whether it had worked.
+
+`node scripts/test-forms.mjs` catches it, which is how it was found.
+
 ## Prices
 
 Every price on the site comes from **`theme/brightwell/inc/prices.php`** —
@@ -535,11 +574,210 @@ tripwire for the rest.
 
 ## Deploying
 
-_Filled in at Phase 10._
+`./scripts/90-export.sh` builds `exports/brightwell-<date>/` and a checksummed
+tarball beside it. Nothing in this repository deploys itself, and nothing here
+has ever talked to a live server.
+
+### What the host needs
+
+PHP 8.2 or newer, MySQL 8 / MariaDB 10.6 or newer, and WordPress 6.7+. HTTPS,
+with HTTP redirected to it. That is all — the site uses no caching layer, no
+CDN and no build step.
+
+### What is in the export, and where it goes
+
+| In the export | Goes to |
+|---|---|
+| `code/theme-brightwell/` | `wp-content/themes/brightwell/` |
+| `code/plugin-brightwell-blocks/` | `wp-content/plugins/brightwell-blocks/` |
+| `code/mu-plugins/` | `wp-content/mu-plugins/` |
+| `uploads/` | `wp-content/uploads/` |
+| `database.sql` | imported whole, for a first launch |
+| `content.xml` | pages and posts only, if importing into an existing site |
+| `forms.json` | the four enquiry forms, restorable on their own |
+
+`database.sql` is the right choice for a first launch. The WXR file drops the
+Fluent Forms tables, the Rank Math settings and the per-page SEO meta, so
+importing `content.xml` alone gives a site that looks right and has no working
+forms.
+
+### What is deliberately not in it
+
+**`wp-config.php`, any `.env`, and the wordpress.org plugins.** The first two
+hold secrets and must never be in an export or in Git. The plugins are 40MB of
+other people's code the host should install itself; the list is under
+"Running the site locally".
+
+### Secrets go in wp-config.php, never in the repository
+
+Four constants. Add them above the `/* That's all, stop editing! */` line:
+
+```php
+define( 'BRIGHTWELL_ENQUIRY_EMAIL', 'hello@brightwellcleaning.co.uk' );
+
+// Cloudflare Turnstile. Leave both undefined and the forms still work —
+// see "Forms and email" for why that is deliberate rather than lax.
+define( 'BRIGHTWELL_TURNSTILE_SITE_KEY',   '' );
+define( 'BRIGHTWELL_TURNSTILE_SECRET_KEY', '' );
+```
+
+SMTP is configured through WP Mail SMTP, which reads `WPMS_*` constants from
+`wp-config.php`. Put the password there, not in the plugin's settings screen,
+so it is never in the database and never in a backup you email someone.
+
+### Steps
+
+1. Install WordPress. Install the wordpress.org plugins from the list.
+2. Copy the three code directories into place. Activate the theme, the blocks
+   plugin and the listed plugins.
+3. Import `database.sql`, then run a search-and-replace for the domain:
+   `wp search-replace 'https://staging.example.com' 'https://realdomain.co.uk' --all-tables --precise`
+4. Copy `uploads/` in and fix ownership so PHP can write to it.
+5. `wp rewrite flush --hard`. Permalinks are post name; without this every
+   page except the home page answers 404.
+6. Add the constants above to `wp-config.php`.
+7. **Send a test enquiry through every one of the four forms** and confirm two
+   emails arrive each time — one to the office, one to the address given. This
+   is the only check that matters commercially, and it is the one that breaks
+   on a new host, because shared hosts block outbound SMTP more often than
+   they admit.
+8. Confirm `/sitemap_index.xml` answers 200 and `robots.txt` has no PHP
+   warnings in it.
+9. Work through **TODO-before-launch.md**. The site must not go live with the
+   drama phone number or the sample reviews on it.
+
+### Before pointing DNS at it
+
+Run the checks against the real host, not localhost:
+
+```bash
+BRIGHTWELL_URL=https://realdomain.co.uk node scripts/check-links.mjs
+BRIGHTWELL_URL=https://realdomain.co.uk node scripts/check-schema.mjs
+BRIGHTWELL_URL=https://realdomain.co.uk node scripts/audit.mjs / --viewport mobile
+BRIGHTWELL_URL=https://realdomain.co.uk node scripts/perf.mjs / --viewport mobile
+```
+
+Every script takes `BRIGHTWELL_URL`. `audit.mjs` fails on any third-party
+request, which on a live host is the quickest way to catch a plugin that has
+started phoning home.
+
+Changing DNS and deploying to a live server were explicitly out of scope for
+this build, and neither has been done.
 
 ## How the client edits the site
 
-_Filled in at Phase 10: text, prices, FAQs, reviews, enquiry statuses._
+Written for whoever runs the business, not for a developer. Nothing below
+needs code.
+
+### Reading enquiries
+
+**Fluent Forms → Entries.** Every enquiry is saved here as well as emailed, so
+nothing is lost if an email goes astray.
+
+Each one can be marked **New → Quoted → Agreed → Done**, or **Not proceeding**.
+These are the real stages of the job rather than Fluent Forms' defaults, and
+they exist so the list answers "who is still waiting on a price from us?" at a
+glance. Filter by **New** each morning; anything still there is someone who has
+not heard back.
+
+Entries can be exported to CSV from the same screen.
+
+### Changing the words on a page
+
+**Pages → the page → Edit.** It is the normal WordPress editor. Click any text
+and type.
+
+Two things to leave alone:
+
+- **Do not delete a whole section** unless you mean to. Sections are blocks;
+  removing one removes it from that page only, but there is no undo once the
+  page is updated. Use the editor's preview first.
+- **Headings have levels.** If you add a heading, keep the order — a page goes
+  H1, then H2s, then H3s under them. Skipping a level breaks the page for
+  anyone using a screen reader. The editor shows the level in the toolbar.
+
+### Changing prices
+
+**Prices appear in several places** — the home page cards, the prices table,
+the service pages — and they all read from one file so they can never disagree.
+That file is `theme/brightwell/inc/prices.php` and changing it needs a
+developer. It is five minutes of work.
+
+This was done on purpose. An earlier version let prices be edited per page, and
+a three-seater sofa was £70 on one page and £65 on another within a week.
+
+### Adding or editing a question in the FAQ
+
+**Pages → Frequently asked questions.** Each question is a collapsible block:
+click the question to open it, edit either part.
+
+To add one, click the **+** below an existing question and choose **Details**.
+The structured data that puts these questions into Google reads the page
+itself, so a new question appears there automatically with nothing else to do.
+
+### Reviews
+
+**Do not write reviews.** The three on the site are samples that came with the
+design and are marked as such in the code. They must be replaced with real
+Google reviews before launch.
+
+Under the **UK DMCC Act 2024 it is illegal** to publish a fake or incentivised
+review, and the penalties reach 10% of worldwide turnover. That applies to
+writing one yourself, paying for one, and editing a real one to sound better.
+
+When real reviews arrive, paste them exactly as written, with the reviewer's
+first name and the month. If a review needs trimming for length, cut from the
+end — never reword the middle.
+
+### Writing a blog post
+
+**Posts → Add New.** Pick one category: Cleaning tips, Moving and renting, or
+Working with a cleaner.
+
+Three things each post needs:
+
+1. **A featured image.** Without one the post leaves a hole in the blog grid
+   rather than a smaller card.
+2. **An excerpt** — two sentences, in the Excerpt box in the sidebar. It is
+   what shows in the listing and often in Google.
+3. **A length of around 900 to 1,300 words.** Shorter tends not to be worth
+   publishing; much longer does not get read.
+
+The ten existing posts are the house style: explain why something happens
+before saying what to do about it, be specific about south-west London, and
+say plainly when a job is easy enough to do yourself. That last one is what
+makes the rest believable.
+
+### Changing the phone number, email or opening hours
+
+These appear in the top bar, the footer, the contact page, the enquiry emails
+and the structured data. They all read from `theme/brightwell/inc/business.php`
+— one file, one change, a developer job.
+
+### Photographs
+
+Drop licensed photographs into `assets/source-images/`, named after the slot
+they fill, and run `./scripts/50-media.sh`. The slot names are listed in
+`assets/source-images/README.md`.
+
+Before using any photograph: check the licence covers commercial use on a
+website, and get **written permission from anyone recognisable in it** and from
+the homeowner for any interior. Someone's kitchen is personal data about them.
+
+### What not to touch
+
+- **Appearance → Editor.** This edits the templates themselves. A wrong move
+  here breaks every page of a type at once, not one page.
+- **Plugins.** Adding one that loads anything from another domain — a map, a
+  video, a chat widget, analytics — means the site needs a cookie banner that
+  it currently, correctly, does not have. See "Cookies and consent".
+- **The Permalinks setting.** Changing it breaks every link anyone has ever
+  shared and every link Google holds.
+
+### Backups
+
+Covered under "Backups" below. Check once a month that one actually restores —
+an untested backup is a hope, not a backup.
 
 ## Forms and email
 
@@ -620,7 +858,31 @@ constants.
 
 ## Backups
 
-UpdraftPlus is installed. Schedule and destination are set at Phase 10.
+UpdraftPlus is installed and **not scheduled**, because a schedule without a
+destination is theatre: it writes backups into `wp-content`, on the same disk
+as the site, where a server failure takes both.
+
+Set it up on the live host, not here, and in this order:
+
+1. **Pick a destination first.** Anywhere off the server — Dropbox, Google
+   Drive, S3, or SFTP to another machine. Do this before setting a schedule.
+2. **Files weekly, database daily.** The database changes every time an
+   enquiry arrives; the files change when someone edits a page.
+3. **Keep at least 4 of each.** Enough to go back a month, which is roughly
+   how long a problem can go unnoticed on a brochure site.
+4. **Then restore one, onto a staging site.** An untested backup is a hope.
+   Do it once at launch and once a month afterwards.
+
+Two things UpdraftPlus will not save you from, both worth knowing:
+
+- **It does not back up `wp-config.php`** by default, which is where this
+  site's secrets live. Keep a copy of those constants somewhere safe and
+  separate — a password manager, not an email to yourself.
+- **A backup containing the enquiry entries contains customers' names,
+  addresses, emails and phone numbers.** That is personal data under UK GDPR,
+  so the destination needs to be somewhere you would be comfortable defending:
+  access-controlled, and not a shared folder. The retention period in the
+  privacy policy applies to backups too.
 
 ---
 

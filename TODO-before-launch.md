@@ -4,6 +4,35 @@ Everything below is a placeholder put in to build against. The site must not be
 launched until each line is done. Items are added to this list as each phase
 lands.
 
+## Read this first: the nine that are not negotiable
+
+The rest of this file matters, but these nine are the ones where launching
+anyway is either against the law or quietly broken in a way that costs money.
+Each links to its full entry below.
+
+1. **The phone number is an Ofcom drama number** — `020 7946 0321` is reserved
+   for fiction. It is in the top bar, the sticky mobile bar, the footer and the
+   structured data.
+2. **The three reviews are samples.** Publishing a fake review is illegal under
+   the UK DMCC Act 2024, with penalties up to 10% of worldwide turnover.
+3. **The statistics are samples** — 68%, 350+, 4.9★ and "312 reviews". Same Act,
+   same problem.
+4. **A solicitor has not seen the four legal pages.** They are developer drafts
+   and still carry loud on-page draft notices.
+5. **The company number and registered address are missing.** UK law requires
+   both on the site.
+6. **Every image is a captioned placeholder.** The site is honest about it, but
+   it cannot launch looking like this.
+7. **SMTP is not configured for a real host.** Every enquiry depends on it, and
+   it is the thing that most often breaks on a new server.
+8. **Test enquiries are still in the entries list**, addressed to
+   `@example.test`.
+9. **`WP_DEBUG` and the Mailpit SMTP host are local-only settings** that must
+   not reach production.
+
+Nothing on that list is a surprise and nothing is half-finished — they are the
+decisions and facts that were never the developer's to make.
+
 ## Brand and identity
 
 - [ ] **Brand name and logo.** "Brightwell Home Cleaning" is a sample brand.
@@ -25,8 +54,13 @@ lands.
 
 - [ ] **Prices.** Every figure on the site is a guide price from the design, and
       every one is shown as "from" and VAT included. Confirm the real numbers.
-- [ ] **Postcodes.** The checker covers KT1–KT6, SW19, SW20, TW1, TW2, TW9–TW12.
-      Confirm the real coverage area.
+- [ ] **Postcodes.** The checker covers KT1–KT8, KT10, SW19, SW20, TW1, TW2 and
+      TW9–TW12 — 17 prefixes. Confirm that is really the area.
+      This list is now stated in exactly two places, the checker block's
+      default and `inc/business.php`, and `node scripts/check-coverage.mjs`
+      fails if they ever disagree. Earlier they did: the structured data was
+      missing KT7, KT8 and KT10, so the site had an Esher page, told a KT10
+      visitor it covered them, and told Google it did not.
 - [ ] **Minimum visit** lengths and the eco kit surcharge.
 
 ## Content that cannot ship as-is
@@ -115,6 +149,10 @@ lands.
       banner.
 - [ ] **Confirm the complaints time limits** (48 hours to report, 5 working days
       to resolve) are the client's actual policy and not just sensible defaults.
+- [ ] **Confirm the ICO registration** (the data protection fee) is in place.
+      The privacy policy names the ICO as the complaint route.
+- [ ] **Confirm the insurance** before it is mentioned anywhere. "Vetted and
+      insured" appears in the hero, the footer and three service pages.
 
 ## Reviews
 
@@ -150,15 +188,6 @@ lands.
       to the Google Places API needs an API key — none is committed.
 - [ ] **Google Search Console and Analytics.** Not set up.
 
-## Legal
-
-- [ ] **A solicitor must review the legal pages.** The privacy policy, cookie
-      policy, terms and conditions and complaints pages are drafts written to
-      cover the form data and the ICO complaint route. They are a starting
-      point, not legal advice.
-- [ ] Confirm the ICO registration (data protection fee) is in place.
-- [ ] Confirm insurance details before they are mentioned anywhere.
-
 ## Design system
 
 - [ ] **Reconcile the type scale and spacing scale with Figma.** Both were
@@ -179,32 +208,80 @@ lands.
       Section 7 of the brief. Check it against the design and reorder in the
       page editor — each section is a separate pattern, so reordering is drag
       and drop.
-- [ ] **Replace the 13 placeholder images.** They are flat SVGs in
-      `theme/brightwell/assets/img/placeholder-*.svg`, captioned so nobody
-      mistakes one for a finished image. Phase 7 swaps in real files.
+- [ ] **Every image on the site is still a captioned placeholder.** Phase 7
+      built the pipeline around them; it did not supply photographs. See the
+      "Images" section below for how to swap them in — it is one command.
 - [x] ~~The hero, quote and newsletter forms are not yet wired to Fluent
       Forms.~~ Done in Phase 5. All four forms are live and send both emails;
       `node scripts/test-forms.mjs` proves it against real sent mail.
 
 ## Service and area pages
 
-- [ ] **The eight service photographs are placeholders.** Each page's featured
-      image is a captioned SVG. Phase 7 replaces them; until then every service
-      hero is a flat colour with a caption on it.
+- [ ] **The eight service photographs are placeholders**, as is every other
+      image. Each page's featured image is a captioned SVG, so every service
+      hero is a flat colour with a caption on it until real files arrive.
 - [ ] **Check the guide prices on each service page against the real ones.**
       They match the home page's table, but every figure on this site is a
       sample until somebody confirms it.
-- [ ] **Postcodes.** The checker covers KT1&ndash;KT8, KT10, SW19, SW20, TW1,
-      TW2, TW9&ndash;TW12. Confirm that is really the area, and that the eight
-      town pages match it.
+- [ ] **Postcodes** are covered under "Prices and coverage" above. The eight
+      town pages and the structured data are checked against the checker by
+      `node scripts/check-coverage.mjs`.
 - [ ] Area pages are 260&ndash;290 words each. The brief asks for 250&ndash;400,
       so they are in range, but they are worth a read by somebody who knows the
       area before launch.
 
+## Deploying and handover
+
+- [ ] **Run `./scripts/90-export.sh`** on the final build. It produces
+      `exports/brightwell-<date>/` and a checksummed tarball: the theme, the
+      blocks plugin, the mu-plugin, a full database dump, a WXR content export,
+      the four forms on their own, and the uploads.
+- [ ] **Import `database.sql`, not `content.xml`,** for a first launch. The WXR
+      file drops the Fluent Forms tables, the Rank Math settings and the
+      per-page SEO meta — importing it alone gives a site that looks right and
+      has no working forms.
+- [ ] **Search-and-replace the domain after importing**, then
+      `wp rewrite flush --hard`. Without the flush every page except the home
+      page answers 404.
+- [ ] **Put the secrets in `wp-config.php`, never in the database or Git** —
+      `BRIGHTWELL_ENQUIRY_EMAIL`, the two Turnstile keys, and the `WPMS_*` SMTP
+      constants. Keep a copy somewhere safe: UpdraftPlus does not back up
+      `wp-config.php`.
+- [ ] **Set up UpdraftPlus on the live host**: an off-server destination first,
+      then database daily and files weekly, then **restore one onto staging to
+      prove it works**. A backup contains customers' names, addresses and phone
+      numbers, so the destination is somewhere you would be happy to defend.
+- [ ] **Re-run every check against the real host**, not localhost. All of them
+      take `BRIGHTWELL_URL`. `audit.mjs` fails on any third-party request,
+      which is the quickest way to catch a plugin phoning home.
+- [ ] **Hand over the README.** Its "How the client edits the site" section is
+      written for whoever runs the business, not for a developer.
+
 ## Checks
 
-- [ ] Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best practices
-      ≥ 95, SEO ≥ 95 on Home, Contact and a blog post.
+- [ ] **Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best
+      practices ≥ 95, SEO ≥ 95** on Home, Contact and a blog post. Not yet
+      measured: Lighthouse is not a dependency of this project and installing
+      one was not agreed. `node scripts/perf.mjs` measures the metrics the
+      Performance score is built from (LCP under 0.5s, CLS 0, no long tasks on
+      every page checked) and `node scripts/audit.mjs` covers most of what the
+      Accessibility and SEO scores look at — but neither produces the four
+      numbers. Run Lighthouse against staging, or say the word and the
+      dependency can be added.
 - [ ] Submit every form on staging and confirm both emails arrive and the entry
       is stored.
-- [ ] Remove the local-only settings: Mailpit SMTP host, `WP_DEBUG`.
+- [ ] **Remove the local-only settings**: the Mailpit SMTP host, `WP_DEBUG`
+      and `WP_DEBUG_LOG`. Leaving debug display on is how SQL errors ended up
+      printed into `robots.txt` during Phase 9.
+- [ ] **After re-running any page script on its own, run
+      `./scripts/40-forms.sh` too** — or just `./scripts/setup.sh`, which runs
+      everything in the right order. Page ids are referenced by the form
+      redirects. The scripts now update in place rather than recreate, so this
+      should no longer bite, but `node scripts/test-forms.mjs` is the proof.
+- [ ] `node scripts/check-coverage.mjs` — the checker, the structured data and
+      the area pages all claim the same coverage.
+- [ ] `node scripts/check-schema.mjs` — and confirm it still refuses review and
+      rating markup. When real reviews arrive, removing that guard is a
+      deliberate act by someone who has read why it is there.
+- [ ] **Delete `exports/` from the handover copy** if it is going anywhere
+      public. A database dump contains every enquiry.

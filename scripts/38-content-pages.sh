@@ -34,25 +34,9 @@ while IFS='|' read -r slug title excerpt <&3; do
 		continue
 	fi
 
-	ids="$(wp post list --post_type=page --post_status=any --name="$slug" --format=ids 2>/dev/null | tr -d '\r')"
-	if [ -n "$ids" ]; then
-		# shellcheck disable=SC2086
-		wp post delete $ids --force >/dev/null
-	fi
-
-	id="$(wp post create \
-		--post_type=page \
-		--post_status=publish \
-		--post_title="$title" \
-		--post_name="$slug" \
-		--post_excerpt="$excerpt" \
-		--post_content="$(cat "$body")" \
-		--porcelain | tr -d '\r')"
-
 	# Every one of these pages opens with its own heading section, so the
 	# template must not add a second <h1> above it.
-	wp post meta update "$id" _wp_page_template page-no-title >/dev/null
-	ok "/$slug/  $title (#$id)"
+	bw_upsert_page "$slug" "$title" "$excerpt" "$body" page-no-title >/dev/null
 done 3<<< "$PAGES"
 
 wp rewrite flush --hard >/dev/null

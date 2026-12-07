@@ -16,10 +16,13 @@ theme/brightwell/assets/css/*.map
 .env.*
 !.env.example
 
-# Site exports (large)
-exports/*.sql
-exports/*.tar.gz
-exports/*.zip
+# Site exports. Not just large: database.sql and content.xml carry every
+# enquiry ever submitted — names, addresses, emails, phone numbers. That is
+# personal data under UK GDPR and it does not belong in a Git history, which
+# is copied to every machine that clones the repository and cannot be undone
+# by deleting the file later.
+exports/*
+!exports/.gitkeep
 
 # Written by scripts/20-mail.sh — the port Mailpit landed on.
 .mailpit-port

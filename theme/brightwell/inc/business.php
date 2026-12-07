@@ -96,9 +96,20 @@ function brightwell_areas_served(): array {
 			'Teddington',
 			'Esher',
 		),
-		// TODO: confirm the real coverage against the checker block's own list.
+		/*
+		 * These must match the postcode checker block's own default exactly.
+		 * They did not: this list was missing KT7, KT8 and KT10, so the
+		 * structured data told search engines the business does not cover
+		 * Esher — which is KT10, has its own page, and which the checker
+		 * happily says yes to. A visitor and a search engine were being told
+		 * different things about the same town.
+		 *
+		 * scripts/check-coverage.mjs now compares the two on every run.
+		 *
+		 * TODO: confirm this really is the coverage area.
+		 */
 		'postcodes' => array(
-			'KT1', 'KT2', 'KT3', 'KT4', 'KT5', 'KT6',
+			'KT1', 'KT2', 'KT3', 'KT4', 'KT5', 'KT6', 'KT7', 'KT8', 'KT10',
 			'SW19', 'SW20',
 			'TW1', 'TW2', 'TW9', 'TW10', 'TW11', 'TW12',
 		),

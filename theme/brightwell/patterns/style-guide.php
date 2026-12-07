@@ -285,7 +285,7 @@ $bw_spacing = array(
 		<div>
 			<label class="bw-label" for="sg-postcode">Postcode</label>
 			<input class="bw-field" id="sg-postcode" type="text" value="KT1 2AB" autocomplete="postal-code">
-			<span class="bw-hint">We cover KT1–KT6, SW19, SW20, TW1, TW2 and TW9–TW12.</span>
+			<span class="bw-hint">We cover KT1–KT8, KT10, SW19, SW20, TW1, TW2 and TW9–TW12.</span>
 		</div>
 		<div>
 			<label class="bw-label" for="sg-service">Service</label>

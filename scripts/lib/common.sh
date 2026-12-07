@@ -58,3 +58,46 @@ require_env_running() {
 	( cd "$PROJECT_ROOT" && npx --no-install wp-env run cli wp core is-installed ) >/dev/null 2>&1 \
 		|| die "WordPress is not running. Start it with: npm start"
 }
+
+# Create a page, or update the one that is already there.
+#
+#   bw_upsert_page <slug> <title> <excerpt> <body-file> [template]
+#
+# Prints the page id on stdout.
+#
+# Deliberately not delete-then-create, which is what these scripts used to do.
+# Recreating a page gives it a new id, and ids are referenced from places that
+# do not announce themselves: the quote forms redirect to /thank-you/ by id,
+# featured images are attached by id, menu items point at ids. Re-running one
+# page script on its own would silently leave both quote forms redirecting to a
+# page that no longer existed — the forms still took the enquiry and still sent
+# both emails, so nothing looked wrong until somebody submitted one and landed
+# on the home page.
+bw_upsert_page() {
+	local slug="$1" title="$2" excerpt="$3" body="$4" template="${5:-}" id
+
+	id="$(wp post list --post_type=page --post_status=any --name="$slug" --field=ID --posts_per_page=1 2>/dev/null | tr -d '\r' | head -1)"
+
+	if [ -n "$id" ]; then
+		wp post update "$id" \
+			--post_title="$title" \
+			--post_name="$slug" \
+			--post_excerpt="$excerpt" \
+			--post_status=publish \
+			--post_content="$(cat "$body")" >/dev/null
+	else
+		id="$(wp post create \
+			--post_type=page \
+			--post_status=publish \
+			--post_title="$title" \
+			--post_name="$slug" \
+			--post_excerpt="$excerpt" \
+			--post_content="$(cat "$body")" \
+			--porcelain | tr -d '\r')"
+	fi
+
+	[ -n "$template" ] && wp post meta update "$id" _wp_page_template "$template" >/dev/null
+
+	ok "/$slug/  $title (#$id)"
+	printf '%s' "$id"
+}
