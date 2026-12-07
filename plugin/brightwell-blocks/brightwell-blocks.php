@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Brightwell Blocks
  * Plugin URI:        https://brightwellcleaning.co.uk
- * Description:       Custom blocks for the Brightwell Home Cleaning site: hero with quote card, promise strip, service grid, how it works, price cards, before/after slider, reviews grid, areas postcode checker, FAQ accordion, blog cards, newsletter, sticky mobile bar and top bar.
+ * Description:       Four blocks for the Brightwell Home Cleaning site: a before/after slider, a postcode checker, breadcrumbs, and a sticky call bar for phones. The rest of the site's sections are theme patterns, not blocks.
  * Version:           0.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.2
@@ -40,6 +40,15 @@ require_once __DIR__ . '/inc/breadcrumbs.php';
  * with plain-JavaScript editor scripts, so there is no build step to run
  * before the plugin works — the dependencies each editor script needs are
  * declared in its own index.asset.php.
+ *
+ * There are four, and that is deliberate. A block is for something a page
+ * cannot express on its own: state the visitor changes (the postcode checker,
+ * the before/after slider), a position outside the content (the sticky bar),
+ * or output that depends on where in the site you are (breadcrumbs). The
+ * site's other fifteen-odd sections — the hero, the service grid, the price
+ * cards, the reviews, the FAQ — are theme patterns, because they are
+ * arrangements of core blocks and the client can edit them in place. Making
+ * those blocks too would have put ordinary copy behind a developer.
  */
 function brightwell_blocks_register(): void {
 	foreach ( (array) glob( BRIGHTWELL_BLOCKS_DIR . '/blocks/*/block.json' ) as $metadata ) {
