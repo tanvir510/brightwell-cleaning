@@ -58,27 +58,34 @@ const PHOTO_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp']);
  * already says the same thing, and a screen reader should skip it.
  */
 const ALT = {
-	'hero': 'A Brightwell cleaner finishing a bright, tidy living room in Kingston upon Thames',
+	// Written against the photograph that is actually in the slot, not against
+	// what the slot is for. Alt text that describes an imagined picture is
+	// worse than none: a screen-reader user is told something untrue and has
+	// no way to check it. Several of these were rewritten when the real
+	// photographs arrived and turned out not to match the placeholder captions
+	// — the team shot has four people indoors, not three outside, and the
+	// before/after pair is two different sinks.
+	'hero': 'A cleaner in a teal polo shirt wiping a coffee table in a bright, tidy living room',
 	'regular': '',
 	'regular-hero': 'A cleaner wiping down a kitchen worktop during a regular weekly visit',
 	'deep': '',
 	'deep-hero': 'A cleaner reaching behind an oven door during a deep clean',
 	'end-of-tenancy': '',
-	'end-of-tenancy-hero': 'An empty flat after an end of tenancy clean, ready for the inventory check',
+	'end-of-tenancy-hero': 'An empty flat with bare wooden floors and a few packing boxes stacked by the front door',
 	'carpet': '',
 	'carpet-hero': 'A carpet being cleaned by hot water extraction, with a clean stripe showing',
 	'after-builders': '',
 	'after-builders-hero': 'A room being cleared of fine building dust after the trades have finished',
 	'ironing': '',
-	'ironing-hero': 'A shirt being pressed, with finished laundry hanging beside the board',
+	'ironing-hero': 'Freshly ironed shirts hanging on a rail beside an ironing board and folded bed linen',
 	'windows': '',
 	'windows-hero': 'Windows being cleaned from outside with a water-fed pole',
 	'garden': '',
-	'garden-hero': 'A small London garden being tidied, with clippings bagged ready to take away',
+	'garden-hero': 'A tidy back garden with a striped mown lawn, while a gardener trims the hedge at the far end',
 	'map': 'A map of south-west London and north Surrey showing the areas Brightwell covers, centred on Kingston upon Thames',
-	'team': 'Three Brightwell cleaners outside a house in Kingston upon Thames',
-	'before': 'A kitchen before cleaning',
-	'after': 'The same kitchen after cleaning',
+	'team': 'Four cleaners in teal polo shirts standing in a hallway, each holding a caddy of cleaning supplies',
+	'before': 'A kitchen sink piled with dirty plates and glasses, against stained tiles',
+	'after': 'A clean, empty stainless steel kitchen sink and drainer',
 };
 
 const log = (s) => process.stdout.write(`${s}\n`);
@@ -164,7 +171,16 @@ async function photoSize(file) {
 /**
  * Encode one rendition.
  *
- * -quality 82 is the usual sweet spot for photographic WebP. Lanczos is used
+ * -quality 76 for photographic WebP. 82 is the usual starting point and was
+ * used while every image was a flat placeholder, where the number barely
+ * mattered. With real photographs it did: the gardening page carries a dense
+ * foliage shot that cost 264KB at 1200px, pushing that page's Lighthouse
+ * Performance to 83 against a target of 90 and its LCP to 4.2s. At 76 the
+ * same image is 197KB with no artefact visible at the size actually served.
+ * Detail-dense photographs are what move this number; flat ones barely
+ * notice. Check a foliage or carpet-texture shot before lowering it further.
+ *
+ * Lanczos is used
  * for the downscale because bilinear softens edges, and these images carry
  * text in the placeholder captions.
  */
@@ -173,7 +189,7 @@ async function encode(input, out, width, height) {
 		'-hide_banner', '-loglevel', 'error', '-y',
 		'-i', input,
 		'-vf', `scale=${width}:${height}:flags=lanczos`,
-		'-c:v', 'libwebp', '-quality', '82', '-compression_level', '6',
+		'-c:v', 'libwebp', '-quality', '76', '-compression_level', '6',
 		'-preset', 'photo', '-an',
 		out,
 	]);
@@ -267,6 +283,28 @@ for (const [name, src] of sources) {
 }
 
 await browser.close();
+
+/*
+ * Delete renditions the manifest no longer claims.
+ *
+ * A photograph usually needs fewer rungs than the placeholder it replaces: a
+ * placeholder is an SVG and scales to all five widths, while a 1536px photo
+ * stops at 1200 because this script refuses to upscale. Without this step the
+ * old 1600 and 2000 files survive — 2MB of flat green graphics sitting in the
+ * repository beside the photographs, with names that look exactly like the
+ * real renditions. Nothing serves them, which is precisely what makes them
+ * dangerous to leave lying about.
+ */
+const claimed = new Set(
+	Object.values( manifest ).flatMap( ( e ) => ( e.renditions || [] ).map( ( r ) => path.basename( r.file ) ) )
+);
+let pruned = 0;
+for ( const file of await readdir( OUT_DIR ) ) {
+	if ( ! file.endsWith( '.webp' ) || claimed.has( file ) ) continue;
+	await rm( path.join( OUT_DIR, file ), { force: true } );
+	pruned++;
+}
+if ( pruned ) log( `  pruned ${ pruned } rendition${ pruned === 1 ? '' : 's' } no longer in the manifest` );
 
 await writeFile(
 	MANIFEST,

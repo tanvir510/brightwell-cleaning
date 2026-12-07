@@ -211,6 +211,33 @@ function brightwell_preload_hero(): void {
 		return;
 	}
 
+	/*
+	 * A service page draws its hero from the featured image, so the file the
+	 * browser will ask for lives in the media library — not in the theme.
+	 * Preloading the theme's copy was worse than preloading nothing: the two
+	 * URLs differ, so the browser fetched the theme file, threw it away
+	 * unused, and then discovered the real one the slow way. On the gardening
+	 * page that left 2.9s of load delay in front of a 25ms download.
+	 *
+	 * The home page is the other case: its hero is hard-coded markup reading
+	 * the theme's built/ folder, so for that one the theme URL is correct.
+	 */
+	if ( ! is_front_page() ) {
+		$thumb_id = get_post_thumbnail_id( get_queried_object_id() );
+		if ( $thumb_id ) {
+			$src    = wp_get_attachment_image_url( $thumb_id, 'full' );
+			$srcset = wp_get_attachment_image_srcset( $thumb_id, 'full' );
+			if ( $src ) {
+				printf(
+					'<link rel="preload" as="image" href="%s"%s imagesizes="100vw" fetchpriority="high">' . "\n",
+					esc_url( $src ),
+					$srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '"' : ''
+				);
+				return;
+			}
+		}
+	}
+
 	$data = brightwell_image_data( $name );
 	if ( ! $data || empty( $data['renditions'] ) ) {
 		return;

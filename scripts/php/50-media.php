@@ -30,6 +30,7 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 require_once ABSPATH . 'wp-admin/includes/image.php';
 
 const BW_MEDIA_KEY = '_brightwell_image_slot';
+const BW_MEDIA_HASH = '_brightwell_src_hash';
 
 $theme_dir = get_theme_file_path();
 $manifest  = $theme_dir . '/assets/img/manifest.json';
@@ -66,12 +67,6 @@ function bw_media_attachment( string $slot, array $entry, string $dir ): int {
 	$alt   = (string) ( $entry['alt'] ?? '' );
 	$title = ucfirst( str_replace( '-', ' ', $slot ) );
 
-	if ( $existing ) {
-		$id = (int) $existing[0];
-		update_post_meta( $id, '_wp_attachment_image_alt', $alt );
-		return $id;
-	}
-
 	$renditions = $entry['renditions'] ?? array();
 	if ( ! $renditions ) {
 		return 0;
@@ -83,6 +78,58 @@ function bw_media_attachment( string $slot, array $entry, string $dir ): int {
 	if ( ! file_exists( $source ) ) {
 		WP_CLI::warning( "missing file for {$slot}: {$source}" );
 		return 0;
+	}
+
+	$hash = (string) md5_file( $source );
+
+	/*
+	 * An attachment already in the library gets its FILE replaced when the
+	 * built image has changed, not just its alt text.
+	 *
+	 * This used to update the alt text and return. The effect was that the
+	 * first run won: once a captioned placeholder was in the library, dropping
+	 * a real photograph into assets/source-images and rebuilding changed the
+	 * theme's built/ folder and nothing else, so every featured image on the
+	 * site — every service hero, every post thumbnail — went on serving the
+	 * placeholder. The site looked half-converted and the script reported
+	 * success, because by its own measure it had done its job.
+	 *
+	 * The hash is stored so a re-run with nothing changed costs one md5 and
+	 * no file writes.
+	 */
+	if ( $existing ) {
+		$id = (int) $existing[0];
+		update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+
+		if ( get_post_meta( $id, BW_MEDIA_HASH, true ) === $hash ) {
+			return $id;
+		}
+
+		$old_file = (string) get_attached_file( $id );
+		$old_meta = (array) wp_get_attachment_metadata( $id );
+
+		// Remove the generated sizes before regenerating. A photograph is
+		// usually smaller than the placeholder it replaces, so without this
+		// the larger old renditions survive and srcset keeps offering them:
+		// a 2000px placeholder advertised beside a 1200px photograph.
+		if ( ! empty( $old_meta['sizes'] ) && $old_file ) {
+			$base = dirname( $old_file );
+			foreach ( $old_meta['sizes'] as $size ) {
+				if ( ! empty( $size['file'] ) ) {
+					wp_delete_file( $base . '/' . $size['file'] );
+				}
+			}
+		}
+
+		if ( $old_file && copy( $source, $old_file ) ) {
+			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $old_file ) );
+			update_post_meta( $id, BW_MEDIA_HASH, $hash );
+			WP_CLI::log( sprintf( '  replaced %s', $slot ) );
+		} else {
+			WP_CLI::warning( "could not replace the file for {$slot}" );
+		}
+
+		return $id;
 	}
 
 	// Copy into uploads rather than attaching the theme file in place: the
@@ -115,6 +162,7 @@ function bw_media_attachment( string $slot, array $entry, string $dir ): int {
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $dest ) );
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
 	update_post_meta( $id, BW_MEDIA_KEY, $slot );
+	update_post_meta( $id, BW_MEDIA_HASH, $hash );
 
 	return (int) $id;
 }

@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-07T03:56:25.244Z",
+	"generated": "2026-12-07T07:23:47.791Z",
 	"widths": [
 		400,
 		800,
@@ -9,49 +9,34 @@
 	],
 	"images": {
 		"after": {
-			"source": "theme/brightwell/assets/img/placeholder-after.svg",
-			"kind": "svg",
-			"alt": "The same kitchen after cleaning",
-			"width": 1200,
-			"height": 800,
-			"ratio": 0.6667,
-			"mtime": 1796546775439,
+			"source": "assets/source-images/after.jpg",
+			"kind": "photo",
+			"alt": "A clean, empty stainless steel kitchen sink and drainer",
+			"width": 1024,
+			"height": 1024,
+			"ratio": 1,
+			"mtime": 1796627154657,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 267,
+					"h": 400,
 					"file": "built/after-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 533,
-					"file": "built/after-800.webp"
-				},
-				{
-					"w": 1200,
 					"h": 800,
-					"file": "built/after-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/after-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/after-2000.webp"
+					"file": "built/after-800.webp"
 				}
 			]
 		},
 		"after-builders": {
-			"source": "theme/brightwell/assets/img/placeholder-after-builders.svg",
-			"kind": "svg",
+			"source": "assets/source-images/after-builders.jpg",
+			"kind": "photo",
 			"alt": "",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775436,
+			"mtime": 1796627154043,
 			"renditions": [
 				{
 					"w": 400,
@@ -67,99 +52,64 @@
 					"w": 1200,
 					"h": 800,
 					"file": "built/after-builders-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/after-builders-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/after-builders-2000.webp"
 				}
 			]
 		},
 		"after-builders-hero": {
-			"source": "theme/brightwell/assets/img/placeholder-after-builders-hero.svg",
-			"kind": "svg",
+			"source": "assets/source-images/after-builders-hero.jpg",
+			"kind": "photo",
 			"alt": "A room being cleared of fine building dust after the trades have finished",
-			"width": 1600,
-			"height": 900,
-			"ratio": 0.5625,
-			"mtime": 1796546775436,
-			"renditions": [
-				{
-					"w": 400,
-					"h": 225,
-					"file": "built/after-builders-hero-400.webp"
-				},
-				{
-					"w": 800,
-					"h": 450,
-					"file": "built/after-builders-hero-800.webp"
-				},
-				{
-					"w": 1200,
-					"h": 675,
-					"file": "built/after-builders-hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 900,
-					"file": "built/after-builders-hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1125,
-					"file": "built/after-builders-hero-2000.webp"
-				}
-			]
-		},
-		"before": {
-			"source": "theme/brightwell/assets/img/placeholder-before.svg",
-			"kind": "svg",
-			"alt": "A kitchen before cleaning",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775438,
+			"mtime": 1796627154054,
 			"renditions": [
 				{
 					"w": 400,
 					"h": 267,
-					"file": "built/before-400.webp"
+					"file": "built/after-builders-hero-400.webp"
 				},
 				{
 					"w": 800,
 					"h": 533,
-					"file": "built/before-800.webp"
+					"file": "built/after-builders-hero-800.webp"
 				},
 				{
 					"w": 1200,
 					"h": 800,
-					"file": "built/before-1200.webp"
+					"file": "built/after-builders-hero-1200.webp"
+				}
+			]
+		},
+		"before": {
+			"source": "assets/source-images/before.jpg",
+			"kind": "photo",
+			"alt": "A kitchen sink piled with dirty plates and glasses, against stained tiles",
+			"width": 1024,
+			"height": 1024,
+			"ratio": 1,
+			"mtime": 1796627154579,
+			"renditions": [
+				{
+					"w": 400,
+					"h": 400,
+					"file": "built/before-400.webp"
 				},
 				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/before-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/before-2000.webp"
+					"w": 800,
+					"h": 800,
+					"file": "built/before-800.webp"
 				}
 			]
 		},
 		"carpet": {
-			"source": "theme/brightwell/assets/img/placeholder-carpet.svg",
-			"kind": "svg",
+			"source": "assets/source-images/carpet.jpg",
+			"kind": "photo",
 			"alt": "",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775436,
+			"mtime": 1796627153939,
 			"renditions": [
 				{
 					"w": 400,
@@ -175,63 +125,43 @@
 					"w": 1200,
 					"h": 800,
 					"file": "built/carpet-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/carpet-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/carpet-2000.webp"
 				}
 			]
 		},
 		"carpet-hero": {
-			"source": "theme/brightwell/assets/img/placeholder-carpet-hero.svg",
-			"kind": "svg",
+			"source": "assets/source-images/carpet-hero.jpg",
+			"kind": "photo",
 			"alt": "A carpet being cleaned by hot water extraction, with a clean stripe showing",
-			"width": 1600,
-			"height": 900,
-			"ratio": 0.5625,
-			"mtime": 1796546775436,
+			"width": 1536,
+			"height": 1024,
+			"ratio": 0.6667,
+			"mtime": 1796627153948,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 225,
+					"h": 267,
 					"file": "built/carpet-hero-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 450,
+					"h": 533,
 					"file": "built/carpet-hero-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 675,
+					"h": 800,
 					"file": "built/carpet-hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 900,
-					"file": "built/carpet-hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1125,
-					"file": "built/carpet-hero-2000.webp"
 				}
 			]
 		},
 		"deep": {
-			"source": "theme/brightwell/assets/img/placeholder-deep.svg",
-			"kind": "svg",
+			"source": "assets/source-images/deep.jpg",
+			"kind": "photo",
 			"alt": "",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775435,
+			"mtime": 1796627153717,
 			"renditions": [
 				{
 					"w": 400,
@@ -247,63 +177,43 @@
 					"w": 1200,
 					"h": 800,
 					"file": "built/deep-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/deep-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/deep-2000.webp"
 				}
 			]
 		},
 		"deep-hero": {
-			"source": "theme/brightwell/assets/img/placeholder-deep-hero.svg",
-			"kind": "svg",
+			"source": "assets/source-images/deep-hero.jpg",
+			"kind": "photo",
 			"alt": "A cleaner reaching behind an oven door during a deep clean",
-			"width": 1600,
-			"height": 900,
-			"ratio": 0.5625,
-			"mtime": 1796546775436,
+			"width": 1536,
+			"height": 1024,
+			"ratio": 0.6667,
+			"mtime": 1796627153728,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 225,
+					"h": 267,
 					"file": "built/deep-hero-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 450,
+					"h": 533,
 					"file": "built/deep-hero-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 675,
+					"h": 800,
 					"file": "built/deep-hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 900,
-					"file": "built/deep-hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1125,
-					"file": "built/deep-hero-2000.webp"
 				}
 			]
 		},
 		"end-of-tenancy": {
-			"source": "theme/brightwell/assets/img/placeholder-end-of-tenancy.svg",
-			"kind": "svg",
+			"source": "assets/source-images/end-of-tenancy.jpg",
+			"kind": "photo",
 			"alt": "",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775436,
+			"mtime": 1796627154255,
 			"renditions": [
 				{
 					"w": 400,
@@ -319,63 +229,43 @@
 					"w": 1200,
 					"h": 800,
 					"file": "built/end-of-tenancy-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/end-of-tenancy-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/end-of-tenancy-2000.webp"
 				}
 			]
 		},
 		"end-of-tenancy-hero": {
-			"source": "theme/brightwell/assets/img/placeholder-end-of-tenancy-hero.svg",
-			"kind": "svg",
-			"alt": "An empty flat after an end of tenancy clean, ready for the inventory check",
-			"width": 1600,
-			"height": 900,
-			"ratio": 0.5625,
-			"mtime": 1796546775436,
+			"source": "assets/source-images/end-of-tenancy-hero.jpg",
+			"kind": "photo",
+			"alt": "An empty flat with bare wooden floors and a few packing boxes stacked by the front door",
+			"width": 1536,
+			"height": 1024,
+			"ratio": 0.6667,
+			"mtime": 1796627154263,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 225,
+					"h": 267,
 					"file": "built/end-of-tenancy-hero-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 450,
+					"h": 533,
 					"file": "built/end-of-tenancy-hero-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 675,
+					"h": 800,
 					"file": "built/end-of-tenancy-hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 900,
-					"file": "built/end-of-tenancy-hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1125,
-					"file": "built/end-of-tenancy-hero-2000.webp"
 				}
 			]
 		},
 		"garden": {
-			"source": "theme/brightwell/assets/img/placeholder-garden.svg",
-			"kind": "svg",
+			"source": "assets/source-images/garden.jpg",
+			"kind": "photo",
 			"alt": "",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775438,
+			"mtime": 1796627154387,
 			"renditions": [
 				{
 					"w": 400,
@@ -391,99 +281,69 @@
 					"w": 1200,
 					"h": 800,
 					"file": "built/garden-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/garden-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/garden-2000.webp"
 				}
 			]
 		},
 		"garden-hero": {
-			"source": "theme/brightwell/assets/img/placeholder-garden-hero.svg",
-			"kind": "svg",
-			"alt": "A small London garden being tidied, with clippings bagged ready to take away",
-			"width": 1600,
-			"height": 900,
-			"ratio": 0.5625,
-			"mtime": 1796546775438,
+			"source": "assets/source-images/garden-hero.jpg",
+			"kind": "photo",
+			"alt": "A tidy back garden with a striped mown lawn, while a gardener trims the hedge at the far end",
+			"width": 1536,
+			"height": 1024,
+			"ratio": 0.6667,
+			"mtime": 1796627154395,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 225,
+					"h": 267,
 					"file": "built/garden-hero-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 450,
+					"h": 533,
 					"file": "built/garden-hero-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 675,
+					"h": 800,
 					"file": "built/garden-hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 900,
-					"file": "built/garden-hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1125,
-					"file": "built/garden-hero-2000.webp"
 				}
 			]
 		},
 		"hero": {
-			"source": "theme/brightwell/assets/img/placeholder-hero.svg",
-			"kind": "svg",
-			"alt": "A Brightwell cleaner finishing a bright, tidy living room in Kingston upon Thames",
-			"width": 1600,
-			"height": 1200,
-			"ratio": 0.75,
-			"mtime": 1796546775433,
+			"source": "assets/source-images/hero.jpg",
+			"kind": "photo",
+			"alt": "A cleaner in a teal polo shirt wiping a coffee table in a bright, tidy living room",
+			"width": 1536,
+			"height": 864,
+			"ratio": 0.5625,
+			"mtime": 1796627153507,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 300,
+					"h": 225,
 					"file": "built/hero-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 600,
+					"h": 450,
 					"file": "built/hero-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 900,
+					"h": 675,
 					"file": "built/hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1200,
-					"file": "built/hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1500,
-					"file": "built/hero-2000.webp"
 				}
 			]
 		},
 		"ironing": {
-			"source": "theme/brightwell/assets/img/placeholder-ironing.svg",
-			"kind": "svg",
+			"source": "assets/source-images/ironing.jpg",
+			"kind": "photo",
 			"alt": "",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775437,
+			"mtime": 1796627153826,
 			"renditions": [
 				{
 					"w": 400,
@@ -499,52 +359,32 @@
 					"w": 1200,
 					"h": 800,
 					"file": "built/ironing-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/ironing-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/ironing-2000.webp"
 				}
 			]
 		},
 		"ironing-hero": {
-			"source": "theme/brightwell/assets/img/placeholder-ironing-hero.svg",
-			"kind": "svg",
-			"alt": "A shirt being pressed, with finished laundry hanging beside the board",
-			"width": 1600,
-			"height": 900,
-			"ratio": 0.5625,
-			"mtime": 1796546775437,
+			"source": "assets/source-images/ironing-hero.jpg",
+			"kind": "photo",
+			"alt": "Freshly ironed shirts hanging on a rail beside an ironing board and folded bed linen",
+			"width": 1536,
+			"height": 1024,
+			"ratio": 0.6667,
+			"mtime": 1796627153835,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 225,
+					"h": 267,
 					"file": "built/ironing-hero-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 450,
+					"h": 533,
 					"file": "built/ironing-hero-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 675,
+					"h": 800,
 					"file": "built/ironing-hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 900,
-					"file": "built/ironing-hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1125,
-					"file": "built/ironing-hero-2000.webp"
 				}
 			]
 		},
@@ -585,13 +425,13 @@
 			]
 		},
 		"regular": {
-			"source": "theme/brightwell/assets/img/placeholder-regular.svg",
-			"kind": "svg",
+			"source": "assets/source-images/regular.jpg",
+			"kind": "photo",
 			"alt": "",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775435,
+			"mtime": 1796627153611,
 			"renditions": [
 				{
 					"w": 400,
@@ -607,99 +447,69 @@
 					"w": 1200,
 					"h": 800,
 					"file": "built/regular-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/regular-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/regular-2000.webp"
 				}
 			]
 		},
 		"regular-hero": {
-			"source": "theme/brightwell/assets/img/placeholder-regular-hero.svg",
-			"kind": "svg",
+			"source": "assets/source-images/regular-hero.jpg",
+			"kind": "photo",
 			"alt": "A cleaner wiping down a kitchen worktop during a regular weekly visit",
-			"width": 1600,
-			"height": 900,
-			"ratio": 0.5625,
-			"mtime": 1796546775435,
+			"width": 1536,
+			"height": 1024,
+			"ratio": 0.6667,
+			"mtime": 1796627153618,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 225,
+					"h": 267,
 					"file": "built/regular-hero-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 450,
+					"h": 533,
 					"file": "built/regular-hero-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 675,
+					"h": 800,
 					"file": "built/regular-hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 900,
-					"file": "built/regular-hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1125,
-					"file": "built/regular-hero-2000.webp"
 				}
 			]
 		},
 		"team": {
-			"source": "theme/brightwell/assets/img/placeholder-team.svg",
-			"kind": "svg",
-			"alt": "Three Brightwell cleaners outside a house in Kingston upon Thames",
-			"width": 1600,
-			"height": 1000,
-			"ratio": 0.625,
-			"mtime": 1796546775438,
+			"source": "assets/source-images/team.jpg",
+			"kind": "photo",
+			"alt": "Four cleaners in teal polo shirts standing in a hallway, each holding a caddy of cleaning supplies",
+			"width": 1536,
+			"height": 1024,
+			"ratio": 0.6667,
+			"mtime": 1796627154495,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 250,
+					"h": 267,
 					"file": "built/team-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 500,
+					"h": 533,
 					"file": "built/team-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 750,
+					"h": 800,
 					"file": "built/team-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1000,
-					"file": "built/team-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1250,
-					"file": "built/team-2000.webp"
 				}
 			]
 		},
 		"windows": {
-			"source": "theme/brightwell/assets/img/placeholder-windows.svg",
-			"kind": "svg",
+			"source": "assets/source-images/windows.jpg",
+			"kind": "photo",
 			"alt": "",
-			"width": 1200,
-			"height": 800,
+			"width": 1536,
+			"height": 1024,
 			"ratio": 0.6667,
-			"mtime": 1796546775437,
+			"mtime": 1796627154157,
 			"renditions": [
 				{
 					"w": 400,
@@ -715,52 +525,32 @@
 					"w": 1200,
 					"h": 800,
 					"file": "built/windows-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 1067,
-					"file": "built/windows-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1333,
-					"file": "built/windows-2000.webp"
 				}
 			]
 		},
 		"windows-hero": {
-			"source": "theme/brightwell/assets/img/placeholder-windows-hero.svg",
-			"kind": "svg",
+			"source": "assets/source-images/windows-hero.jpg",
+			"kind": "photo",
 			"alt": "Windows being cleaned from outside with a water-fed pole",
-			"width": 1600,
-			"height": 900,
-			"ratio": 0.5625,
-			"mtime": 1796546775438,
+			"width": 1536,
+			"height": 1024,
+			"ratio": 0.6667,
+			"mtime": 1796627154164,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 225,
+					"h": 267,
 					"file": "built/windows-hero-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 450,
+					"h": 533,
 					"file": "built/windows-hero-800.webp"
 				},
 				{
 					"w": 1200,
-					"h": 675,
+					"h": 800,
 					"file": "built/windows-hero-1200.webp"
-				},
-				{
-					"w": 1600,
-					"h": 900,
-					"file": "built/windows-hero-1600.webp"
-				},
-				{
-					"w": 2000,
-					"h": 1125,
-					"file": "built/windows-hero-2000.webp"
 				}
 			]
 		}

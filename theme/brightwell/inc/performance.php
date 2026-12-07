@@ -79,6 +79,34 @@ function brightwell_drop_orphan_consent_css(): void {
 add_action( 'wp_enqueue_scripts', 'brightwell_drop_orphan_consent_css', 100 );
 
 /**
+ * Only the image that is actually the hero loads eagerly.
+ *
+ * WordPress leaves the first N images un-lazy on the theory that they are
+ * probably above the fold, N being this threshold. The theory needs help here
+ * because the two kinds of page put their hero in different places:
+ *
+ *   - The home page draws its hero in a pattern, as hard-coded markup reading
+ *     the theme's built/ folder. WordPress does not count that image, so the
+ *     threshold was being spent on the first blog-card thumbnail — most of a
+ *     screen below the fold — which then fetched immediately and competed
+ *     with the hero for a narrow mobile connection. LCP went out by seconds.
+ *     The hero is only 33KB; what delayed it was never its own weight.
+ *
+ *   - Service pages and posts draw their hero from the featured image, which
+ *     IS counted. There the first image is the hero, and a threshold of 0
+ *     would lazy-load the very thing the page is waiting to paint.
+ *
+ * So: nothing eager on the front page, where the hero does not need the
+ * allowance, and the usual single allowance everywhere else.
+ *
+ * @return int
+ */
+function brightwell_lazy_after_the_hero(): int {
+	return is_front_page() ? 0 : 1;
+}
+add_filter( 'wp_omit_loading_attr_threshold', 'brightwell_lazy_after_the_hero' );
+
+/**
  * Load flatpickr's stylesheet without blocking the first paint.
  *
  * One form on the site has a date field, so the date picker has to work — but
