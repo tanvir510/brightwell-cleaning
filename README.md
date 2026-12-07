@@ -415,6 +415,83 @@ that only one script decides what a page shows. Use a card slot there, not a
 `-hero` variant: the hero variants are the dark, subdued treatment meant to sit
 under a scrim, and one of them in a light grid looks like a mistake.
 
+## SEO and structured data
+
+Rank Math owns `<title>`, the meta description, canonicals, Open Graph and
+Twitter tags, the XML sitemap and the robots directives. The **theme** owns all
+structured data (`inc/schema.php`) and the breadcrumb trail
+(`inc/breadcrumbs.php`), and Rank Math's schema module is switched off.
+
+That split is deliberate. A plugin UI cannot keep markup in step with the
+things this site already holds in one place — the prices in `inc/prices.php`,
+the coverage in `inc/business.php`, the trail in `inc/breadcrumbs.php` — so
+with both on, those facts would exist twice and drift apart. Two `@graph`
+blocks describing the same page with different ids is also the commonest way a
+site ends up with invalid markup nobody notices;
+`node scripts/check-schema.mjs` fails if a second one ever appears.
+
+`./scripts/70-seo.sh` applies the whole configuration. Two things in it are
+not obvious:
+
+- **Rank Math does nothing until it believes its setup wizard has run.**
+  Unconfigured, it loads on every request and emits no title, no description
+  and no sitemap — which looks exactly like a plugin that is working. The
+  script sets the two flags the wizard sets.
+- **Turning a module on by writing the option does not create its database
+  tables.** Redirections and the 404 monitor then query tables that do not
+  exist on every request. With `WP_DEBUG` display on that printed SQL errors
+  into the top of every response, `robots.txt` included, so search engines
+  could not parse it. The script creates the tables.
+
+### What is deliberately not in the markup
+
+No `review`, `aggregateRating` or `ratingValue`, anywhere. The only reviews on
+this site are the three samples that shipped with the design. Publishing those
+as structured data would be publishing fake reviews in the form search engines
+treat as fact, and under the **UK DMCC Act 2024** that is illegal.
+`check-schema.mjs` enforces it, and the check should stay after real reviews
+arrive — at which point removing it is a deliberate act by someone who has
+read this paragraph.
+
+### Breadcrumbs
+
+One function, `brightwell_breadcrumb_trail()`, feeds both the visible trail and
+the `BreadcrumbList`. Google treats a trail in the markup that does not match
+the page as misleading, and `check-schema.mjs` compares the two on every page.
+
+It is rendered by a **dynamic block**, `brightwell/breadcrumbs`, placed in the
+templates and at the top of the page-header group in the content pages. It was
+briefly a block pattern instead, which was wrong: WordPress executes a
+pattern's PHP file when it *registers* patterns — on every request, whether
+the pattern is used or not — so the file ran everywhere and the trail went
+missing from the pages that actually asked for it.
+
+## Performance
+
+`node scripts/perf.mjs [path ...] [--viewport mobile]` measures LCP, CLS, long
+tasks, transfer size and render-blocking resources in a real Chromium.
+
+It is not Lighthouse. Lighthouse is not a dependency here and installing one
+was not agreed, so the metrics the score is built from are measured directly
+instead. Run it before and after touching `theme/brightwell/inc/performance.php`.
+
+The script separates **bytes before scrolling** from the whole page scrolled.
+Counting lazy images a visitor never reached against a page-weight budget
+punishes a long page for being long.
+
+Its budgets are two different kinds of number, and the file says which is
+which: LCP, CLS and long tasks are quality gates; requests, transfer and
+render-blocking count are regression guards set just above where the site
+currently sits, so they can only go down.
+
+The one change that mattered: **jQuery was loading synchronously in `<head>`**
+on every page with an enquiry form, which is nearly all of them — 92KB in front
+of the first paint. It is now a footer script and `jquery-migrate` is gone
+altogether. Largest Contentful Paint on the home page went from 2.9s to under
+0.5s. Deregistering `jquery-migrate` means the `jquery` handle has to be
+re-registered, or every script depending on it silently stops loading — which
+looks like a speed win right up until someone tries to send an enquiry.
+
 ## Deploying
 
 _Filled in at Phase 10._

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "brightwell/breadcrumbs",
+	"version": "0.1.0",
+	"title": "Breadcrumbs",
+	"category": "brightwell",
+	"icon": "menu-alt",
+	"description": "The trail from the home page to this one, built from the page hierarchy or the post's category. The same trail is published as BreadcrumbList structured data.",
+	"keywords": [ "breadcrumb", "trail", "navigation" ],
+	"textdomain": "brightwell-blocks",
+	"supports": { "html": false, "align": false, "inserter": true, "multiple": false },
+	"attributes": {},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
