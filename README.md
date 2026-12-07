@@ -1,6 +1,23 @@
 # Brightwell Home Cleaning — website
 
-**Status: built, not launched.** All ten phases are complete and every check
+A custom WordPress block theme and blocks plugin for a UK home-cleaning company
+in Kingston upon Thames.
+
+**The site is enquiry-only.** There is no online booking, no payment, no cart,
+no customer login and no WooCommerce. Every call to action leads to a quote
+form. The customer journey is:
+
+> form → fixed price by email within 1 working day → reply to agree a day →
+> pay the cleaner directly
+
+Please keep it that way. Words like "book online", "pay online", "card" and
+"checkout" must not appear anywhere on the site.
+
+---
+
+## Status
+
+**Built, not launched.** All ten phases are complete and every check
 passes. The site has never been deployed, no DNS has been touched, and it
 still carries placeholder imagery, sample reviews and an Ofcom drama phone
 number. Read **[TODO-before-launch.md](TODO-before-launch.md)** before doing
@@ -18,25 +35,11 @@ Run them all against a running local site; every one also takes
 | `node scripts/check-schema.mjs` | valid JSON-LD, one graph per page, the trail matches the visible one, no review markup |
 | `node scripts/check-coverage.mjs` | the postcode checker, the structured data and the area pages claim the same area |
 | `node scripts/check-blocks.mjs` | no block attribute disagrees with its own HTML |
-| `node scripts/test-blocks.mjs` | the three custom blocks behave in a browser |
+| `node scripts/test-blocks.mjs` | the four custom blocks behave in a browser |
 | `node scripts/test-forms.mjs` | all four forms send both emails and store the entry, read back from the real mailbox |
 | `node scripts/audit.mjs <path>` | no third-party request, heading order, alt text, labels, overflow, image sizing |
 | `node scripts/perf.mjs <path>` | LCP, CLS, long tasks, weight, render-blocking resources |
 | `node scripts/lighthouse.mjs [path ...]` | the four Lighthouse scores, against the brief's thresholds |
-
-
-A custom WordPress block theme and blocks plugin for a UK home-cleaning company
-in Kingston upon Thames.
-
-**The site is enquiry-only.** There is no online booking, no payment, no cart,
-no customer login and no WooCommerce. Every call to action leads to a quote
-form. The customer journey is:
-
-> form → fixed price by email within 1 working day → reply to agree a day →
-> pay the cleaner directly
-
-Please keep it that way. Words like "book online", "pay online", "card" and
-"checkout" must not appear anywhere on the site.
 
 ---
 
@@ -45,7 +48,7 @@ Please keep it that way. Words like "book online", "pay online", "card" and
 | Path | What it is |
 |---|---|
 | `theme/brightwell/` | The custom block theme. All design tokens live in `theme.json`. |
-| `plugin/brightwell-blocks/` | The custom blocks plugin, built with `@wordpress/scripts`. |
+| `plugin/brightwell-blocks/` | The custom blocks plugin. **No build step** — see below. |
 | `patterns/` (in the theme) | Every page section, as an editable block pattern. |
 | `scripts/` | Rebuilds the whole site from nothing. See below. |
 | `mu-plugins/` | Must-use plugins, mapped into `wp-content/mu-plugins`. |
@@ -126,7 +129,7 @@ inline style — so editing one and not the other gives you markup that looks
 right in the file and renders with the old value, with no error anywhere. This
 catches that.
 
-**`test-blocks.mjs`** drives the three custom blocks the way a visitor would,
+**`test-blocks.mjs`** drives the four custom blocks the way a visitor would,
 keyboard included.
 
 **`test-forms.mjs`** submits all four enquiry forms and reads the emails they
@@ -217,20 +220,30 @@ Rebuild the page with `./scripts/30-pages.sh`.
 
 ### Custom blocks
 
-Three things core blocks cannot do, in `plugin/brightwell-blocks/blocks`:
+Four things core blocks cannot do, in `plugin/brightwell-blocks/blocks`:
 
 | Block | What it does |
 |---|---|
 | `brightwell/before-after` | Wipe between two photographs. The control is a native range input, so keyboard, touch and screen-reader support come from the browser. |
 | `brightwell/postcode-checker` | Checks a postcode against an editable prefix list, in the browser. Nobody is turned away — an uncovered postcode is invited to enquire anyway. |
+| `brightwell/breadcrumbs` | The trail from the home page to this one, built from the page hierarchy or the post's category. See [Breadcrumbs](#breadcrumbs). |
 | `brightwell/sticky-bar` | Call and Get a quote, fixed to the bottom of the screen at 768px and below. |
+
+Four, and no more, on purpose. A block earns its place when a page cannot
+express the thing on its own: state the visitor changes (the checker, the
+slider), a position outside the content (the sticky bar), or output that
+depends on where in the site you are (breadcrumbs). The site's other fifteen
+or so sections are **theme patterns** — arrangements of core blocks the client
+can edit in place. Making those into blocks would have put ordinary copy
+behind a developer.
 
 They are **dynamic blocks with no build step**: `block.json` plus `render.php`,
 a plain-JavaScript editor script and a hand-written `index.asset.php` listing
 its dependencies. There is nothing to compile before the plugin works, which
-keeps the repository honest — what is in Git is what runs.
+keeps the repository honest — what is in Git is what runs. That is also why
+there is no `@wordpress/scripts` dependency and no `build/` directory.
 
-`node scripts/test-blocks.mjs` drives all three the way a visitor would,
+`node scripts/test-blocks.mjs` drives all four the way a visitor would,
 including with the keyboard.
 
 ## Templates
