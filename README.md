@@ -373,6 +373,37 @@ the home page wondering whether it had worked.
 
 `node scripts/test-forms.mjs` catches it, which is how it was found.
 
+## The home page's quote band
+
+The section at `#quote` leads to the quote form; it does not contain one.
+
+It used to embed `[brightwell_form key="quote-full"]` — all twenty-nine
+fields, about 2,800px tall — in a card beside a column of explanation roughly
+400px tall. A quarter of the home page was one enormous form with two
+thousand pixels of empty gutter beside it, and anyone who scrolled got a
+second copy of the whole contact page. Removing it took the home page from
+11,965px to 9,464px and lifted its Lighthouse Performance from 91 to a
+consistent 93, because the form's CSS and JavaScript stopped loading there
+at all.
+
+The short form in the hero is the home page's capture. The short form cannot
+be reused in the band either: it is already on the page, and two instances of
+one form mean duplicate input ids, which is an accessibility failure before
+it is anything else.
+
+**On `/contact/` the long form is correct** — that is the page for it, and it
+has the width to lay fields out in pairs. What was wrong there was the column
+beside it: about 770px of cards against 2,800px of form, so two thirds of the
+way down there was nothing in the right-hand column but empty page. The
+column is now `position: sticky`, so "what happens next" stays in view for
+the whole scroll.
+
+Sticky goes on the **column**, not on a card. The first attempt stuck the
+first card alone and the second card scrolled up over the top of it, white
+background and all. A column is also a flex child and stretches to the row's
+height by default, which leaves sticky nothing to travel through, so it needs
+`align-self: flex-start`.
+
 ## Prices
 
 Every price on the site comes from **`theme/brightwell/inc/prices.php`** —

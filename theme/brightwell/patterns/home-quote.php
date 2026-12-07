@@ -3,7 +3,7 @@
  * Title: Home — quote section
  * Slug: brightwell/home-quote
  * Categories: brightwell-form
- * Description: The full quote form section. Phase 5 drops Fluent Forms form 2 into the marked container; until then the section explains the process and sends people to the contact page.
+ * Description: Explains what happens after an enquiry and sends people to the quote form on the contact page.
  * Inserter: true
  *
  * @package Brightwell
@@ -61,14 +61,30 @@ $bw_next = array(
 			<!-- wp:html -->
 			<?php
 			/*
-			 * The full quote form, referenced by key rather than id so that
-			 * rebuilding the forms cannot leave a blank space on the home page.
+			 * A card that leads to the quote form, not the quote form itself.
+			 *
+			 * This section used to embed [brightwell_form key="quote-full"]:
+			 * all twenty-nine fields of it, 2,856px tall, beside a column of
+			 * explanation about 400px tall. It made a quarter of the home page
+			 * one enormous form with two thousand pixels of empty gutter
+			 * running down the side of it, and it put a second copy of the
+			 * whole contact page on the home page for anyone who scrolled.
+			 *
+			 * The short form in the hero is the home page's capture. Somebody
+			 * who has read this far wants the detail, and the detail lives on
+			 * /contact/ where it has the width to be laid out properly. The
+			 * short form cannot be reused here either: it is already on this
+			 * page, and two instances of one form mean duplicate input ids,
+			 * which is an accessibility failure before it is anything else.
 			 */
 			?>
-			<div class="bw-quote-card bw-quote-card--wide">
-				<h3 class="bw-quote-card__title">The quote form</h3>
-				<p class="bw-quote-card__note">It takes a couple of minutes, and nothing is agreed until you say so.</p>
-				<?php echo do_shortcode( '[brightwell_form key="quote-full"]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<div class="bw-quote-card bw-quote-card--cta">
+				<h3 class="bw-quote-card__title">Get your fixed price</h3>
+				<p class="bw-quote-card__note">Six questions about your home, and a written price by email within 1 working day. Nothing to pay now, and no card details are taken.</p>
+				<p class="bw-quote-card__action">
+					<a class="wp-element-button" href="/contact/">Get a free quote</a>
+				</p>
+				<p class="bw-quote-card__small">Already know what you need? <a href="/prices/">See our prices</a>.</p>
 			</div>
 			<!-- /wp:html -->
 		</div>

@@ -1082,6 +1082,39 @@ a.bw-quote-card__submit {
 
 .bw-quote-card--wide { padding: var(--wp--preset--spacing--lg); }
 
+/*
+ * The home page's quote card leads to the form rather than containing it, so
+ * it is short and wants centring against the tall column of explanation
+ * beside it, not stretching to match it.
+ */
+.bw-quote-card--cta {
+	padding: var(--wp--preset--spacing--xl);
+	align-self: center;
+	text-align: center;
+}
+
+.bw-quote-card--cta .bw-quote-card__note {
+	margin-bottom: var(--wp--preset--spacing--lg);
+}
+
+.bw-quote-card__action {
+	margin: 0 0 var(--wp--preset--spacing--md);
+}
+
+.bw-quote-card__action .wp-element-button {
+	display: inline-block;
+	width: 100%;
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--surface);
+	text-decoration: none;
+}
+
+.bw-quote-card__small {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--body-small);
+	color: var(--wp--preset--color--muted);
+}
+
 /* --- newsletter --------------------------------------------------------- */
 
 .bw-newsletter {
@@ -1341,6 +1374,34 @@ a.bw-quote-card__submit {
 }
 
 /* The price card that sits beside a service's "what is included" list. */
+/*
+ * The contact page's form runs to about 2,800px, and the card beside it to
+ * about 770px — so two thirds of the way down there was nothing in the right
+ * column but empty page. Sticking it keeps "what happens next" in view for
+ * the whole scroll, which is when somebody filling in twenty-nine fields
+ * most wants the reassurance that nothing is being charged.
+ *
+ * top is the sticky offset; the admin bar is ignored deliberately, since the
+ * logged-in view is not the one being designed for.
+ */
+@media (min-width: 782px) {
+	.bw-sidecol {
+		position: sticky;
+		top: var(--wp--preset--spacing--lg);
+		/*
+		 * A column is a flex child and stretches to the row's height by
+		 * default, which leaves sticky nothing to travel through. flex-start
+		 * shrinks it to its content so it can actually stick.
+		 *
+		 * Sticky goes on the column rather than on a card inside it: the
+		 * first attempt stuck the "what happens next" card alone, and the
+		 * "rather talk?" card below it then scrolled up and over the top of
+		 * it, white background and all.
+		 */
+		align-self: flex-start;
+	}
+}
+
 .bw-sidecard {
 	background: var(--wp--preset--color--surface);
 	border: 1px solid var(--wp--preset--color--border);
