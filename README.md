@@ -506,6 +506,25 @@ pattern's PHP file when it *registers* patterns — on every request, whether
 the pattern is used or not — so the file ran everywhere and the trail went
 missing from the pages that actually asked for it.
 
+**Both halves live in the plugin** — the block in
+`plugin/brightwell-blocks/blocks/breadcrumbs/`, the trail in
+`plugin/brightwell-blocks/inc/breadcrumbs.php`. The trail was in the theme at
+first, which left the block depending on whichever theme happened to be
+active: switch the theme and the block quietly rendered nothing. Now the only
+thing a theme decides about breadcrumbs is how they look.
+
+The dependency therefore runs **theme → plugin**, which is the right way
+round. `inc/schema.php` guards with `function_exists` and emits no
+`BreadcrumbList` when the plugin is inactive, so the markup and the page go on
+agreeing even then — verified by deactivating the plugin: no trail, no
+`BreadcrumbList`, no fatal.
+
+The block ships its own stylesheet with literal fallbacks behind every custom
+property, so it stays readable under a theme that does not define the
+Brightwell presets. The theme keeps exactly one rule — the light-on-dark
+colour for the trail inside the dark service hero, which is the only part that
+is genuinely about this theme.
+
 ## Performance
 
 `node scripts/perf.mjs [path ...] [--viewport mobile]` measures LCP, CLS, long

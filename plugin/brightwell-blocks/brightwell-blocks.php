@@ -24,6 +24,14 @@ define( 'BRIGHTWELL_BLOCKS_VERSION', '0.1.0' );
 define( 'BRIGHTWELL_BLOCKS_FILE', __FILE__ );
 define( 'BRIGHTWELL_BLOCKS_DIR', __DIR__ );
 
+/*
+ * The breadcrumb trail. Loaded here rather than from the block's render.php so
+ * that the theme's structured data can read it too — render.php only runs
+ * where the block is placed, and the BreadcrumbList is built in wp_head,
+ * before any block has rendered.
+ */
+require_once __DIR__ . '/inc/breadcrumbs.php';
+
 /**
  * Register every block.
  *

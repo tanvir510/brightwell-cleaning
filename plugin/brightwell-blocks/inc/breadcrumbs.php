@@ -2,17 +2,29 @@
 /**
  * The breadcrumb trail, once.
  *
- * The trail is read twice: by the pattern that draws it above the page title,
- * and by the BreadcrumbList in the structured data. Those two must agree —
- * Google treats a BreadcrumbList that does not match the visible trail as
- * misleading markup — so both read this one function.
+ * The trail is read twice: by the brightwell/breadcrumbs block that draws it
+ * above the page title, and by the BreadcrumbList in the theme's structured
+ * data. Those two must agree — Google treats a BreadcrumbList that does not
+ * match the visible trail as misleading markup — so both read this one
+ * function, and scripts/check-schema.mjs compares them on every page.
  *
- * Before this, each template carried the trail as hand-written HTML. Every
- * post said "Cleaning tips" whatever category it was in, which was true of the
- * one post the site had when the markup was written and wrong for seven of the
- * ten it has now. That is the failure mode this file exists to prevent.
+ * It lives in the plugin rather than the theme because the block that renders
+ * it does. A theme can be switched off; a page that then shows "this block is
+ * unsupported" where its breadcrumbs used to be is a broken page. Keeping the
+ * block and the function it needs in the same place means the only thing a
+ * theme change can alter is how the trail looks.
  *
- * @package Brightwell
+ * The dependency therefore runs theme -> plugin, which is the right way round:
+ * the theme's schema.php guards with function_exists and emits no
+ * BreadcrumbList when the plugin is inactive, so the markup and the page go on
+ * agreeing even then.
+ *
+ * Before any of this, each template carried the trail as hand-written HTML.
+ * Every post said "Cleaning tips" whatever category it was in — true of the one
+ * post the site had when the markup was written, wrong for seven of the ten it
+ * has now. That is the failure mode this file exists to prevent.
+ *
+ * @package BrightwellBlocks
  */
 
 declare( strict_types = 1 );

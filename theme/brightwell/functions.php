@@ -21,7 +21,6 @@ require_once __DIR__ . '/inc/icons.php';
 require_once __DIR__ . '/inc/business.php';
 require_once __DIR__ . '/inc/prices.php';
 require_once __DIR__ . '/inc/images.php';
-require_once __DIR__ . '/inc/breadcrumbs.php';
 require_once __DIR__ . '/inc/schema.php';
 require_once __DIR__ . '/inc/performance.php';
 

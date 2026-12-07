@@ -7,16 +7,14 @@
  * which happens on every request whether the pattern is used or not. A block
  * renders only where it is placed.
  *
- * The trail itself lives in the theme, because the structured data needs the
- * same function and that is the theme's job. If the theme is ever swapped the
- * block renders nothing rather than fataling.
+ * The trail is built in this plugin's inc/breadcrumbs.php, loaded from the
+ * plugin bootstrap. It used to live in the theme, which meant this block
+ * depended on whichever theme happened to be active — switch the theme and
+ * the block quietly rendered nothing. Both halves are in the plugin now, so
+ * the only thing a theme decides about breadcrumbs is how they look.
  *
  * @package BrightwellBlocks
  */
-
-if ( ! function_exists( 'brightwell_breadcrumbs_html' ) ) {
-	return;
-}
 
 $bw_trail = brightwell_breadcrumbs_html();
 
@@ -24,4 +22,6 @@ if ( '' === $bw_trail ) {
 	return;
 }
 
-echo $bw_trail; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the theme.
+// Escaped in brightwell_breadcrumbs_html(): the names go through esc_html and
+// the URLs through esc_url.
+echo $bw_trail; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

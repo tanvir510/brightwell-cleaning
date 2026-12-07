@@ -28,21 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Whether the schema is rendering content off-screen right now.
- *
- * @param bool|null $set Pass a boolean to change it.
- */
-function brightwell_schema_extracting( ?bool $set = null ): bool {
-	static $busy = false;
-
-	if ( null !== $set ) {
-		$busy = $set;
-	}
-
-	return $busy;
-}
-
-/**
  * The id of the business node, used as a reference from everything else.
  */
 function brightwell_business_id(): string {
@@ -168,6 +153,17 @@ function brightwell_schema_website(): array {
  * @return array<string, mixed>|null Null when there is no trail to show.
  */
 function brightwell_schema_breadcrumbs(): ?array {
+	/*
+	 * The trail belongs to the brightwell-blocks plugin, because the block
+	 * that draws it does. With the plugin inactive nothing draws a trail, so
+	 * nothing should claim one either: a BreadcrumbList describing a trail
+	 * the reader cannot see is exactly the mismatch Google treats as
+	 * misleading, and scripts/check-schema.mjs fails on it.
+	 */
+	if ( ! function_exists( 'brightwell_breadcrumb_trail' ) ) {
+		return null;
+	}
+
 	$trail = brightwell_breadcrumb_trail();
 
 	if ( count( $trail ) < 2 ) {
@@ -319,14 +315,9 @@ function brightwell_schema_graph(): array {
 	if ( is_singular() ) {
 		$post_id = get_queried_object_id();
 
-		/*
-		 * This renders the page content a second time, in wp_head, purely to
-		 * read the questions out of it. The flag lets any block that would
-		 * rather not run twice sit this one out.
-		 */
-		brightwell_schema_extracting( true );
+		// Renders the page content a second time, in wp_head, purely to read
+		// the questions out of it.
 		$content = apply_filters( 'the_content', (string) get_post_field( 'post_content', $post_id ) );
-		brightwell_schema_extracting( false );
 
 		/*
 		 * Only the FAQ page is marked up as an FAQPage. The home page and the

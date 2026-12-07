@@ -1,0 +1,32 @@
+/*
+ * The breadcrumb trail.
+ *
+ * Every value falls back to a literal, so the block still looks deliberate
+ * under a theme that does not define the Brightwell presets. That is the
+ * point of the block carrying its own stylesheet: a theme switch should
+ * change how the trail looks, never whether it is readable.
+ *
+ * The fallback colour is #4A5852 — the theme's `muted`. It gives 6.95:1 on
+ * the #F6F7F4 page header, comfortably past the 4.5:1 that WCAG 2.2 AA asks
+ * for. An earlier version defaulted to the light `dark-muted` and measured
+ * 1.39:1; it went unnoticed because every template happened to override the
+ * colour inline. Do not make this lighter without measuring it.
+ */
+.bw-crumbs {
+	color: var(--wp--preset--color--muted, #4a5852);
+	font-size: var(--wp--preset--font-size--body-small, 0.875rem);
+	margin-bottom: var(--wp--preset--spacing--sm, 0.75rem);
+}
+
+.bw-crumbs a {
+	color: inherit;
+}
+
+/*
+ * No opacity on the separator. It is decorative and aria-hidden, but dimming
+ * it to 0.6 took it to roughly 3.3:1, and a separator that fades out is not
+ * worth a contrast failure.
+ */
+.bw-crumbs span[aria-hidden="true"] {
+	padding: 0 0.4em;
+}

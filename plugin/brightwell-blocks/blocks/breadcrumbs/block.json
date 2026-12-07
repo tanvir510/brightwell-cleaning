@@ -7,10 +7,20 @@
 	"category": "brightwell",
 	"icon": "menu-alt",
 	"description": "The trail from the home page to this one, built from the page hierarchy or the post's category. The same trail is published as BreadcrumbList structured data.",
-	"keywords": [ "breadcrumb", "trail", "navigation" ],
+	"keywords": [
+		"breadcrumb",
+		"trail",
+		"navigation"
+	],
 	"textdomain": "brightwell-blocks",
-	"supports": { "html": false, "align": false, "inserter": true, "multiple": false },
+	"supports": {
+		"html": false,
+		"align": false,
+		"inserter": true,
+		"multiple": false
+	},
 	"attributes": {},
 	"editorScript": "file:./index.js",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"style": "file:./style.css"
 }
