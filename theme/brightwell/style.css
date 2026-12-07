@@ -1739,3 +1739,64 @@ a.bw-quote-card__submit {
 		width: 100%;
 	}
 }
+
+/* -------------------------------------------------------------------------
+ * 9. Legal pages
+ * ---------------------------------------------------------------------- */
+
+/* The draft notice on the four legal pages. Deliberately loud: these are
+ * drafts written by a developer, not by a solicitor, and the one way this
+ * could go badly is for them to go live looking finished. Removing it is a
+ * line in TODO-before-launch.md. */
+.bw-draft-notice {
+	background: var(--wp--preset--color--warning-bg);
+	border: 2px solid var(--wp--preset--color--warning-text);
+	border-radius: var(--wp--custom--radius--md);
+	color: var(--wp--preset--color--warning-text);
+	margin-bottom: var(--wp--preset--spacing--xl);
+	padding: var(--wp--preset--spacing--md);
+}
+
+.bw-draft-notice p {
+	font-size: var(--wp--preset--font-size--body-small);
+	margin: 0;
+}
+
+.bw-draft-notice p + p {
+	margin-top: var(--wp--preset--spacing--xs);
+}
+
+.bw-draft-notice strong {
+	display: block;
+	font-size: var(--wp--preset--font-size--body);
+}
+
+/* Legal prose: a narrower measure and more air between clauses than the
+   marketing pages, because this is read in long stretches or not at all. */
+.bw-legal h2 {
+	margin-top: var(--wp--preset--spacing--xl);
+}
+
+.bw-legal h3 {
+	margin-top: var(--wp--preset--spacing--lg);
+}
+
+/* No max-width here. WordPress's constrained layout gives every child
+   `margin-inline: auto`, so a max-width centres the paragraph inside the
+   container instead of narrowing it, and the text ends up indented from its
+   own headings. The measure comes from the 760px container instead. */
+
+.bw-legal__updated {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--body-small);
+}
+
+/* A value the client must replace before launch. It is styled so that
+   leaving one in is obvious on the page, not only in a file. */
+.bw-todo {
+	background: var(--wp--preset--color--warning-bg);
+	border-bottom: 2px dotted var(--wp--preset--color--warning-text);
+	color: var(--wp--preset--color--warning-text);
+	font-weight: 600;
+	padding: 0 0.25em;
+}

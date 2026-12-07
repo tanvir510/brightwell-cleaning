@@ -52,6 +52,9 @@ log "Building the service and area pages"
 log "Building the blog posts"
 "$SCRIPT_DIR/34-posts.sh"
 
+log "Building the remaining content pages"
+"$SCRIPT_DIR/38-content-pages.sh"
+
 log "Building the pages that carry a form"
 "$SCRIPT_DIR/36-form-pages.sh"
 

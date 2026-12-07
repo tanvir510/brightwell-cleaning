@@ -66,7 +66,7 @@ npm run clean        # reset the database
 
 ### Checking the work
 
-Five tools, all of which exit non-zero on failure so they can gate a commit:
+Six tools, all of which exit non-zero on failure so they can gate a commit:
 
 ```bash
 node scripts/shot.mjs /services/ironing --out ironing --viewport desktop --full
@@ -74,6 +74,7 @@ node scripts/audit.mjs /services/ironing --viewport mobile
 node scripts/check-blocks.mjs
 node scripts/test-blocks.mjs
 node scripts/test-forms.mjs
+node scripts/check-links.mjs
 ```
 
 **`shot.mjs`** takes screenshots. Viewports are `desktop` (1440px), `tablet`
@@ -98,6 +99,13 @@ keyboard included.
 
 **`test-forms.mjs`** submits all four enquiry forms and reads the emails they
 actually sent out of Mailpit. See *Forms and email* below.
+
+**`check-links.mjs`** crawls the site and follows every internal link. `audit.mjs`
+checks the requests one page makes; this checks where its links go, which is the
+only way to catch a hand-written `href` in a template part pointing at a page
+that was never created. The footer linked `/careers/` for three phases and
+nothing noticed, because a footer renders perfectly whether or not the page
+behind it exists. It checks `#anchor` targets too.
 
 ### Rebuilding from scratch
 
@@ -239,6 +247,64 @@ That makes the repository the source of truth until the client starts editing
 in the admin — **after which re-running the script would overwrite their work**,
 so stop running it once the site is handed over.
 
+## Prices
+
+Every price on the site comes from **`theme/brightwell/inc/prices.php`** —
+`brightwell_rate_cards()` for the three hourly rates and
+`brightwell_price_rows()` for everything priced per job. The home page's price
+section and the `/prices/` page both read it.
+
+They used to carry a copy each, and they had already drifted: a three-seat sofa
+was £70 on one page and £65 on another. One array means they cannot disagree
+again, and the client changes a price in one place.
+
+A row's third value is a **service page title, spelled exactly** — it becomes
+`/contact/?service=…` and the quote form preselects on that label. Change a
+service page's title and this file has to change with it.
+
+## Pages
+
+| Page | Built by | Body |
+|---|---|---|
+| Home | `30-pages.sh` | Pattern references only |
+| 8 service pages, 8 area pages | `32-services-areas.sh` | `scripts/content/services`, `…/areas` |
+| Blog posts | `34-posts.sh` | `scripts/content/posts` |
+| About, Prices, Reviews, FAQ, 4 legal | `38-content-pages.sh` | `scripts/content/pages` |
+| Contact, Thank you, Cleaning jobs | `36-form-pages.sh` | `scripts/content/pages` |
+
+All of them use the `page-no-title` template, because each page's body opens
+with its own heading section and the default template would add a second `<h1>`
+above it.
+
+### The legal pages
+
+`/privacy-policy/`, `/cookie-policy/`, `/terms/` and `/complaints/` are
+**drafts written by a developer, not by a solicitor**. They describe what the
+site and the business actually do, which makes them a sound starting point and
+better than a generic template, but they have not been checked by anyone
+qualified.
+
+Each one carries a loud `.bw-draft-notice` box saying so, and every value that
+must be supplied — company number, registered office, ICO registration, the
+hosting and email providers, retention periods, the insurance excess — is
+wrapped in `<span class="bw-todo">`, which renders highlighted. **Leaving one
+in is meant to be impossible to miss on the page, not just in a file.**
+Removing the notices is a line in `TODO-before-launch.md`.
+
+The cookie policy in particular describes the site *as built*. Adding
+analytics, a chat widget, an embedded map or a social pixel changes what is
+true and, under PECR, usually means a consent banner is required.
+
+### Reviews
+
+The three reviews on the site are the **samples that came with the design**,
+and they are labelled as samples on the page. No review has been invented.
+Under the Digital Markets, Competition and Consumers Act 2024 publishing a fake
+review is illegal in the UK, so these must be replaced with real ones or
+removed before launch. `/reviews/` sets out the review policy — we do not
+write, pay for, edit or remove reviews — which is content that stands on its
+own and does not depend on the samples.
+
 ## The blog
 
 `single.html` renders a post; `home.html` is the listing at `/blog/`;
@@ -321,6 +387,7 @@ admin notice on the Fluent Forms screens says so.
 
 ```bash
 node scripts/test-forms.mjs
+node scripts/check-links.mjs
 ```
 
 34 checks: it fills each form in a real browser, submits it, then reads the

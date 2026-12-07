@@ -9,56 +9,28 @@
  * @package Brightwell
  */
 
-$bw_cards = array(
-	array(
-		'name'    => 'Weekly',
-		'price'   => '£24',
-		'unit'    => '/hr',
-		'popular' => false,
-		'blurb'   => 'The usual choice for family homes. The house never gets far enough behind to need a deep clean.',
-		'points'  => array( 'Minimum visit 2 hours', 'The same cleaner each week', 'Your own checklist', 'Cancel any time' ),
-		'service' => 'Regular cleaning',
-		'cta'     => 'Ask for a weekly quote',
-	),
-	array(
-		'name'    => 'Fortnightly',
-		'price'   => '£26',
-		'unit'    => '/hr',
-		'popular' => true,
-		'blurb'   => 'Enough to stay on top of a flat or a couple\'s home without paying for a visit you do not need.',
-		'points'  => array( 'Minimum visit 2 hours', 'The same cleaner each visit', 'Your own checklist', 'Cancel any time' ),
-		'service' => 'Regular cleaning',
-		'cta'     => 'Ask for a fortnightly quote',
-	),
-	array(
-		'name'    => 'One-off',
-		'price'   => '£30',
-		'unit'    => '/hr',
-		'popular' => false,
-		'blurb'   => 'A single visit, for before a party, after guests, or to see how you get on with us.',
-		'points'  => array( 'Minimum visit 3 hours', 'No commitment at all', 'Deep-clean tasks available', 'Same price any weekday' ),
-		'service' => 'Deep and one-off cleaning',
-		'cta'     => 'Ask for a one-off quote',
-	),
-);
-
-$bw_table = array(
-	array( 'End of tenancy', 'Studio £160 · 1 bed £200 · 2 bed £260 · 3 bed £330 · 4 bed £410', 'End of tenancy cleaning' ),
-	array( 'Carpets',        'Bedroom £35 · Living room £45 · Stairs £45 · Rug from £30 (minimum £70)', 'Carpet and upholstery cleaning' ),
-	array( 'Upholstery',     '2-seater £55 · 3-seater £70 · Corner £95 · Armchair £35 · Dining chair £12 (minimum £60)', 'Carpet and upholstery cleaning' ),
-	array( 'Ironing',        '£22 an hour, on its own or added to a regular visit', 'Ironing' ),
-	array( 'Gardening',      '£28 an hour', 'Gardening' ),
-	array( 'Eco cleaning kit', 'Add £5 a visit for plant-based products and reusable cloths', 'Regular cleaning' ),
-);
+$bw_cards = brightwell_rate_cards();
+$bw_table = brightwell_price_rows();
 ?>
 <!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxxl","bottom":"var:preset|spacing|xxxl"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--xxxl);padding-bottom:var(--wp--preset--spacing--xxxl)">
 
 	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"constrained","contentSize":"680px"}} -->
 	<div class="wp-block-group">
-		<!-- wp:paragraph {"className":"bw-eyebrow"} -->
-		<p class="bw-eyebrow">Prices</p>
-		<!-- /wp:paragraph -->
+		<?php
+		/*
+		 * The /prices/ page reuses this whole section and already says
+		 * "PRICES" in its own page header, so the eyebrow would appear
+		 * twice on the one page. The heading below still earns its place.
+		 */
+		if ( ! is_page( 'prices' ) ) :
+			?>
+			<!-- wp:paragraph {"className":"bw-eyebrow"} -->
+			<p class="bw-eyebrow">Prices</p>
+			<!-- /wp:paragraph -->
+			<?php
+		endif;
+		?>
 
 		<!-- wp:heading {"level":2,"fontSize":"heading-lg"} -->
 		<h2 class="wp-block-heading has-heading-lg-font-size">Guide prices, VAT included</h2>
@@ -107,7 +79,7 @@ $bw_table = array(
 						<th scope="row"><?php echo esc_html( $bw_row[0] ); ?></th>
 						<td><?php echo esc_html( $bw_row[1] ); ?></td>
 						<td class="bw-pricetable__action">
-							<a href="/contact/?service=<?php echo rawurlencode( $bw_row[2] ); ?>">Ask for a <?php echo esc_html( strtolower( $bw_row[0] ) ); ?> quote</a>
+							<a href="/contact/?service=<?php echo rawurlencode( $bw_row[2] ); ?>"><?php echo esc_html( brightwell_quote_link_text( $bw_row[0] ) ); ?></a>
 						</td>
 					</tr>
 				<?php endforeach; ?>

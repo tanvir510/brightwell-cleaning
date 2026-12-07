@@ -42,6 +42,35 @@ lands.
       the vans and actual work — especially the team photo on /about/ and the
       before/after images.
 
+## Legal pages
+
+- [ ] **Have a solicitor review all four.** `/privacy-policy/`, `/terms/`,
+      `/cookie-policy/` and `/complaints/` are developer drafts. They describe
+      what the site really does, but consumer contract law and UK GDPR are not
+      things to take a developer's word for.
+- [ ] **Fill in every highlighted value.** Search the pages for `bw-todo`:
+      company number, registered office, ICO registration number, the hosting
+      and email providers and their countries, retention periods, notice
+      periods, the no-access charge, the insurance excess and liability cap,
+      and the "last updated" dates.
+- [ ] **Delete the four draft notices** (`bw-draft-notice`) once the pages have
+      been reviewed. They are deliberately loud so they cannot go live unnoticed.
+- [ ] **Re-check the cookie policy against the finished site.** It describes the
+      site as built — no analytics, no pixels, self-hosted fonts. Adding any of
+      those makes the page untrue and, under PECR, usually requires a consent
+      banner.
+- [ ] **Confirm the complaints time limits** (48 hours to report, 5 working days
+      to resolve) are the client's actual policy and not just sensible defaults.
+
+## Reviews
+
+- [ ] **Replace or remove the three sample reviews.** They came with the design
+      and are labelled as samples on the page. Publishing a fake review is
+      illegal under the DMCC Act 2024. No review has been invented — these three
+      are the only ones on the site, and `/reviews/` works without them.
+- [ ] **Check the "4.9 from 312 reviews" figure**, which appears in the hero and
+      beside every review. It is a sample number and must match reality or go.
+
 ## Enquiries
 
 - [ ] **Clear the test entries.** Submitting the forms during Phase 5 left
