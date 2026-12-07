@@ -9,22 +9,11 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 require_env_running
 
 CONTENT_DIR="$PROJECT_ROOT/scripts/content/posts"
-IMG_DIR="/var/www/html/wp-content/themes/brightwell/assets/img"
 
 bw_term() {
 	local name="$1" slug="$2"
 	wp term get category "$slug" --by=slug --field=term_id 2>/dev/null | tr -d '\r' && return
 	wp term create category "$name" --slug="$slug" --porcelain 2>/dev/null | tr -d '\r'
-}
-
-bw_media() {
-	local file="$1" title="$2" alt="$3" existing id
-	existing="$(wp post list --post_type=attachment --post_status=any \
-		--name="$(basename "${file%.*}")" --format=ids 2>/dev/null | tr -d '\r' | awk '{print $1}')"
-	if [ -n "$existing" ]; then printf '%s' "$existing"; return; fi
-	id="$(wp media import "$file" --title="$title" --user=admin --porcelain 2>/dev/null | tr -d '\r')"
-	[ -n "$id" ] && wp post meta update "$id" _wp_attachment_image_alt "$alt" >/dev/null
-	printf '%s' "$id"
 }
 
 log "Categories"
@@ -59,8 +48,9 @@ while IFS='|' read -r slug title img excerpt <&3; do
 		--post_content="$(cat "$body")" \
 		--porcelain | tr -d '\r')"
 
-	att="$(bw_media "$IMG_DIR/placeholder-$img.svg" "$title" "$title — placeholder image, to be replaced before launch")"
-	[ -n "$att" ] && wp post meta update "$id" _thumbnail_id "$att" >/dev/null
+	# The featured image is set by 50-media.sh, which owns the media
+	# library. Doing it here as well meant two scripts importing images
+	# and the last one to run deciding what the page showed.
 	ok "/$slug/  $title (#$id)"
 done 3<<< "$POSTS"
 

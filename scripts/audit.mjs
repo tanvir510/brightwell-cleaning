@@ -103,6 +103,38 @@ const report = await page.evaluate(() => {
 		.filter((i) => i.getAttribute('alt') === null)
 		.map((i) => i.currentSrc || i.src);
 
+	/*
+	 * Images that are much bigger than the space they are drawn in, and
+	 * images with no intrinsic size.
+	 *
+	 * A wrong `sizes` attribute is invisible: the picture looks perfect and
+	 * the phone quietly downloads the desktop rendition. Missing width and
+	 * height are just as quiet — the page looks right once it has loaded,
+	 * having shifted under the reader's thumb on the way.
+	 */
+	const dpr = window.devicePixelRatio || 1;
+	const oversized = [];
+	const unsized = [];
+
+	for (const i of document.querySelectorAll('img')) {
+		const box = i.getBoundingClientRect();
+		const drawn = Math.round(box.width * dpr);
+		const name = (i.currentSrc || i.src || '').split('/').pop();
+
+		if (!i.getAttribute('width') || !i.getAttribute('height')) {
+			unsized.push(name);
+		}
+
+		// Nothing useful to say about an image that is hidden or not laid out.
+		if (!i.complete || drawn < 8 || !i.naturalWidth) continue;
+
+		// 1.6x leaves room for the gap between the widths that exist: a 500px
+		// slot has to take the 800 rendition, and that is correct.
+		if (i.naturalWidth > drawn * 1.6) {
+			oversized.push(`${name} is ${i.naturalWidth}px for a ${drawn}px slot`);
+		}
+	}
+
 	const vagueLink = /^(click here|here|read more|more|link|this)$/i;
 	const links = [...document.querySelectorAll('a[href]')]
 		.map((a) => ({
@@ -161,7 +193,7 @@ const report = await page.evaluate(() => {
 
 	const fonts = [...new Set([...document.fonts].map((f) => `${f.family} ${f.weight} ${f.status}`))];
 
-	return { external, headings, headingProblems, images, links, controls, fonts, overflow, docOverflow, viewportWidth: vw, title: document.title };
+	return { external, headings, headingProblems, images, oversized, unsized, links, controls, fonts, overflow, docOverflow, viewportWidth: vw, title: document.title };
 });
 
 let typeRows = null;
@@ -206,6 +238,20 @@ if (report.images.length) {
 	fail.push('images missing alt');
 	report.images.forEach((s) => line(`  FAIL ${s}`));
 } else line('  ok  every image has alt');
+line();
+
+line('— image sizing —');
+if (report.unsized.length) {
+	fail.push('images with no width/height');
+	report.unsized.forEach((s) => line(`  FAIL no width/height: ${s}`));
+}
+if (report.oversized.length) {
+	fail.push('oversized images');
+	report.oversized.forEach((s) => line(`  FAIL ${s}`));
+}
+if (!report.unsized.length && !report.oversized.length) {
+	line('  ok  every image is sized and none is oversized for its slot');
+}
 line();
 
 line('— unclear or empty links —');

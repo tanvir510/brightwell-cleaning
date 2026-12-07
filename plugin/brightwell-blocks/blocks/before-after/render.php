@@ -21,6 +21,15 @@ if ( '' === $bw_before_url || '' === $bw_after_url ) {
 	return;
 }
 
+/*
+ * Both images are the same size by definition — they are the same view of the
+ * same room — so one pair of dimensions covers the block. Without them the
+ * frame has no height until the images load and everything below it jumps,
+ * which is exactly the layout shift Core Web Vitals measures.
+ */
+$bw_w = max( 1, (int) ( $attributes['imageWidth'] ?? 1200 ) );
+$bw_h = max( 1, (int) ( $attributes['imageHeight'] ?? 800 ) );
+
 $bw_start = max( 0, min( 100, (int) ( $attributes['startAt'] ?? 50 ) ) );
 $bw_id    = wp_unique_id( 'bw-ba-' );
 
@@ -36,12 +45,14 @@ $bw_wrapper = get_block_wrapper_attributes(
 		<img class="bw-ba__img bw-ba__img--after"
 			src="<?php echo esc_url( $bw_after_url ); ?>"
 			alt="<?php echo esc_attr( (string) ( $attributes['afterAlt'] ?? '' ) ); ?>"
+			width="<?php echo esc_attr( (string) $bw_w ); ?>" height="<?php echo esc_attr( (string) $bw_h ); ?>"
 			loading="lazy" decoding="async">
 
 		<div class="bw-ba__clip">
 			<img class="bw-ba__img bw-ba__img--before"
 				src="<?php echo esc_url( $bw_before_url ); ?>"
 				alt="<?php echo esc_attr( (string) ( $attributes['beforeAlt'] ?? '' ) ); ?>"
+				width="<?php echo esc_attr( (string) $bw_w ); ?>" height="<?php echo esc_attr( (string) $bw_h ); ?>"
 				loading="lazy" decoding="async">
 		</div>
 

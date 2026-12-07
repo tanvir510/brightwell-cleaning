@@ -61,8 +61,10 @@ log "Building the pages that carry a form"
 log "Building the enquiry forms"
 "$SCRIPT_DIR/40-forms.sh"
 
+log "Building the images and the media library"
+"$SCRIPT_DIR/50-media.sh"
+
 # Later phases append their scripts here:
-#   50-media.sh     image import and alt text    (Phase 7)
 #   70-seo.sh       Rank Math and schema         (Phase 9)
 
 WP_PORT="$(node -e "process.stdout.write(String(require('$PROJECT_ROOT/.wp-env.json').port ?? 8888))")"

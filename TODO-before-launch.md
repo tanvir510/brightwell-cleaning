@@ -42,6 +42,23 @@ lands.
       the vans and actual work — especially the team photo on /about/ and the
       before/after images.
 
+## Images
+
+- [ ] **Every image on the site is a captioned placeholder.** Replacing them is
+      one step: drop licensed photographs into `assets/source-images/`, named
+      after the slot they fill, and run `./scripts/50-media.sh`. The slot names
+      and shapes are listed in `assets/source-images/README.md`.
+- [ ] **Keep the licence for each photograph**, and record what was used where.
+      Check that it covers commercial use on a website.
+- [ ] **Get written permission** from anyone recognisable in a photograph, and
+      from the homeowner for any interior. Someone's kitchen is personal data
+      about them.
+- [ ] **Write the alt text** for each new photograph in the `ALT` table at the
+      top of `scripts/make-images.mjs`. The build fails if a slot has none.
+- [ ] **The before/after slider needs the same view of the same room**, taken
+      from the same spot. Two different kitchens would be misleading, and
+      under the DMCC Act a misleading before/after is a problem in itself.
+
 ## Legal pages
 
 - [ ] **Have a solicitor review all four.** `/privacy-policy/`, `/terms/`,

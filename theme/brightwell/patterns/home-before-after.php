@@ -9,8 +9,13 @@
  * @package Brightwell
  */
 
-$bw_before = get_theme_file_uri( '/assets/img/placeholder-before.svg' );
-$bw_after  = get_theme_file_uri( '/assets/img/placeholder-after.svg' );
+// The slider shows both images at the same size, so one rendition each
+// is enough; 1200 covers every layout it appears in.
+$bw_before = brightwell_image_url( 'before', 1200 );
+$bw_after  = brightwell_image_url( 'after', 1200 );
+$bw_ba     = brightwell_image_data( 'before' );
+$bw_ba_w   = (int) ( $bw_ba['width'] ?? 1200 );
+$bw_ba_h   = (int) ( $bw_ba['height'] ?? 800 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxxl","bottom":"var:preset|spacing|xxxl"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--xxxl);padding-bottom:var(--wp--preset--spacing--xxxl)">
@@ -48,7 +53,7 @@ $bw_after  = get_theme_file_uri( '/assets/img/placeholder-after.svg' );
 
 		<!-- wp:column {"verticalAlignment":"center"} -->
 		<div class="wp-block-column is-vertically-aligned-center">
-			<!-- wp:brightwell/before-after {"beforeUrl":"<?php echo esc_url( $bw_before ); ?>","beforeAlt":"A kitchen before cleaning: a greasy hob, crumbs on the worktop and marked cupboard doors","afterUrl":"<?php echo esc_url( $bw_after ); ?>","afterAlt":"The same kitchen after a deep clean: a clear hob, wiped worktops and clean cupboard fronts","startAt":50} /-->
+			<!-- wp:brightwell/before-after {"beforeUrl":"<?php echo esc_url( $bw_before ); ?>","beforeAlt":"A kitchen before cleaning: a greasy hob, crumbs on the worktop and marked cupboard doors","afterUrl":"<?php echo esc_url( $bw_after ); ?>","afterAlt":"The same kitchen after a deep clean: a clear hob, wiped worktops and clean cupboard fronts","imageWidth":<?php echo (int) $bw_ba_w; ?>,"imageHeight":<?php echo (int) $bw_ba_h; ?>,"startAt":50} /-->
 		</div>
 		<!-- /wp:column -->
 

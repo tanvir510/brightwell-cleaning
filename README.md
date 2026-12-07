@@ -85,8 +85,15 @@ instead of a 38,000px page. `--expect 404` says what status the page should
 answer with, so the 404 page can be photographed without being reported broken.
 
 **`audit.mjs`** checks one page: third-party requests, heading order, missing
-alt text, vague links, unlabelled form controls, sideways scroll, console
-errors and any response of 400 or worse. Same `--expect` flag.
+alt text, **image sizing**, vague links, unlabelled form controls, sideways
+scroll, console errors and any response of 400 or worse. Same `--expect` flag.
+
+The image check is worth a note. It fails an image with no `width`/`height`,
+and one whose file is more than 1.6× the slot it is drawn in. Both faults are
+invisible by eye: the page looks perfect once it has loaded, having shifted
+under the reader's thumb on the way, and a wrong `sizes` attribute means a
+phone quietly downloading the desktop rendition. It found two real ones the
+moment it existed.
 
 **`check-blocks.mjs`** compares every block's JSON attributes against the HTML
 it wraps. WordPress stores styling twice — once in the comment, once as an
@@ -246,6 +253,72 @@ featured image, and is safe to run again.
 That makes the repository the source of truth until the client starts editing
 in the admin — **after which re-running the script would overwrite their work**,
 so stop running it once the site is handed over.
+
+## Images
+
+```bash
+node scripts/make-images.mjs          # build what has changed
+node scripts/make-images.mjs --force  # rebuild everything
+./scripts/50-media.sh                 # build, then import into WordPress
+```
+
+### Where images come from
+
+Two places, and a real photograph always wins:
+
+1. **`assets/source-images/`** — the drop folder for licensed photographs. See
+   the README in it for the slot names and the licensing checklist.
+2. **`theme/brightwell/assets/img/placeholder-*.svg`** — the captioned
+   placeholders, used for any slot with no photograph yet.
+
+**Every image on the site is currently a placeholder.** Replacing one is a
+single step: drop a file named after its slot into `assets/source-images/` and
+run `./scripts/50-media.sh`. Nothing in the theme, the patterns or the database
+names a placeholder.
+
+### How they are built
+
+`make-images.mjs` produces WebP at 400, 800, 1200, 1600 and 2000 and writes
+`theme/brightwell/assets/img/manifest.json`. A photograph is never enlarged
+past the pixels it has; an SVG is vector, so every width is drawn sharp.
+
+It uses **no new dependency**. Chromium rasterises the SVG — Playwright is
+already here for the screenshots — and ffmpeg encodes the WebP with libwebp,
+the same encoder `cwebp` uses. Adding sharp would have meant asking to install
+something that bought nothing this does not already do.
+
+`theme/brightwell/assets/img/built/` is generated. It is committed, so the
+theme is self-contained when it is uploaded to a server that has no Node, but
+deleting it and running the script again is always safe.
+
+### How they are rendered
+
+Theme images go through **`brightwell_image()`** in `inc/images.php`, which is
+the only thing that knows which widths exist. It emits the `srcset`, the
+`width` and `height` that stop the page jumping, and the alt text — which
+lives in the `ALT` table in `make-images.mjs` so that every use of an image
+describes it the same way. A slot with no entry fails the build: an image with
+no alt text is an accident, and a decorative one gets an explicit empty string.
+
+`sizes` has to be passed per context. The default of `100vw` is only right for
+a full-width image, and getting it wrong is how a phone ends up downloading a
+desktop file.
+
+The hero is the one image marked `priority`: it loads eagerly with
+`fetchpriority="high"` and is preloaded in `<head>` with a matching
+`imagesrcset`, because it is the Largest Contentful Paint on the home page and
+on all eight service pages.
+
+Featured images come from the media library instead, so the client can change
+one in the admin. `scripts/php/50-media.php` imports them and is **the only
+place any featured image is set** — it used to be done in two other scripts,
+which meant the answer to "where did this image come from?" depended on which
+ran last.
+
+Uploads are converted to WebP (`image_editor_output_format`), and core's
+`medium_large`, `1536x1536` and `2048x2048` sizes are switched off. They are
+three extra files per upload and, worse, three extra candidates in every
+srcset — which is exactly how a 1536px file ended up painting a 384px card.
 
 ## Prices
 

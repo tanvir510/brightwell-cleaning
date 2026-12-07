@@ -11,8 +11,6 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 require_env_running
 
 CONTENT_DIR="$PROJECT_ROOT/scripts/content"
-# The path WP-CLI sees, inside the container, not the one on this machine.
-IMG_DIR="/var/www/html/wp-content/themes/brightwell/assets/img"
 
 # Create or replace a page. $1 slug, $2 title, $3 excerpt, $4 content,
 # $5 parent id (0 for none), $6 template slug ('' for the default).
@@ -34,26 +32,6 @@ bw_page() {
 		--porcelain | tr -d '\r')"
 	if [ -n "$template" ]; then
 		wp post meta update "$id" _wp_page_template "$template" >/dev/null
-	fi
-	printf '%s' "$id"
-}
-
-# Import an image into the media library once and return its attachment id.
-# Re-running the script must not fill the library with copies of the same file.
-bw_media() {
-	local file="$1" title="$2" alt="$3" existing id
-	existing="$(wp post list --post_type=attachment --post_status=any \
-		--name="$(basename "${file%.*}")" --format=ids 2>/dev/null | tr -d '\r' | awk '{print $1}')"
-	if [ -n "$existing" ]; then
-		printf '%s' "$existing"
-		return
-	fi
-	# Two traps here. WP-CLI runs inside the container, so the path has to be
-	# the container's, not ours. And Safe SVG only lets administrators upload
-	# SVGs, so without --user the import fails and says nothing.
-	id="$(wp media import "$file" --title="$title" --user=admin --porcelain 2>/dev/null | tr -d '\r')"
-	if [ -n "$id" ]; then
-		wp post meta update "$id" _wp_attachment_image_alt "$alt" >/dev/null
 	fi
 	printf '%s' "$id"
 }
@@ -89,8 +67,9 @@ while IFS='|' read -r slug title img excerpt <&3; do
 		continue
 	fi
 	id="$(bw_page "$slug" "$title" "$excerpt" "$(cat "$body")" "$services_id" "service")"
-	att="$(bw_media "$IMG_DIR/placeholder-$img-hero.svg" "$title" "$title — placeholder image, to be replaced before launch")"
-	[ -n "$att" ] && wp post meta update "$id" _thumbnail_id "$att" >/dev/null
+	# The featured image is set by 50-media.sh, which owns the media
+	# library. Doing it here as well meant two scripts importing images
+	# and the last one to run deciding what the page showed.
 	ok "/services/$slug/  $title (#$id)"
 done 3<<< "$SERVICES"
 

@@ -7,22 +7,65 @@
 	"category": "brightwell",
 	"icon": "image-flip-horizontal",
 	"description": "Two photographs of the same room, with a slider to wipe between them. Keyboard accessible: it is a range input, so arrow keys work.",
-	"keywords": [ "before", "after", "slider", "comparison" ],
+	"keywords": [
+		"before",
+		"after",
+		"slider",
+		"comparison"
+	],
 	"textdomain": "brightwell-blocks",
 	"supports": {
 		"html": false,
-		"align": [ "wide", "full" ],
-		"spacing": { "margin": true, "padding": true }
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
 	},
 	"attributes": {
-		"beforeUrl":   { "type": "string", "default": "" },
-		"beforeAlt":   { "type": "string", "default": "" },
-		"beforeLabel": { "type": "string", "default": "Before" },
-		"afterUrl":    { "type": "string", "default": "" },
-		"afterAlt":    { "type": "string", "default": "" },
-		"afterLabel":  { "type": "string", "default": "After" },
-		"startAt":     { "type": "number", "default": 50 },
-		"sliderLabel": { "type": "string", "default": "Reveal more of the cleaned photograph" }
+		"beforeUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeLabel": {
+			"type": "string",
+			"default": "Before"
+		},
+		"afterUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"afterAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"afterLabel": {
+			"type": "string",
+			"default": "After"
+		},
+		"startAt": {
+			"type": "number",
+			"default": 50
+		},
+		"sliderLabel": {
+			"type": "string",
+			"default": "Reveal more of the cleaned photograph"
+		},
+		"imageWidth": {
+			"type": "number",
+			"default": 1200
+		},
+		"imageHeight": {
+			"type": "number",
+			"default": 800
+		}
 	},
 	"editorScript": "file:./index.js",
 	"viewScript": "file:./view.js",

@@ -9,7 +9,22 @@
  * @package Brightwell
  */
 
-$bw_map = get_theme_file_uri( '/assets/img/placeholder-map.svg' );
+/*
+ * The map's own URL is needed twice, because wp:image stores the src on the
+ * element only — but the alt text and the renditions come from the manifest,
+ * so there is one place to change either.
+ */
+$bw_map_data   = brightwell_image_data( 'map' );
+$bw_map        = brightwell_image_url( 'map', 1200 );
+$bw_map_alt    = $bw_map_data['alt'] ?? '';
+$bw_map_srcset = array();
+foreach ( $bw_map_data['renditions'] ?? array() as $bw_r ) {
+	if ( $bw_r['w'] > 1200 ) {
+		continue;
+	}
+	$bw_map_srcset[] = esc_url( get_theme_file_uri( '/assets/img/' . $bw_r['file'] ) ) . ' ' . (int) $bw_r['w'] . 'w';
+}
+$bw_map_srcset = implode( ', ', $bw_map_srcset );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","backgroundColor":"ground","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxxl","bottom":"var:preset|spacing|xxxl"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull has-ground-background-color has-background" style="padding-top:var(--wp--preset--spacing--xxxl);padding-bottom:var(--wp--preset--spacing--xxxl)">
@@ -39,7 +54,7 @@ $bw_map = get_theme_file_uri( '/assets/img/placeholder-map.svg' );
 		<div class="wp-block-column">
 			<!-- wp:image {"sizeSlug":"large","className":"bw-map","style":{"border":{"radius":"24px"}}} -->
 			<figure class="wp-block-image size-large has-custom-border bw-map">
-				<img src="<?php echo esc_url( $bw_map ); ?>" alt="A map of the area Brightwell covers, from Richmond and Twickenham in the north to Esher and Surbiton in the south, centred on Kingston upon Thames" style="border-radius:24px" width="1200" height="900" loading="lazy" decoding="async"/>
+				<img src="<?php echo esc_url( $bw_map ); ?>" alt="<?php echo esc_attr( $bw_map_alt ); ?>" srcset="<?php echo esc_attr( $bw_map_srcset ); ?>" sizes="(max-width: 781px) 100vw, 560px" style="border-radius:24px" width="1200" height="900" loading="lazy" decoding="async"/>
 			</figure>
 			<!-- /wp:image -->
 		</div>

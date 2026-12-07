@@ -19,6 +19,7 @@ define( 'BRIGHTWELL_DIR', __DIR__ );
 
 require_once __DIR__ . '/inc/icons.php';
 require_once __DIR__ . '/inc/prices.php';
+require_once __DIR__ . '/inc/images.php';
 
 /**
  * Theme supports. Most block-theme supports are implied by theme.json;

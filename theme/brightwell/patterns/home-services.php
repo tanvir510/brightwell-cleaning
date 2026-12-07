@@ -41,8 +41,20 @@ $bw_services = array(
 			<?php list( $bw_slug, $bw_img, $bw_title, $bw_text, $bw_price ) = $bw_s; ?>
 			<li class="bw-card bw-card--hover">
 				<a class="bw-card__media" href="/services/<?php echo esc_attr( $bw_slug ); ?>/" tabindex="-1" aria-hidden="true">
-					<img src="<?php echo esc_url( get_theme_file_uri( '/assets/img/placeholder-' . $bw_img . '.svg' ) ); ?>"
-						alt="" width="1200" height="800" loading="lazy" decoding="async">
+					<?php
+					/*
+					 * alt is empty on purpose: the card's heading is the link
+					 * text right below, so a screen reader announcing the
+					 * picture too would say the same thing twice. The card is
+					 * at most a third of a 1200px container, and full width
+					 * below 600px, which is what `sizes` says.
+					 */
+					echo brightwell_image( $bw_img, array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						'alt'   => '',
+						'sizes' => '(max-width: 599px) 100vw, (max-width: 1023px) 50vw, 380px',
+						'max'   => 800,
+					) );
+					?>
 				</a>
 				<div class="bw-card__body">
 					<h3 class="bw-card__title">

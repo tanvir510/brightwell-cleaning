@@ -9,12 +9,29 @@
  * @package Brightwell
  */
 
-$bw_hero = get_theme_file_uri( '/assets/img/placeholder-hero.svg' );
+/*
+ * The cover block stores the image URL in its own attribute as well as on the
+ * <img>, so both come from the same call. The <img> is written out by hand
+ * rather than by brightwell_image(), because a cover block needs its own
+ * class and object-fit attribute — but it carries the same srcset, and it is
+ * the one image on the page marked high priority, since it is the Largest
+ * Contentful Paint.
+ */
+$bw_hero_url    = brightwell_image_url( 'hero', 2000 );
+$bw_hero_data   = brightwell_image_data( 'hero' );
+$bw_hero_alt    = $bw_hero_data['alt'] ?? '';
+$bw_hero_srcset = array();
+foreach ( $bw_hero_data['renditions'] ?? array() as $bw_r ) {
+	$bw_hero_srcset[] = esc_url( get_theme_file_uri( '/assets/img/' . $bw_r['file'] ) ) . ' ' . (int) $bw_r['w'] . 'w';
+}
+$bw_hero_srcset = implode( ', ', $bw_hero_srcset );
+$bw_hero_w      = (int) ( $bw_hero_data['width'] ?? 1600 );
+$bw_hero_h      = (int) ( $bw_hero_data['height'] ?? 1200 );
 ?>
-<!-- wp:cover {"url":"<?php echo esc_url( $bw_hero ); ?>","alt":"A Brightwell cleaner finishing a bright, tidy living room in Kingston upon Thames","dimRatio":100,"gradient":"hero-scrim-side","isDark":true,"minHeight":620,"align":"full","className":"bw-hero","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|xxl","bottom":"var:preset|spacing|xxl"}}}} -->
+<!-- wp:cover {"url":"<?php echo esc_url( $bw_hero_url ); ?>","alt":"<?php echo esc_attr( $bw_hero_alt ); ?>","dimRatio":100,"gradient":"hero-scrim-side","isDark":true,"minHeight":620,"align":"full","className":"bw-hero","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|xxl","bottom":"var:preset|spacing|xxl"}}}} -->
 <div class="wp-block-cover alignfull bw-hero" style="padding-top:var(--wp--preset--spacing--xxl);padding-bottom:var(--wp--preset--spacing--xxl);min-height:620px">
 	<span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 wp-block-cover__gradient-background has-background-gradient has-hero-scrim-side-gradient-background"></span>
-	<img class="wp-block-cover__image-background" alt="A Brightwell cleaner finishing a bright, tidy living room in Kingston upon Thames" src="<?php echo esc_url( $bw_hero ); ?>" data-object-fit="cover"/>
+	<img class="wp-block-cover__image-background" alt="<?php echo esc_attr( $bw_hero_alt ); ?>" src="<?php echo esc_url( $bw_hero_url ); ?>" srcset="<?php echo esc_attr( $bw_hero_srcset ); ?>" sizes="100vw" width="<?php echo esc_attr( (string) $bw_hero_w ); ?>" height="<?php echo esc_attr( (string) $bw_hero_h ); ?>" fetchpriority="high" decoding="sync" data-object-fit="cover"/>
 	<div class="wp-block-cover__inner-container is-layout-constrained wp-block-cover-is-layout-constrained">
 
 		<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|xl","left":"var:preset|spacing|xl"}}}} -->
