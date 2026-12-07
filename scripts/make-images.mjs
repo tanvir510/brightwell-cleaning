@@ -84,8 +84,12 @@ const ALT = {
 	'garden-hero': 'A tidy back garden with a striped mown lawn, while a gardener trims the hedge at the far end',
 	'map': 'A map of south-west London and north Surrey showing the areas Brightwell covers, centred on Kingston upon Thames',
 	'team': 'Four cleaners in teal polo shirts standing in a hallway, each holding a caddy of cleaning supplies',
-	'before': 'A kitchen sink piled with dirty plates and glasses, against stained tiles',
-	'after': 'A clean, empty stainless steel kitchen sink and drainer',
+	// The pair must be the same room from the same position, or the slider
+	// claims a transformation that did not happen. The design file had no
+	// such pair — two unrelated sinks, different tiles, different worktop,
+	// different tap — so these were made to match.
+	'before': 'A small kitchen before cleaning: dishes piled in the sink, crumbs and spills across the worktop, grease on the hob',
+	'after': 'The same kitchen after cleaning: the worktop clear and wiped, the sink empty and dry, the hob and floor clean',
 };
 
 const log = (s) => process.stdout.write(`${s}\n`);

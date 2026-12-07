@@ -21,8 +21,12 @@ Each links to its full entry below.
    and still carry loud on-page draft notices.
 5. **The company number and registered address are missing.** UK law requires
    both on the site.
-6. **Every image is a captioned placeholder.** The site is honest about it, but
-   it cannot launch looking like this.
+6. **Every photograph is generated imagery, not a record of real work.** The
+   site no longer *looks* unfinished, which makes this more dangerous than the
+   captioned placeholders it replaced: nothing on the page now tells a visitor
+   these are illustrations. The team photograph shows four people who do not
+   exist, and the before/after slider shows a cleaning that never happened.
+   Neither may stay on a trading site.
 7. **SMTP is not configured for a real host.** Every enquiry depends on it, and
    it is the thing that most often breaks on a new server.
 8. **Test enquiries are still in the entries list**, addressed to
@@ -115,20 +119,40 @@ decisions and facts that were never the developer's to make.
 
 ## Images
 
-- [ ] **Every image on the site is a captioned placeholder.** Replacing them is
-      one step: drop licensed photographs into `assets/source-images/`, named
+- [ ] **Every photograph is generated imagery.** Twelve came from the Figma
+      design file; the before/after pair was generated to match. Replacing them
+      is one step: drop licensed photographs into `assets/source-images/`, named
       after the slot they fill, and run `./scripts/50-media.sh`. The slot names
       and shapes are listed in `assets/source-images/README.md`.
+- [ ] **The team photograph shows four people who do not exist.** It sits on the
+      home page under copy about a family-run company and its cleaners. Showing
+      invented staff as your team is a misrepresentation to customers, and a
+      promise to anyone who books expecting to meet them. Replace it with your
+      own people, with their written permission, or remove the section.
+- [ ] **Establish who owns the generated images** before trading on them.
+      Authorship and copyright in AI-generated images are unsettled in the UK,
+      and the design file's twelve came from a third party whose terms nobody
+      here has read. Get this in writing from the designer.
 - [ ] **Keep the licence for each photograph**, and record what was used where.
       Check that it covers commercial use on a website.
+- [ ] **The hero shows Westminster through the window.** The Palace of
+      Westminster and Elizabeth Tower are visible behind the cleaner, about
+      twelve miles from Kingston upon Thames and not a view any home here has.
+      Anyone local will notice.
 - [ ] **Get written permission** from anyone recognisable in a photograph, and
       from the homeowner for any interior. Someone's kitchen is personal data
       about them.
 - [ ] **Write the alt text** for each new photograph in the `ALT` table at the
       top of `scripts/make-images.mjs`. The build fails if a slot has none.
-- [ ] **The before/after slider needs the same view of the same room**, taken
-      from the same spot. Two different kitchens would be misleading, and
-      under the DMCC Act a misleading before/after is a problem in itself.
+- [ ] **The before/after slider shows a cleaning that never took place.** It is
+      at least now one kitchen rather than two: the design file's pair was two
+      unrelated sinks with different tiles, worktop and tap, which a wipe
+      slider presented as a single room transformed. The replacement pair was
+      generated to match, framing and all. But a before/after is a claim about
+      work performed, and this one makes that claim about an invented kitchen.
+      Under the DMCC Act a misleading before/after is a problem in its own
+      right. Photograph a real job, with the customer's written permission,
+      from one spot and with the camera unmoved between the two shots.
 
 ## Legal pages
 

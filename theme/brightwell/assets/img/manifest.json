@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-07T07:23:47.791Z",
+	"generated": "2026-12-07T07:58:16.799Z",
 	"widths": [
 		400,
 		800,
@@ -11,21 +11,26 @@
 		"after": {
 			"source": "assets/source-images/after.jpg",
 			"kind": "photo",
-			"alt": "A clean, empty stainless steel kitchen sink and drainer",
-			"width": 1024,
+			"alt": "The same kitchen after cleaning: the worktop clear and wiped, the sink empty and dry, the hob and floor clean",
+			"width": 1536,
 			"height": 1024,
-			"ratio": 1,
-			"mtime": 1796627154657,
+			"ratio": 0.6667,
+			"mtime": 1796630159956,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 400,
+					"h": 267,
 					"file": "built/after-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 800,
+					"h": 533,
 					"file": "built/after-800.webp"
+				},
+				{
+					"w": 1200,
+					"h": 800,
+					"file": "built/after-1200.webp"
 				}
 			]
 		},
@@ -84,21 +89,26 @@
 		"before": {
 			"source": "assets/source-images/before.jpg",
 			"kind": "photo",
-			"alt": "A kitchen sink piled with dirty plates and glasses, against stained tiles",
-			"width": 1024,
+			"alt": "A small kitchen before cleaning: dishes piled in the sink, crumbs and spills across the worktop, grease on the hob",
+			"width": 1536,
 			"height": 1024,
-			"ratio": 1,
-			"mtime": 1796627154579,
+			"ratio": 0.6667,
+			"mtime": 1796630294090,
 			"renditions": [
 				{
 					"w": 400,
-					"h": 400,
+					"h": 267,
 					"file": "built/before-400.webp"
 				},
 				{
 					"w": 800,
-					"h": 800,
+					"h": 533,
 					"file": "built/before-800.webp"
+				},
+				{
+					"w": 1200,
+					"h": 800,
+					"file": "built/before-1200.webp"
 				}
 			]
 		},
