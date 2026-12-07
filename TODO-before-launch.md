@@ -42,6 +42,28 @@ lands.
       the vans and actual work — especially the team photo on /about/ and the
       before/after images.
 
+## The blog
+
+- [ ] **Read the ten posts before launch.** They are written from general
+      cleaning knowledge and the local geology, not from the client's own
+      practice. Anything that describes how *we* work — the two-pass after
+      builders clean, how keys are labelled and stored, what is and is not in a
+      deep clean, the no-contract line, charging part of a visit for a failed
+      entry — must match what the business actually does, or be cut.
+- [ ] **Check the claims that touch the law.** The deposit-scheme and
+      professional-carpet-cleaning-clause passages in
+      `end-of-tenancy-what-inventory-clerks-check` are written cautiously and
+      deliberately avoid saying such a clause is unenforceable. Have someone
+      confirm them rather than sharpening them.
+- [ ] **Blog images reuse the service placeholders.** Each post points at one of
+      the existing slots in `scripts/php/50-media.php`, so when real photographs
+      land the posts inherit them. If you would rather each post had its own
+      picture, add new slots to `assets/source-images/` and the `ALT` table in
+      `scripts/make-images.mjs`, then repoint the map.
+- [ ] **Dates are spread across 2026** so the archive sorts sensibly. Decide
+      whether to keep them, re-date them to the real publication days, or
+      publish the backlog gradually.
+
 ## Images
 
 - [ ] **Every image on the site is a captioned placeholder.** Replacing them is

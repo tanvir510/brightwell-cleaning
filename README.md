@@ -389,8 +389,31 @@ it would offer the reader a link back to the page they are on. The pattern also
 prefers posts in the same category, and renders nothing at all when there is
 nothing else to show, rather than leaving a heading above an empty row.
 
-Post bodies live in `scripts/content/posts/`. `./scripts/34-posts.sh` creates
-them.
+Post bodies live in `scripts/content/posts/`, one HTML file per post, named
+after the slug. `./scripts/34-posts.sh` creates them from a pipe-delimited list
+of `slug | title | category slug | date | excerpt`.
+
+Two things about that list are easy to trip over. It is a **quoted** heredoc, so
+the dashes and apostrophes in the excerpts survive and **no variable expands in
+it** — which is why the category is a slug the loop resolves rather than a term
+id. And every post carries an explicit **date**: without one they would all
+share a single timestamp and the listing, the archives and the related-posts row
+would have nothing meaningful to sort by.
+
+Ten posts, 900–1,300 words each, in three categories: Cleaning tips, Moving and
+renting, Working with a cleaner. The voice is deliberately not promotional — each
+one explains the mechanism before the fix and says plainly when a job is easy
+enough to do yourself. Several of them end by advising against buying something,
+which is the point.
+
+**Every post needs a featured image.** The listing, the archives, the home page's
+latest-posts row and the related-posts row all render one, and a post without it
+leaves a hole in the grid rather than a smaller card; `single.html` uses it as
+the banner. The post-to-image map lives in `scripts/php/50-media.php`, which owns
+the media library — `34-posts.sh` deliberately does not set featured images, so
+that only one script decides what a page shows. Use a card slot there, not a
+`-hero` variant: the hero variants are the dark, subdued treatment meant to sit
+under a scrim, and one of them in a light grid looks like a mistake.
 
 ## Deploying
 

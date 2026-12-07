@@ -167,9 +167,26 @@ foreach ( $service_heroes as $slug => $slot ) {
 	++$linked;
 }
 
-/* Posts: the one written so far, and any later ones named in this map. */
+/*
+ * Posts. Every post needs one: the listing at /blog/, the home page's latest
+ * posts, the archives and the related-posts row all render the featured image,
+ * and a post without one leaves a hole in the grid rather than a smaller card.
+ * The single-post template uses it as the banner across the top.
+ */
 $post_images = array(
-	'limescale-kingston-hard-water' => 'regular',
+	'limescale-kingston-hard-water'             => 'deep',
+	'how-often-should-you-have-a-cleaner'       => 'regular',
+	// A card wants a card image. The -hero variants are the dark, subdued
+	// treatment meant to sit under a scrim at the top of a page, and one of
+	// them in a light grid looks like a mistake.
+	'oven-cleaning-what-works'                  => 'after',
+	'end-of-tenancy-what-inventory-clerks-check' => 'end-of-tenancy',
+	'giving-your-cleaner-access'                => 'team',
+	'pet-hair-what-actually-works'              => 'carpet',
+	'cleaning-a-victorian-house'                => 'windows',
+	'after-builders-dust-comes-back'            => 'after-builders',
+	'what-a-deep-clean-includes'                => 'before',
+	'less-plastic-cleaning-cupboard'            => 'garden',
 );
 
 foreach ( $post_images as $slug => $slot ) {
